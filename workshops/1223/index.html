@@ -385,12 +385,114 @@ textarea.src{position:absolute;left:-9999px}
   <div class="callout warn">✅ 驗收三問：修改有沒有變兩筆？同一天別的老師有沒有被影響？待補正的有沒有被硬排進日曆？</div>
 </section>
 
+<!-- F1 實作3 介紹 -->
+<section class="slide" data-min="5" data-notes="範例 2 是精簡版；實作 3 是學校真正在用的完整版縮小教學版：兩份表單（新增、修改）、教師名冊核對身分、指定日曆、HTML 一覽表、三類通知。這段要用學校帳號（csps.tyc.edu.tw），因為程式會檢查學校信箱。全部在測試用的新試算表操作，不會動到正式系統。">
+  <span class="tag adv">實作 3　完整版公開課系統</span>
+  <h1>一步一步，<br>建立完整版公開課系統</h1>
+  <div class="row">
+    <div class="card"><div class="ico">📝</div><b>兩份表單</b>新增／補填、修改時間<small><br>用登入的學校信箱辨識老師</small></div>
+    <div class="card"><div class="ico">👥</div><b>教師名冊</b>核對姓名和信箱<small><br>不在名冊的不收</small></div>
+    <div class="card"><div class="ico">📅</div><b>指定日曆＋一覽表</b>自動排進日曆<small><br>HTML 網頁看全校狀態、未填寫名單</small></div>
+    <div class="card"><div class="ico">📮</div><b>三類通知</b>未填寫／資料修正／資料確認<small><br>勾選後才寄，不會自動亂寄</small></div>
+  </div>
+  <div class="callout warn">這一段請用<b>學校帳號</b>登入 Google（程式會檢查 @csps.tyc.edu.tw）。全部在新的測試試算表做，不會動到正式系統。</div>
+</section>
+
+<!-- F2 步驟1 建專案貼檔 -->
+<section class="slide" data-min="15" data-notes="跟範例 1、2 不同：這次要從「試算表裡面」打開 Apps Script，因為程式要在試算表加選單。HTML 檔名要打 Dashboard（大寫 D）。時區：左邊齒輪「專案設定」→ 時區選 (GMT+08:00) 台北。">
+  <span class="tag adv">實作 3・步驟 1／6</span>
+  <h2>開試算表，貼上兩個檔案</h2>
+  <div class="split" style="grid-template-columns:1.3fr 1fr">
+    <ol class="steps" style="margin-top:0">
+      <li>開新試算表，命名 <b>公開課系統實作練習</b></li>
+      <li>這次從試算表開：<span class="menu">擴充功能</span> → <span class="menu">Apps Script</span></li>
+      <li>Code.gs 全選刪掉，貼上 ⬇️ <b>①</b></li>
+      <li><span class="menu">＋</span> → <span class="menu">HTML</span>，檔名 <b>Dashboard</b>，貼上 ⬇️ <b>②</b></li>
+      <li>左邊 <span class="menu">⚙️ 專案設定</span>：時區選 <b>台北</b>，再按 <span class="menu">💾</span></li>
+    </ol>
+    <div class="mock" style="font-family:ui-monospace,Consolas,monospace">
+      <div class="bar" style="background:#1a73e8">公開課系統實作練習</div>
+      <b>檔案</b>　<span class="pick">＋</span><br>📄 Code.gs<br>📄 <span class="pick">Dashboard.html</span><br>
+      <span style="color:#888">──────────</span><br>⚙️ 專案設定 → 時區：台北
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn light" href="https://sheets.new" target="_blank" rel="noopener">➕ 開新試算表</a>
+    <button class="btn copy" data-src="src-full-gs">📋 ① 複製 Code.gs</button>
+    <button class="btn copy" data-src="src-full-html">📋 ② 複製 Dashboard.html</button>
+  </div>
+</section>
+
+<!-- F3 步驟2 選單建表單、名冊、觸發器 -->
+<section class="slide" data-min="15" data-notes="重新整理試算表才會看到選單。選單 1 會要授權（表單、試算表、日曆）。程式會自動建立「公開課練習日曆」。名冊一定要填自己的姓名和學校信箱，因為等一下表單是用登入的信箱辨識。選單 2 裝完，到 Apps Script 左邊「觸發條件」確認有 onNewLesson、onLessonChange 兩筆；重按選單 2 不會變四筆。">
+  <span class="tag adv">實作 3・步驟 2／6</span>
+  <h2>用選單建立表單、名冊、門鈴</h2>
+  <ol class="steps">
+    <li>回到試算表，按 <span class="menu">F5</span> 重新整理 → 上方出現 <span class="menu">公開課教學系統</span></li>
+    <li>選 <span class="menu">1. 建立資料表與兩份表單</span> → 照範例 1 的方法授權</li>
+    <li>打開 <span class="menu">教師名冊</span> 分頁，填<b>自己的姓名、學校信箱、職稱</b></li>
+    <li>選 <span class="menu">2. 安裝表單觸發器</span></li>
+    <li>到 Apps Script 左邊 <span class="menu">⏰ 觸發條件</span>：要剛好兩筆</li>
+  </ol>
+</section>
+
+<!-- F4 步驟3 新增一筆 -->
+<section class="slide" data-min="15" data-notes="選單「查看兩份表單及網頁網址」會跳出兩個表單網址。用學校帳號填新增表單：姓名要和名冊一模一樣，時間要填 HH:mm（例如 09:40），觀課人員至少兩位用「、」分隔。送出後總表的狀態要是「已同步」，再到 Google 日曆勾選「公開課練習日曆」看當天。">
+  <span class="tag adv">實作 3・步驟 3／6</span>
+  <h2>新增一筆公開課，看它進日曆</h2>
+  <ol class="steps">
+    <li>選單 <span class="menu">查看兩份表單及網頁網址</span>，打開<b>新增表單</b></li>
+    <li>姓名要和名冊<b>一模一樣</b>，時間填 <b>09:40</b> 這種格式，觀課人員兩位用「、」分隔</li>
+    <li>回 <span class="menu">公開課總表</span>：狀態「已同步」、有日曆活動 ID</li>
+    <li>打開 Google 日曆，勾 <span class="menu">公開課練習日曆</span>，找到那一天 📅</li>
+  </ol>
+  <div class="callout">沒出現？到 Apps Script 左邊 <span class="menu">執行項目</span> 看紅字：姓名不符、時間格式、日期不在學年度…都會寫在那裡。</div>
+</section>
+
+<!-- F5 步驟4 修改 -->
+<section class="slide" data-min="10" data-notes="用同一個學校帳號填修改表單（新日期、新時間）。驗證：總表還是同一列，日曆活動搬到新時間，舊日期沒有了。可以請隔壁老師選同一天，確認兩人各一筆。用別的信箱填修改表單會被擋，原資料不動。">
+  <span class="tag adv">實作 3・步驟 4／6</span>
+  <h2>改時間：同一列、同一筆活動</h2>
+  <ol class="steps">
+    <li>打開<b>修改表單</b>（一樣用自己的學校帳號），填新日期、新時間</li>
+    <li>總表：還是<b>同一列</b>，時間變了</li>
+    <li>日曆：<b>舊日期沒有了、新日期出現</b></li>
+    <li>跟隔壁老師約同一天：日曆上兩個人<b>各一筆</b></li>
+  </ol>
+  <div class="callout warn">用別人的信箱填修改表單會被擋下，原資料不會被改，這是故意的保護。</div>
+</section>
+
+<!-- F6 步驟5 部署一覽表 -->
+<section class="slide" data-min="15" data-notes="部署設定：執行身分選「我」，誰可以存取選「csps.tyc.edu.tw 網域中的所有人」。打開網址會看到未填寫名單和一覽表；用個人帳號開會被拒絕。改了 HTML 要「管理部署作業 → 新版本」網址才會更新。">
+  <span class="tag adv">實作 3・步驟 5／6</span>
+  <h2>部署 HTML 公開課一覽表</h2>
+  <ol class="steps">
+    <li>Apps Script 右上角 <span class="menu">部署</span> → <span class="menu">新增部署作業</span> → <span class="menu">網頁應用程式</span></li>
+    <li>執行身分：<span class="menu">我</span>；存取：<span class="menu">csps.tyc.edu.tw 網域中的所有人</span></li>
+    <li>打開網址：看<b>尚未填寫的教師</b>、搜尋、重新整理</li>
+    <li>用個人帳號打開試試：應該被擋下 🔒</li>
+  </ol>
+</section>
+
+<!-- F7 步驟6 通知 -->
+<section class="slide" data-min="15" data-notes="選單 4 建立通知佇列，三類：未填寫、資料修正、資料確認。練習時只勾自己那一列，不要按「5. 勾選全部」。選單 6 寄送後，看自己的信箱和寄件備份，佇列的寄送時間會填上；再按一次也不會重寄。">
+  <span class="tag adv">實作 3・步驟 6／6</span>
+  <h2>三類通知：先勾選，再寄送</h2>
+  <ol class="steps">
+    <li>選單 <span class="menu">4. 建立三類通知佇列</span> → 看「通知佇列」分頁</li>
+    <li><b>只勾自己那一列</b>（練習時不要按「勾選全部」）</li>
+    <li>選單 <span class="menu">6. 寄送已勾選通知</span> → 看自己的信箱</li>
+    <li>佇列出現寄送時間；再按一次也<b>不會重寄</b></li>
+  </ol>
+  <div class="callout">表單送出會<b>自動排日曆</b>，但<b>不會自動寄信</b>：寄信永遠是承辦人勾選後才寄。</div>
+</section>
+
 <!-- 18 講師示範 介紹 -->
 <section class="slide" data-min="10" data-notes="這一段學員不用操作，只看。重點是讓老師知道：今天手動複製貼上的東西，進階之後可以放在自己電腦，用一個指令推上去；也可以請 AI 直接操作瀏覽器幫忙測。示範的是更完整的公開課系統：兩份表單（新增、修改）、教師名冊、HTML 一覽表、三類通知。">
   <span class="tag adv">講師示範（學員看就好）</span>
-  <h1>從複製貼上，<br>到一鍵佈建</h1>
+  <h1>同一套系統，<br>一鍵佈建</h1>
   <div class="split">
-    <div class="card"><div class="ico">📋</div><b>今天學員的做法</b>打開 Apps Script → 複製 → 貼上 → 執行<small><br>一個檔案、一個專案，剛剛好</small></div>
+    <div class="card"><div class="ico">📋</div><b>剛剛大家的做法</b>開試算表 → 貼兩個檔 → 設時區 → 按選單<small><br>一步一步，最適合第一次學</small></div>
     <div class="card" style="border-color:var(--teal)"><div class="ico">🚀</div><b>講師示範：clasp ＋ Claude</b>程式放在自己電腦，一個指令推上 Google<br>再請 Claude 操作瀏覽器幫忙新增、驗收<small><br>適合檔案多、要反覆修改的完整系統</small></div>
   </div>
   <div class="callout">示範的完整版公開課系統：<b>新增表單＋修改表單＋教師名冊＋指定日曆＋HTML 一覽表＋三類通知</b>。</div>
@@ -855,6 +957,286 @@ function fixPhone_(v) {
   if (/^9\d{8}$/.test(p)) p = '0' + p;
   return p;
 }
+</textarea>
+<textarea class="src" id="src-full-gs" readonly>/**
+ * 公開課教學版：請在「測試用」Google 試算表的擴充功能 &gt; Apps Script 貼上。
+ * 這份程式不讀取或修改正式 115 學年度資料。
+ * 時區：appsscript.json 已設為 Asia/Taipei。
+ *
+ * 【修正紀錄（工作坊版）】
+ *  1. 開始／結束時間以文字寫入總表，避免試算表自動轉成時間值，導致同步時「時間請填 HH:mm」錯誤。
+ *  2. time_() 也接受試算表的時間值，舊資料一樣能同步。
+ *  3. calendarId 未設定時，自動建立／沿用「公開課練習日曆」，講師不用先手動複製日曆 ID。
+ */
+const CFG = {
+  year: 115,
+  domain: 'csps.tyc.edu.tw',
+  calendarId: '',   // 留白＝自動建立「公開課練習日曆」；要用指定日曆再填日曆 ID
+  master: '公開課總表', roster: '教師名冊', notices: '通知佇列',
+  tz: 'Asia/Taipei'
+};
+const HEAD = ['學年度','姓名','電子郵件','職稱','日期','開始時間','結束時間','授課班級','地點','觀課人員','狀態','日曆活動ID','更新時間'];
+const NOTICE_HEAD = ['勾選寄送','類型','姓名','電子郵件','主旨','內容','寄送時間','結果'];
+const Q = {name:'姓名', role:'職稱', date:'公開課日期', start:'開始時間（HH:mm）', end:'結束時間（HH:mm）',
+  klass:'授課班級', place:'地點', observers:'觀課人員（以、分隔）'};
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('公開課教學系統')
+    .addItem('1. 建立資料表與兩份表單', 'setupDemo')
+    .addItem('2. 安裝表單觸發器', 'installDemoTriggers')
+    .addItem('3. 同步全部課程到日曆', 'syncAllLessons')
+    .addItem('4. 建立三類通知佇列', 'buildNoticeQueue')
+    .addItem('5. 勾選全部通知', 'selectAllNotices')
+    .addItem('6. 寄送已勾選通知', 'sendSelectedNotices')
+    .addItem('查看兩份表單及網頁網址', 'showDemoLinks')
+    .addToUi();
+}
+function showDemoLinks(){
+  const p=PropertiesService.getDocumentProperties();
+  SpreadsheetApp.getUi().alert('新增表單：'+(p.getProperty('NEW_FORM_URL')||'尚未建立')+
+    '\n修改表單：'+(p.getProperty('CHANGE_FORM_URL')||'尚未建立')+
+    '\n儀表板：'+(ScriptApp.getService().getUrl()||'尚未部署'));
+}
+
+function sheet_(name, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let s = ss.getSheetByName(name);
+  if (!s) s = ss.insertSheet(name);
+  if (s.getLastRow() === 0) s.appendRow(headers);
+  return s;
+}
+function setupDemo() {
+  sheet_(CFG.master, HEAD); sheet_(CFG.roster, ['姓名','電子郵件','職稱']);
+  sheet_(CFG.notices, NOTICE_HEAD);
+  const props = PropertiesService.getDocumentProperties();
+  ['新增／補填公開課','修改公開課時間'].forEach((title, i) =&gt; {
+    const key = i ? 'CHANGE_FORM_ID' : 'NEW_FORM_ID';
+    if (props.getProperty(key)) return; // 重跑不會重建表單
+    const f = FormApp.create(CFG.year + '學年度' + title);
+    f.setDescription('請使用學校信箱登入；修改申請必須使用原填報信箱。');
+    f.setCollectEmail(true);
+    if (!i) {
+      f.addTextItem().setTitle(Q.name).setRequired(true);
+      f.addTextItem().setTitle(Q.role).setRequired(true);
+    }
+    f.addDateItem().setTitle(Q.date).setRequired(true);
+    [Q.start,Q.end,Q.klass,Q.place,Q.observers].forEach(x =&gt; f.addTextItem().setTitle(x).setRequired(true));
+    props.setProperty(key, f.getId());
+    props.setProperty(i ? 'CHANGE_FORM_URL' : 'NEW_FORM_URL', f.getPublishedUrl());
+  });
+  targetCalendar_(); // 順便建立／確認測試日曆
+  SpreadsheetApp.getUi().alert('資料表、兩份表單、測試日曆都已建立。\n下一步：先在「教師名冊」填入測試教師，再選「2. 安裝表單觸發器」。');
+}
+
+function installDemoTriggers() {
+  const props = PropertiesService.getDocumentProperties();
+  const ids = [props.getProperty('NEW_FORM_ID'), props.getProperty('CHANGE_FORM_ID')];
+  if (ids.some(x =&gt; !x)) throw Error('請先執行 setupDemo');
+  const handlers = ['onNewLesson','onLessonChange'];
+  ScriptApp.getProjectTriggers().filter(t =&gt; handlers.includes(t.getHandlerFunction())).forEach(ScriptApp.deleteTrigger);
+  ids.forEach((id,i) =&gt; ScriptApp.newTrigger(handlers[i]).forForm(FormApp.openById(id)).onFormSubmit().create());
+}
+
+function answers_(e) {
+  if (!e || !e.response) throw Error('只能由表單提交觸發');
+  const a = {};
+  e.response.getItemResponses().forEach(x =&gt; a[x.getItem().getTitle()] = x.getResponse());
+  const email = String(e.response.getRespondentEmail() || '').trim().toLowerCase();
+  if (!email.endsWith('@' + CFG.domain)) throw Error('須使用學校信箱');
+  const date = a[Q.date] instanceof Date ? a[Q.date] : new Date(a[Q.date]);
+  const day = Utilities.formatDate(date, CFG.tz, 'yyyy-MM-dd');
+  const start = time_(a[Q.start]), end = time_(a[Q.end]);
+  const begin = new Date(day+'T'+start+':00+08:00'), finish = new Date(day+'T'+end+':00+08:00');
+  const year = Number(day.slice(0,4)), month = Number(day.slice(5,7)), first = CFG.year+1911;
+  if (year &lt; first || year &gt; first+1 || (year === first &amp;&amp; month &lt; 8) || (year === first+1 &amp;&amp; month &gt; 7))
+    throw Error('日期不在 '+CFG.year+' 學年度');
+  if (finish &lt;= begin) throw Error('結束時間必須晚於開始時間');
+  const observers = String(a[Q.observers] || '').split(/[、,，;；]/).map(x=&gt;x.trim()).filter(Boolean);
+  if (observers.length &lt; 2) throw Error('觀課人員至少兩位，請用「、」分隔');
+  return {email, day, start, end, begin, finish, klass:String(a[Q.klass]||''),
+    place:String(a[Q.place]||''), observers:observers.join('、'), name:String(a[Q.name]||''), role:String(a[Q.role]||'')};
+}
+function time_(v) {
+  if (v instanceof Date) v = Utilities.formatDate(v, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'HH:mm');
+  const m = String(v||'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+  if (!m) throw Error('時間請填 HH:mm，例如 09:40');
+  return m[1].padStart(2,'0')+':'+m[2];
+}
+function findByEmail_(s,email) {
+  if (s.getLastRow()&lt;2) return 0;
+  const data=s.getRange(2,1,s.getLastRow()-1,HEAD.length).getValues();
+  const i=data.findIndex(r=&gt;Number(r[0])===CFG.year &amp;&amp; String(r[2]).toLowerCase()===email);
+  return i&lt;0?0:i+2;
+}
+function rosterPerson_(email) {
+  const s=sheet_(CFG.roster,['姓名','電子郵件','職稱']);
+  if(s.getLastRow()&lt;2)return null;
+  const row=s.getRange(2,1,s.getLastRow()-1,3).getValues()
+    .find(r=&gt;String(r[1]).trim().toLowerCase()===email);
+  return row ? {name:String(row[0]),role:String(row[2])} : null;
+}
+
+function onNewLesson(e) { saveSubmission_(e,false); }
+function onLessonChange(e) { saveSubmission_(e,true); }
+function saveSubmission_(e,isChange) {
+  const lock=LockService.getDocumentLock(); lock.waitLock(30000);
+  try {
+    const v=answers_(e), s=sheet_(CFG.master,HEAD), old=findByEmail_(s,v.email);
+    const person=rosterPerson_(v.email);
+    if (!person) throw Error('教師名冊找不到此 Email，交由承辦人核對');
+    if (isChange &amp;&amp; !old) throw Error('修改信箱與原填報信箱不符，未更動總表');
+    if (!isChange &amp;&amp; v.name.trim()!==person.name.trim()) throw Error('姓名與教師名冊不符');
+    const id=old?String(s.getRange(old,12).getValue()||''):'';
+    const row=[CFG.year,person.name,v.email,person.role,v.day,v.start,v.end,v.klass,v.place,v.observers,'待同步',id,new Date()];
+    const n=old||s.getLastRow()+1;
+    s.getRange(n,6,1,2).setNumberFormat('@'); // 時間當文字存，不讓試算表自動轉換
+    s.getRange(n,1,1,HEAD.length).setValues([row]);
+    syncRow_(s,n);
+  } finally { lock.releaseLock(); }
+}
+
+function targetCalendar_() {
+  let id=CFG.calendarId;
+  if(!id){
+    const p=PropertiesService.getDocumentProperties();
+    id=p.getProperty('DEMO_CALENDAR_ID');
+    if(!id||!CalendarApp.getCalendarById(id)){
+      id=CalendarApp.createCalendar('公開課練習日曆',{color:CalendarApp.Color.TEAL}).getId();
+      p.setProperty('DEMO_CALENDAR_ID',id);
+    }
+  }
+  const c=CalendarApp.getCalendarById(id);
+  if(!c)throw Error('無法存取指定日曆');
+  return c;
+}
+function owned_(cal,event) {
+  if(!event)return false;
+  const a=new Date(event.getStartTime().getTime()-60000), b=new Date(event.getEndTime().getTime()+60000);
+  return cal.getEvents(a,b).some(x=&gt;x.getId()===event.getId());
+}
+function syncRow_(s,n) {
+  const r=s.getRange(n,1,1,HEAD.length).getValues()[0];
+  const day=r[4] instanceof Date?Utilities.formatDate(r[4],CFG.tz,'yyyy-MM-dd'):String(r[4]).replaceAll('/','-');
+  const cal=targetCalendar_(), start=new Date(day+'T'+time_(r[5])+':00+08:00');
+  const end=new Date(day+'T'+time_(r[6])+':00+08:00');
+  const name=String(r[1]), id=String(r[11]||'');
+  let ev=id?cal.getEventById(id):null;
+  if(ev &amp;&amp; (!owned_(cal,ev)||ev.getTitle()!==name))ev=null;
+  // 只在同時段搜尋「同一教師」；同一天別的教師不會被覆寫。
+  if(!ev)ev=cal.getEvents(new Date(start.getTime()-60000),new Date(end.getTime()+60000))
+    .find(x=&gt;x.getTitle()===name &amp;&amp; x.getStartTime().getTime()===start.getTime())||null;
+  const description='授課班級：'+r[7]+'\n觀課人員：'+r[9];
+  if(ev){ev.setTime(start,end);ev.setLocation(String(r[8]));ev.setDescription(description);}
+  else ev=cal.createEvent(name,start,end,{location:String(r[8]),description});
+  s.getRange(n,11,1,3).setValues([['已同步',ev.getId(),new Date()]]);
+}
+function syncAllLessons() {
+  const s=sheet_(CFG.master,HEAD), failures=[];
+  for(let n=2;n&lt;=s.getLastRow();n++){
+    try{syncRow_(s,n);}catch(err){s.getRange(n,11).setValue('待確認：'+err.message);failures.push(n);}
+  }
+  SpreadsheetApp.getUi().alert('同步完成；待確認資料列：'+(failures.join('、')||'無'));
+}
+
+function doGet() {
+  const email=Session.getActiveUser().getEmail().toLowerCase();
+  if(!email.endsWith('@'+CFG.domain))return HtmlService.createHtmlOutput('請以學校信箱登入查看。');
+  return HtmlService.createTemplateFromFile('Dashboard').evaluate().setTitle(CFG.year+'學年度公開課一覽');
+}
+function dashboardData() {
+  const viewer=Session.getActiveUser().getEmail().toLowerCase();
+  if(!viewer.endsWith('@'+CFG.domain))throw Error('請使用學校信箱登入');
+  const s=sheet_(CFG.master,HEAD), roster=sheet_(CFG.roster,['姓名','電子郵件','職稱']);
+  const rows=s.getLastRow()&lt;2?[]:s.getRange(2,1,s.getLastRow()-1,HEAD.length).getValues()
+    .filter(r=&gt;Number(r[0])===CFG.year).map(r=&gt;({name:r[1],role:r[3],day:dateText_(r[4]),
+      time:timeText_(r[5])+'–'+timeText_(r[6]),klass:r[7],place:r[8],observers:r[9],status:r[10]}));
+  const filled=new Set(s.getLastRow()&lt;2?[]:s.getRange(2,3,s.getLastRow()-1,1).getValues().map(r=&gt;String(r[0]).toLowerCase()));
+  const missing=roster.getLastRow()&lt;2?[]:roster.getRange(2,1,roster.getLastRow()-1,3).getValues()
+    .filter(r=&gt;r[1]&amp;&amp;!filled.has(String(r[1]).toLowerCase())).map(r=&gt;({name:r[0],role:r[2]}));
+  const p=PropertiesService.getDocumentProperties();
+  return {year:CFG.year,rows,missing,newUrl:p.getProperty('NEW_FORM_URL')||'',changeUrl:p.getProperty('CHANGE_FORM_URL')||''};
+}
+function timeText_(v){try{return time_(v);}catch(err){return String(v||'');}}
+function dateText_(v){return v instanceof Date?Utilities.formatDate(v,CFG.tz,'yyyy/MM/dd'):String(v).replaceAll('-','/');}
+
+function buildNoticeQueue() {
+  const data=dashboardData(), s=sheet_(CFG.notices,NOTICE_HEAD);
+  if(s.getLastRow()&gt;1)s.getRange(2,1,s.getLastRow()-1,NOTICE_HEAD.length).clearContent();
+  const p=PropertiesService.getDocumentProperties();
+  const newUrl=p.getProperty('NEW_FORM_URL')||'',changeUrl=p.getProperty('CHANGE_FORM_URL')||'';
+  const dashboard=ScriptApp.getService().getUrl()||'請填儀表板網址';
+  const out=[];
+  data.missing.forEach(x=&gt;{const person=rosterName_(x.name);if(person)out.push([false,'未填寫',x.name,person,'【公開課】請填報公開課資料',x.name+'老師您好：請填報公開課時間：'+newUrl+'\n公開課一覽：'+dashboard+'\n請使用學校信箱查看。','','']);});
+  data.rows.forEach(x=&gt;{const person=rosterName_(x.name);if(!person)return;
+    const correction=String(x.status).includes('待確認')||String(x.status).includes('待補');
+    const kind=correction?'資料修正':'資料確認';
+    const body=x.name+'老師您好：您的公開課資料為 '+x.day+' '+x.time+'，地點 '+x.place+'，觀課人員 '+x.observers+'。\n請以學校信箱查看：'+dashboard+'\n如需修改：'+changeUrl;
+    out.push([false,kind,x.name,person,'【公開課】'+kind,body,'','']);
+  });
+  if(out.length){s.getRange(2,1,out.length,NOTICE_HEAD.length).setValues(out);s.getRange(2,1,out.length,1).insertCheckboxes();}
+}
+function rosterName_(name){const s=sheet_(CFG.roster,['姓名','電子郵件','職稱']);if(s.getLastRow()&lt;2)return '';
+  const found=s.getRange(2,1,s.getLastRow()-1,3).getValues().filter(r=&gt;String(r[0])===String(name));
+  return found.length===1?String(found[0][1]):'';}
+function selectAllNotices(){const s=sheet_(CFG.notices,NOTICE_HEAD);if(s.getLastRow()&gt;1)s.getRange(2,1,s.getLastRow()-1,1).setValue(true);}
+function sendSelectedNotices(){const s=sheet_(CFG.notices,NOTICE_HEAD), lock=LockService.getDocumentLock();lock.waitLock(30000);
+  try{for(let n=2;n&lt;=s.getLastRow();n++){const r=s.getRange(n,1,1,NOTICE_HEAD.length).getValues()[0];
+    if(r[0]!==true||r[6])continue; // 已寄送者不重寄
+    try{MailApp.sendEmail(String(r[3]),String(r[4]),String(r[5]));s.getRange(n,7,1,2).setValues([[new Date(),'已寄送']]);}
+    catch(err){s.getRange(n,8).setValue('失敗：'+err.message);}
+  }}finally{lock.releaseLock();}}
+</textarea>
+<textarea class="src" id="src-full-html" readonly>&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;base target="_top"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;style&gt;
+    :root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#123b43;background:#f3f7f6}
+    *{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#113e49,#0a686a);color:white;padding:32px max(20px,4vw)}
+    h1{margin:0 0 10px;font-size:clamp(24px,4vw,38px)}p{line-height:1.6}main{max-width:1300px;margin:auto;padding:24px 18px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}a.button,button{display:inline-block;border:0;border-radius:10px;padding:11px 16px;background:#fff;color:#064b56;font-weight:700;text-decoration:none;cursor:pointer}
+    button{background:#d7eeee}.card{background:white;border:1px solid #dce7e6;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 6px 18px #123b4310}
+    .missing{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff2e0;border:1px solid #eed7a5;border-radius:20px;padding:5px 10px}
+    input{width:100%;padding:12px;border:1px solid #bdcfce;border-radius:9px;font:inherit;margin-bottom:16px}
+    .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{text-align:left;border-bottom:1px solid #e3eeee;padding:12px 10px;vertical-align:top}th{background:#e7f2f0;position:sticky;top:0}td{overflow-wrap:anywhere}
+    .ok{color:#157444}.pending{color:#a94336;font-weight:700}.empty{color:#647b7d}
+    @media(max-width:700px){header{padding:24px 18px}main{padding:16px 10px}.card{padding:14px}}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1 id="title"&gt;公開課狀態一覽&lt;/h1&gt;
+    &lt;p&gt;查看公開課日期、時間、地點及觀課人員。此頁須使用學校信箱登入。&lt;/p&gt;
+    &lt;div class="actions"&gt;&lt;a id="newLink" class="button" hidden&gt;＋ 新增／補填&lt;/a&gt;&lt;a id="changeLink" class="button" hidden&gt;修改公開課時間&lt;/a&gt;&lt;button type="button" onclick="load()"&gt;重新整理&lt;/button&gt;&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section class="card" aria-labelledby="missingTitle"&gt;&lt;h2 id="missingTitle"&gt;尚未填寫的教師&lt;/h2&gt;&lt;p id="missingCount"&gt;&lt;/p&gt;&lt;div id="missing" class="missing"&gt;&lt;/div&gt;&lt;/section&gt;
+    &lt;section class="card" aria-labelledby="listTitle"&gt;&lt;h2 id="listTitle"&gt;教師公開課一覽&lt;/h2&gt;&lt;label for="search"&gt;搜尋教師、日期、地點或觀課人員&lt;/label&gt;&lt;input id="search" oninput="render()" autocomplete="off"&gt;
+      &lt;div class="scroll"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;教師&lt;/th&gt;&lt;th&gt;日期&lt;/th&gt;&lt;th&gt;時間&lt;/th&gt;&lt;th&gt;授課班級&lt;/th&gt;&lt;th&gt;地點&lt;/th&gt;&lt;th&gt;觀課人員&lt;/th&gt;&lt;th&gt;狀態&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id="rows"&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;p class="empty" id="message" role="status"&gt;載入中…&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    let data={rows:[],missing:[]};
+    function el(tag,text,cls){const x=document.createElement(tag);x.textContent=String(text??'');if(cls)x.className=cls;return x;}
+    function load(){document.getElementById('message').textContent='載入中…';
+      google.script.run.withSuccessHandler(d=&gt;{data=d;document.getElementById('title').textContent=d.year+'學年度公開課狀態一覽';
+        [['newLink',d.newUrl],['changeLink',d.changeUrl]].forEach(([id,url])=&gt;{const a=document.getElementById(id);if(url){a.href=url;a.hidden=false;}});
+        document.getElementById('missingCount').textContent=d.missing.length+' 位';
+        const box=document.getElementById('missing');box.replaceChildren(...d.missing.map(x=&gt;el('span',x.name+'・'+x.role,'chip')));
+        render();document.getElementById('message').textContent='更新時間：'+new Date().toLocaleString('zh-TW');
+      }).withFailureHandler(e=&gt;document.getElementById('message').textContent='載入失敗：'+e.message).dashboardData();}
+    function render(){const q=document.getElementById('search').value.trim().toLowerCase();const body=document.getElementById('rows');
+      const rows=data.rows.filter(r=&gt;[r.name,r.day,r.time,r.place,r.observers].join(' ').toLowerCase().includes(q));
+      body.replaceChildren(...rows.map(r=&gt;{const tr=document.createElement('tr');
+        [r.name+'\n'+r.role,r.day,r.time,r.klass,r.place,r.observers,r.status].forEach((v,i)=&gt;{const td=el('td',v,i===6?(String(v).includes('已同步')?'ok':'pending'):'');td.style.whiteSpace='pre-line';tr.append(td);});return tr;}));
+      if(!rows.length){const tr=document.createElement('tr'),td=el('td','沒有符合的資料','empty');td.colSpan=7;tr.append(td);body.append(tr);}
+    }
+    load();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 </textarea>
 <textarea class="src" id="src-cal-gs" readonly>/**
  * 範例專案 2：公開課填報 → 自動排進 Google 行事曆（工作坊練習用）
