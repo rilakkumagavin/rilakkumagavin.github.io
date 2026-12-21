@@ -1,427 +1,579 @@
-<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>講師互動簡報｜教師設計工坊</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgZmlsbD0iIzE0MmUzNSIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTNkOWMxIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBmaWxsPSIjZjhkZmFmIiBkPSJNNDMgMTcgMzUgMzYgMjAgNDZsOS0yMHoiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyLjYiIGZpbGw9IiMxNDJlMzUiLz48L3N2Zz4K"><style>@charset "UTF-8";
-:root{color-scheme:light;--bg:#f8f5eb;--paper:#fffdf7;--ink:#17262d;--muted:#45555a;--line:#c8cec5;--teal:#12574e;--mint:#d7efe4;--sand:#f8dfaf;--orange:#b64924;--deep:#142e35;--radius:20px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--font:system-ui,"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 var(--font)}a{color:var(--teal);text-underline-offset:.19em}a:hover{text-decoration-thickness:2px}button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.48}img,svg{max-width:100%;height:auto}h1,h2,h3,p{margin:0 0 .68em}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.13;letter-spacing:-.05em}h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.28}h3{line-height:1.3}section{scroll-margin-top:16px}.wrap{max-width:1140px;margin:auto;padding:0 clamp(16px,4vw,42px)}.muted{color:var(--muted)}.card{border:1px solid var(--line);background:var(--paper);padding:clamp(16px,3vw,30px);border-radius:var(--radius);min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.stack>*+*{margin-top:18px}.pill,.tag{display:inline-block;padding:.23em .74em;border-radius:999px;background:var(--mint);color:var(--teal);font-weight:730;font-size:.82rem;letter-spacing:.02em}.button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1rem;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:white;font-weight:730;text-decoration:none;text-align:center}.button.secondary,.btn.secondary{background:transparent;color:var(--teal)}.button:hover,.btn:hover{box-shadow:inset 0 0 0 1px currentColor}.actions{display:flex;flex-wrap:wrap;gap:8px}.mastbar{border-bottom:1px solid var(--line);background:var(--paper)}.mastbar .wrap{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-weight:850;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}.logo{width:24px;height:24px;margin:0;flex:0 0 auto}.eyebrow{color:var(--teal);font:800 .88rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.callout{padding:14px 18px;background:var(--mint);border-radius:12px;border-left:4px solid var(--teal)}.skip{position:absolute;top:6px;left:6px;transform:translateY(-180%);background:white;padding:8px;z-index:5}.skip:focus{transform:none}:focus-visible{outline:3px solid #ab471b;outline-offset:3px}pre,code{font-family:var(--mono)}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e9efe8;padding:12px;border-radius:9px}label{font-weight:670}textarea{width:100%;min-height:95px}footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
-@media(print){.button,.btn,.skip,.no-print,.mastbar{display:none!important}body{background:white;color:black;font-size:11pt}.wrap{max-width:none;padding:0}.card{break-inside:avoid}.card,pre,.callout{background:white}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style><style>:root{--deck:#132f35;--deck2:#1e464a;--white:#fbf8ee;--soft:#c4dbd4;--chalk:#a9dec8}body{min-height:100vh;background:#e8ede2}.toolbar,.controls{max-width:1260px;margin:auto;padding:10px clamp(12px,3vw,24px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.toolbar{min-height:64px}.tools,.nav-buttons,.clock{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.toolbar button,.controls button,select{padding:.42em .66em;min-height:40px;border:1px solid #849a8f;border-radius:8px;background:#fcfbf2;font-weight:660}#main{max-width:1260px;margin:auto;padding:0 clamp(12px,3vw,24px)}#stage{position:relative;isolation:isolate;border-radius:18px;padding:clamp(20px,4.7vw,64px);background:radial-gradient(ellipse at 92% 6%,#275750,var(--deck) 69%);color:var(--white);min-height:min(68vh,670px);display:flex;align-items:center;box-shadow:0 10px 28px #233c3021;overflow:hidden}#stage::after{content:"";position:absolute;right:-5rem;top:-10rem;width:25rem;height:25rem;border:1px solid #a6e9cd55;border-radius:50%;box-shadow:0 0 0 52px #adffdf0b,0 0 0 105px #adffdf0a;z-index:-1;pointer-events:none}#stage .inner{width:100%}#stage h1{font-size:clamp(1.9rem,5vw,4.7rem);max-width:19ch;margin:.18em 0 .30em;letter-spacing:-.044em}#stage .hero-title{font-size:clamp(2.1rem,5.2vw,4.85rem);max-width:20ch}#stage .deck-label{font:770 clamp(.76rem,1.4vw,1rem)/1.5 var(--mono);color:var(--chalk);letter-spacing:.11em;text-transform:uppercase}#stage .lead{font-size:clamp(1.05rem,2.05vw,1.63rem);line-height:1.46;color:#edf5ee;max-width:45em;margin:0 0 1em}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:0;padding:0;list-style:none}.tile{min-width:0;border:1px solid #aacbc678;background:#0b2429a8;border-radius:12px;padding:clamp(10px,2vw,19px);font-size:clamp(.93rem,1.55vw,1.25rem);line-height:1.52}.tile strong{display:block;color:#ffdda4;font-size:1.02em;margin-bottom:.17em}.slide-action{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.slide-action a,.quiz button,.reveal{background:#f8dfaf;color:#242c27;border:1px solid transparent;border-radius:9px;font-weight:790;min-height:43px;padding:.47em .8em;text-decoration:none}.quiz button[aria-pressed=true]{border-color:#fbf8ee;box-shadow:0 0 0 2px #142e35,0 0 0 4px #ead3a8}.quiz-options{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.feedback{color:var(--soft);line-height:1.55;max-width:53em}.feedback:empty{display:none}.reveal-content{padding:.7rem 1rem;border-left:3px solid #ffdda4;color:#f7efdc;margin-top:.6rem;background:#10282f;line-height:1.5}.reveal-content[hidden]{display:none}#notes{color:var(--ink);padding:12px 14px;background:#fffbed;margin:10px 0 0;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px}#notes p{margin:0}.clock strong{font:800 1.1rem/1.2 var(--mono);min-width:58px;text-align:center}#jump{max-width:min(41vw,370px)}#progress{height:4px;background:var(--teal);max-width:100%;transition:width 160ms}.keyhelp{text-align:center;color:#3e5354;font-size:.83em;padding:4px 12px;margin-bottom:8px}.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#print-deck{display:none}#stage :focus-visible{outline-color:#ffe1a8}@media(max-width:650px){#stage{min-height:0}#jump{max-width:56vw}.nav-buttons button span{display:none}.controls{align-items:start}.toolbar .tools{width:100%}.toolbar .tools select{max-width:49%;font-size:.88rem}.toolbar button,.controls button{font-size:.88rem}}
-@media print{body{background:white}body>header,body>main,body>nav,body>.skip,#progress,.keyhelp{display:none!important}#print-deck{display:block}.print-slide{break-inside:avoid;border-bottom:1px solid #777;padding:10px 0}.print-slide h2,.print-slide p,.print-slide ul{margin:0 0 4px}}
-@media screen{
-html,body{height:100%;overflow:hidden}
-body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto 4px auto;grid-template-columns:minmax(0,1fr);font-size:clamp(15px,1.25vw,21px)}
-.toolbar,.controls,#main{width:100%;max-width:1700px;margin:0 auto}
-#main{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0}
-#stage{display:block;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0;background:radial-gradient(ellipse at 94% 0%,#235c55,#102d34 75%);overflow-wrap:anywhere}
-#stage::after{display:none}
-#stage .inner{padding:clamp(20px,3.7vmin,58px) clamp(20px,4.2vw,84px);min-height:100%;display:flex;flex-direction:column;justify-content:center}
-#stage h1,#stage h1.hero-title{max-width:none;font-size:clamp(29px,min(4.3vw,6.7vh),78px);line-height:1.22;letter-spacing:-.025em;text-wrap:balance;margin:.18em 0 .34em}
-#stage h1.hero-title{font-size:clamp(32px,min(5.1vw,8vh),88px)}
-#stage .lead{font-size:clamp(18px,min(2.1vw,3.5vh),34px);margin:0 0 .85em;text-wrap:pretty}
-#stage .deck-label{font-size:clamp(14px,1.3vw,21px);margin:0 0 6px}
-.tiles{gap:clamp(12px,1.6vw,30px);grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr))}
-.tile{font-size:clamp(17px,min(1.7vw,2.85vh),28px);padding:clamp(12px,1.85vh,26px);position:relative}
-.tile strong{font-size:1.09em}.sequence{gap:3vw}
-.sequence li+li:before{content:"→";font-family:sans-serif;font-weight:400;position:absolute;left:-3vw;top:50%;transform:translateY(-50%);width:3vw;text-align:center;color:#a9dec8;font-size:1.3em}
-.quiz p{margin:12px 0 8px;font-weight:700}.feedback,.reveal-content{font-size:1.04em}
-#notes{max-height:24vh;overflow:auto}#jump{width:min(34vw,375px);font-variant-numeric:tabular-nums}
-.controls,.toolbar,.nav-buttons,.clock,.tools{flex-wrap:nowrap}
-.clock button,#full{white-space:nowrap}#start{width:6.2em}
-.keyhelp{margin:0;padding:4px 0}.controls{padding-block:9px}
-#stage .leaf{display:grid;grid-template-columns:minmax(0,1fr) 34%;column-gap:3vw;align-content:center}
-.leaf h1,.leaf .deck-label,.leaf .lead,.leaf .reveal-content{grid-column:1/-1}
-.leaf img{grid-column:2;grid-row:4;align-self:center;border-radius:14px}
-.leaf .tiles{grid-column:1;grid-row:4;display:flex;flex-direction:column;gap:8px}
-.leaf .tile{padding:10px 14px}.leaf .tile strong{display:inline;margin-right:.8em}.leaf .tile:before{display:none}
-.leaf .slide-action{grid-column:1/-1}
-@media(max-width:790px){.toolbar,.controls{font-size:14px;padding:6px 10px;min-height:0;gap:5px}.brand{font-size:14px}.toolbar button,.controls button,select{min-height:36px;padding:.35em .42em}#main{padding:0 8px}.keyhelp{font-size:12px}.tiles{display:flex;flex-direction:column;gap:8px}.sequence li+li:before{display:none}.tile strong{display:inline;margin-right:10px}#stage .leaf{display:flex}.leaf img{width:240px;margin-bottom:12px}}
-@media(max-width:680px){.toolbar,.controls{flex-direction:column}.controls{gap:5px}.nav-buttons,.tools,.clock{width:100%;justify-content:center}.nav-buttons button span{display:inline}#jump{flex:1;min-width:0;max-width:none}.keyhelp{font-size:0}.keyhelp a{font-size:14px}.brand{gap:6px}.logo{width:17px}.toolbar .tools select{font-size:14px}#stage .inner{padding:18px}.clock button{min-height:32px}.clock{font-size:13px}}
-@media(max-height:500px){.toolbar .brand,.keyhelp,.clock{display:none}.toolbar,.controls{align-items:center;justify-content:center;padding:3px}.toolbar button,.controls button,select{min-height:30px;padding-block:2px}.tools{justify-content:center}#stage .inner{padding:15px 22px}}
-}
-@media screen{.tools>*+*,.nav-buttons>*+*,.clock>*+*,.quiz-options>*+*,.slide-action>*+*{margin-left:5px}.brand img{margin-right:7px}.leaf img{max-height:28vh}.leaf .tile+.tile{margin-top:6px}.leaf .tiles{gap:0}#stage h1.hero-title{line-height:1.26}.slide-action,.quiz-options{row-gap:6px}#stage .inner{justify-content:flex-start}#stage .inner>:first-child{margin-top:auto}#stage .inner>:last-child{margin-bottom:auto}
-@media(max-width:790px){.tile+.tile{margin-top:7px}.tiles{gap:0}}}
-</style></head>
-<body><a class="skip" href="#stage">跳到簡報內容</a><header class="toolbar"><a href="index.html" class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgZmlsbD0iIzE0MmUzNSIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTNkOWMxIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBmaWxsPSIjZjhkZmFmIiBkPSJNNDMgMTcgMzUgMzYgMjAgNDZsOS0yMHoiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyLjYiIGZpbGw9IiMxNDJlMzUiLz48L3N2Zz4K" alt="">12 / 23　行政工作流</a><div class="tools"><label for="mode" class="visually-hidden">研習長度</label><select id="mode"><option value="120">120 分鐘</option><option value="180">180 分鐘</option></select><button type="button" id="notes-toggle" aria-controls="notes" aria-expanded="false">講師備註</button><button type="button" id="full">全螢幕</button></div></header>
-<main id="main"><noscript><p class="wrap">互動簡報需要 JavaScript。請改開<a href="../facilitator.html">講師手冊</a>。</p></noscript><section id="stage" aria-label="目前投影片" tabindex="-1"></section><aside id="notes" hidden></aside></main>
-<nav class="controls" aria-label="投影片控制"><div class="nav-buttons"><button id="prev" type="button" aria-label="上一張">上一張</button><label for="jump" class="visually-hidden">跳到投影片</label><select id="jump"></select><button id="next" type="button" aria-label="下一張">下一張</button></div><div class="clock" aria-label="活動計時器"><strong id="time" role="timer">00:00</strong><button id="start" type="button">開始計時</button><button id="reset" type="button">重設</button></div></nav>
-<div id="progress" aria-hidden="true"></div><p class="keyhelp">← → 換頁　·　N 備註　·　F 全螢幕　·　Home / End 首尾　·　<a id="learner" href="index.html" target="_blank" rel="noopener">老師實作頁 ↗</a></p><div id="announce" class="visually-hidden" aria-live="polite"></div><div id="print-deck" aria-hidden="true"></div><script>if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){this.textContent='';this.append(...nodes)};window.WORKSHOP_DECKS={
-  "1223": {
-    "date": "12 / 23",
-    "name": "行政工作流",
-    "cards": [
-      {
-        "phase": "開場",
-        "minutes": 10,
-        "title": "AI 幫你寫程式：教師必學的 Google Apps Script 自動化工作流",
-        "lead": "先說清楚一件事怎麼做，才知道哪裡值得自動化。",
-        "tiles": [
-          [
-            "今日任務",
-            "用測試表單做出通知預覽。"
-          ],
-          [
-            "今日界線",
-            "不寄信、不讀正式名單。"
-          ],
-          [
-            "今天有沒有學會",
-            "用三個反例驗收，不只看程式跑完。"
-          ]
-        ],
-        "notes": "先請老師口頭說一件每週都在重做的行政任務；選一件全班都聽得懂的工作帶入。",
-        "interactive": null,
-        "link": null,
-        "extra": false
-      },
-      {
-        "phase": "流程設計",
-        "minutes": 20,
-        "title": "先畫流程，再打開 AI",
-        "lead": "同一位家長送了兩次表單。怎麼分辨重複送出、補件和改報？",
-        "tiles": [
-          [
-            "輸入",
-            "誰填表？怎麼辨認每筆資料？"
-          ],
-          [
-            "例外",
-            "缺資料或重複處理怎麼辦？"
-          ],
-          [
-            "人工確認",
-            "誰能確認名單與通知？"
-          ]
-        ],
-        "notes": "先請老師預測。依序試「漏填手機」、補上 0910000006、再按一次送出，最後改報另一營。請老師說出何時要停下來向家長確認。",
-        "interactive": {
-          "title": "揭曉示範流程",
-          "value": "填報名表 → 回應進試算表 → 驗欄位和唯一編號 → 產生通知預覽 → 承辦人核對。"
-        },
-        "link": "模擬家長填表",
-        "extra": false
-      },
-      {
-        "phase": "程式實作",
-        "minutes": 25,
-        "title": "從對話式 AI 拿到能驗收的程式",
-        "lead": "先請網頁版 AI 分檔產生程式，複製到測試試算表的 Apps Script 專案，執行 setupWorkshop() 並核對授權。",
-        "tiles": [
-          [
-            "Code.gs",
-            "伺服端規則：檢查欄位、處理試算表資料。"
-          ],
-          [
-            "Index.html",
-            "預覽介面：顯示結果，不提供寄送。"
-          ],
-          [
-            "交給 AI 的規格",
-            "分檔輸出、測試資料、預期結果，以及哪些行為禁止。"
-          ]
-        ],
-        "notes": "建議先照給定版本跑通，再請 AI 改單一規則。學員用自己的 Google 測試專案貼上檔案；若授權受阻，改用本課的網頁備援，標記 Apps Script 尚未驗收。",
-        "interactive": null,
-        "link": "開啟程式與步驟",
-        "extra": false
-      },
-      {
-        "phase": "表單與試算表",
-        "minutes": 20,
-        "title": "讓回應自己流進來",
-        "lead": "先手動確認規則，再測事件能否觸發同一條處理流程。",
-        "tiles": [
-          [
-            "Google 表單",
-            "家長填寫 ID、暱稱、營隊與手機。"
-          ],
-          [
-            "試算表",
-            "保留原始回應，另開分頁放預覽。"
-          ],
-          [
-            "提交觸發器",
-            "呼叫 handleFormSubmit，檢查缺漏與重複。"
-          ]
-        ],
-        "notes": "注意 Google 表單容器和試算表容器的提交事件物件不同，要跟範例保持一致。先實際送出一筆合成回應，不用按執行按鈕假裝事件有發生。",
-        "interactive": null,
-        "link": null,
-        "extra": false
-      },
-      {
-        "phase": "休息",
-        "minutes": 10,
-        "title": "休息，順手核對目前進度",
-        "lead": "回來後要把預覽頁部署成測試 Web App。",
-        "tiles": [
-          [
-            "已通過",
-            "至少有一筆測試資料能跑出結果。"
-          ],
-          [
-            "仍卡住",
-            "保留錯誤訊息與發生步驟；回來可用備援頁先完成驗收思考。"
-          ]
-        ],
-        "notes": "休息 10 分鐘。切回簡報前確認講師測試部署可開。",
-        "interactive": null,
-        "link": null,
-        "extra": false
-      },
-      {
-        "phase": "HTML 與部署",
-        "minutes": 25,
-        "title": "讓使用者用網頁開啟預覽",
-        "lead": "HTML 是畫面，Apps Script 仍在 Google 端執行。",
-        "tiles": [
-          [
-            "網頁入口",
-            "doGet() 回傳 HTML。"
-          ],
-          [
-            "兩種連結",
-            "/dev 是編輯者的測試版本；/exec 是版本部署的入口。"
-          ],
-          [
-            "權限檢查",
-            "確認可存取的帳號與執行身分；使用測試資料。"
-          ]
-        ],
-        "notes": "請學員選 Web 應用程式、在可用選項中設最小存取範圍。用允許與未授權帳號驗看；若機構不提供部署選項，切講師展示。不要把 GitHub Pages 當 Apps Script 執行環境。",
-        "interactive": null,
-        "link": "打開部署指南",
-        "extra": false
-      },
-      {
-        "phase": "驗收與遷移",
-        "minutes": 10,
-        "title": "三個反例，比一張成功畫面有用",
-        "lead": "補齊缺欄後再送一次，接著用同一個 ID 改報另一營。兩次都能自動處理嗎？",
-        "tiles": [
-          [
-            "正常",
-            "一筆合法回應產生一筆預覽。"
-          ],
-          [
-            "缺欄",
-            "標記待修，不產生可用預覽。"
-          ],
-          [
-            "重複＋文字欄位",
-            "同一識別碼不重做；前導 0 保留。"
-          ]
-        ],
-        "notes": "讓學員用自己的業務重新寫一條可測條件。120 分鐘版本到這裡；不要為了進階壓縮驗收。",
-        "interactive": {
-          "q": "如果同一筆回應重跑，預覽應該怎麼變？",
-          "choices": [
-            "再多一筆",
-            "維持一筆",
-            "全部清空"
-          ],
-          "ok": 1,
-          "yes": "正確。用穩定識別碼防止重複處理，而不是靠目前的列號。",
-          "no": "回到工作流的業務結果：重跑不是第二次報名。"
-        },
-        "link": "模擬家長填表",
-        "extra": false
-      },
-      {
-        "phase": "進階｜本機環境",
-        "minutes": 15,
-        "title": "clasp 接的是 Apps Script 專案",
-        "lead": "先辨識環境和 ID，不要拿試算表網址代替 Script ID。",
-        "tiles": [
-          [
-            "本機工具",
-            "Node.js / npm、終端機、clasp。"
-          ],
-          [
-            "雲端授權",
-            "開啟 Apps Script API、用測試帳號登入。"
-          ],
-          [
-            "三個 ID",
-            "Script ID 指專案；Spreadsheet ID 指資料；部署 ID 指發布入口。"
-          ]
-        ],
-        "notes": "用測試副本與空目錄示範。若教室設備無安裝權限或帳號不允許，改用預先配置的講師機。不要分享憑證檔。",
-        "interactive": null,
-        "link": "開啟 clasp 操作講義",
-        "extra": true
-      },
-      {
-        "phase": "進階｜代理人協作",
-        "minutes": 25,
-        "title": "請代理人只改一項報名規則",
-        "lead": "修改本機副本 → 看差異 → 跑測試 → 講師確認才同步。",
-        "tiles": [
-          [
-            "需求",
-            "例如多加一種缺欄情況，先寫出預期輸出。"
-          ],
-          [
-            "限制",
-            "只改指定檔；不授權、不寄信、不推送、不部署。"
-          ],
-          [
-            "驗收",
-            "確認正常、缺欄、重複資料的結果都仍正確。"
-          ]
-        ],
-        "notes": "先建立基準副本或 Git 提交，再請代理人只做有限修改。分享畫面前確認終端機沒有憑證；同步只對工作坊測試副本。",
-        "interactive": {
-          "title": "顯示代理人交辦範例",
-          "value": "先列計畫，只改指定的欄位檢查與測試。不要連雲端、不要寄信、不要部署。最後列出差異與各案例結果。"
-        },
-        "link": null,
-        "extra": true
-      },
-      {
-        "phase": "進階｜發布驗證",
-        "minutes": 20,
-        "title": "推送不等於正式發布",
-        "lead": "保留目前可運作的版本。更新後，從使用者的入口再跑一次。",
-        "tiles": [
-          [
-            "同步",
-            "推送更新 Apps Script 專案原始碼。"
-          ],
-          [
-            "發布",
-            "另建立版本並更新測試部署。"
-          ],
-          [
-            "回查",
-            "從 /exec 開啟，確認權限、預覽、回到上一版的方法。"
-          ]
-        ],
-        "notes": "比較編輯版本與已部署版本。最後用同一張驗收表記錄 PASS / FAIL / 未測，不用離線模擬填成 Google 實機通過。",
-        "interactive": null,
-        "link": null,
-        "extra": true
-      }
-    ]
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/23｜讓 Google 表單自己幫你整理報名</title>
+<!--
+  ★ 要改內容：直接改下面每個 <section class="slide"> 裡的文字就好。
+  data-min = 這頁建議幾分鐘；data-notes = 講師備註（按 N 顯示）。
+  想刪掉一頁：整段 <section>…</section> 刪掉即可。
+-->
+<style>
+:root{--bg:#f8f5eb;--paper:#fffdf7;--ink:#17262d;--muted:#55656a;--line:#d5d9cf;--teal:#12574e;--mint:#d7efe4;--sand:#f8dfaf;--orange:#b64924;--deep:#142e35;
+--font:system-ui,"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font)}
+button{font:inherit;cursor:pointer}
+.deck{height:100%;display:flex;flex-direction:column}
+.stage{flex:1;overflow:auto;display:flex;justify-content:center}
+.slide{display:none;width:100%;max-width:1200px;padding:clamp(20px,4vw,56px) clamp(20px,5vw,64px) 32px}
+.slide.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--mint);color:var(--teal);font-weight:800;padding:.25em .8em;border-radius:99px;font-size:clamp(14px,1.4vw,18px)}
+.tag.adv{background:var(--sand);color:#7a4a00}
+h1{font-size:clamp(34px,5.2vw,68px);line-height:1.15;margin:.35em 0 .25em;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.8vw,50px);line-height:1.2;margin:.4em 0 .3em}
+.big{font-size:clamp(20px,2.3vw,30px);line-height:1.55;color:var(--muted);margin:0 0 .8em}
+.big b{color:var(--ink)}
+.row{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px 24px;font-size:clamp(18px,1.9vw,24px);line-height:1.5}
+.card .ico{font-size:clamp(36px,4vw,52px);line-height:1;margin-bottom:8px}
+.card b{display:block;font-size:1.12em;margin-bottom:4px}
+.card small{color:var(--muted);font-size:.85em}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:22px 0;list-style:none;padding:0}
+.flow li{flex:1 1 150px;background:var(--paper);border:2px solid var(--teal);border-radius:16px;padding:16px;text-align:center;font-size:clamp(17px,1.8vw,23px);font-weight:700;position:relative}
+.flow li span{display:block;font-size:clamp(30px,3.4vw,44px);margin-bottom:6px}
+.flow li:not(:last-child)::after{content:"➜";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:22px;z-index:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;font-size:clamp(19px,2vw,26px);line-height:1.45}
+.steps li::before{content:counter(s);flex:0 0 auto;width:1.8em;height:1.8em;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.menu{display:inline-block;background:#eef1ec;border:1px solid #c3cbc2;border-radius:8px;padding:.05em .45em;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;padding:14px 22px;font-size:clamp(18px,1.9vw,24px);text-decoration:none}
+.btn.light{background:var(--paper);color:var(--teal);border:2px solid var(--teal)}
+.btn.done{background:#2f8a5b}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.callout{background:var(--mint);border-left:6px solid var(--teal);border-radius:12px;padding:14px 20px;font-size:clamp(18px,1.9vw,24px);line-height:1.5;margin:16px 0}
+.callout.warn{background:#fff0da;border-color:var(--orange)}
+.reveal{display:none;margin-top:10px;color:var(--teal);font-weight:700}
+.q.open .reveal{display:block}
+.q{cursor:pointer}
+.q .hint{color:var(--muted);font-size:.8em}
+.q.open .hint{display:none}
+table{border-collapse:collapse;width:100%;background:var(--paper);border-radius:14px;overflow:hidden;font-size:clamp(15px,1.6vw,20px)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--mint);color:var(--teal)}
+.ok{color:#146143;font-weight:800}.no{color:var(--orange);font-weight:800}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.flow li:not(:last-child)::after{display:none}}
+.mock{background:#fff;border:2px solid #c9d0c8;border-radius:14px;padding:18px;font-size:clamp(16px,1.7vw,21px);line-height:1.6;box-shadow:0 8px 24px #0001}
+.mock .bar{background:#4285f4;color:#fff;margin:-18px -18px 14px;padding:8px 14px;border-radius:12px 12px 0 0;font-weight:700}
+.mock .pick{background:#ffe8a3;outline:3px solid #f0b400;border-radius:6px;padding:0 .3em}
+pre.prompt{white-space:pre-wrap;background:var(--paper);border:2px dashed var(--teal);border-radius:14px;padding:16px 20px;font:inherit;font-size:clamp(16px,1.65vw,21px);line-height:1.6;margin:12px 0}
+.fill{font-size:clamp(22px,2.6vw,34px);line-height:1.9;background:var(--paper);border-radius:18px;padding:20px 26px;border:2px solid var(--line)}
+.fill u{text-decoration:none;border-bottom:3px solid var(--orange);padding:0 2.2em}
+.sim-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.sim-btns button{border:2px solid var(--teal);background:var(--paper);color:var(--teal);border-radius:12px;padding:10px 16px;font-weight:800;font-size:clamp(16px,1.7vw,21px)}
+.sim-btns button:hover{background:var(--teal);color:#fff}
+#simMsg{min-height:1.6em;font-size:clamp(18px,1.9vw,24px);font-weight:700;color:var(--teal);margin:8px 0}
+.foot{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--deep);color:#dfe9e6;font-size:15px;flex-wrap:wrap}
+.foot button{background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:6px 14px}
+.foot .grow{flex:1}
+#prog{height:5px;background:var(--orange);width:0;transition:width .25s}
+#notes{display:none;background:#fff7e3;border-top:3px solid #f0b400;padding:12px 20px;font-size:18px;line-height:1.55}
+#notes.show{display:block}
+textarea.src{position:absolute;left:-9999px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 22px;border-radius:12px;font-size:20px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="deck">
+<div id="prog"></div>
+<main class="stage" id="stage">
+
+<!-- 1 開場 -->
+<section class="slide" data-min="5" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
+  <span class="tag">12 / 23　開場</span>
+  <h1>讓 Google 表單<br>自己幫你整理報名</h1>
+  <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。</p>
+  <div class="row">
+    <div class="card"><div class="ico">🎯</div><b>今天做出來</b>家長一填表，系統就自動檢查、寫好通知草稿</div>
+    <div class="card"><div class="ico">🛡️</div><b>安全規則</b>只用假資料，<br>不會寄信給任何人</div>
+    <div class="card"><div class="ico">💻</div><b>不用安裝</b>全部在瀏覽器完成，<br>不用下載任何檔案</div>
+  </div>
+</section>
+
+<!-- 2 先看成果 -->
+<section class="slide" data-min="5" data-notes="先讓老師看到終點。左邊是現在：一筆一筆看、自己找漏填。右邊是今天做完的樣子。">
+  <span class="tag">做完長這樣</span>
+  <h2>以前 vs 今天之後</h2>
+  <div class="split">
+    <div class="card"><div class="ico">😩</div><b>以前</b>一筆一筆看回應<br>自己找誰漏填手機<br>同一個人送兩次，要自己刪<br>通知一封一封打</div>
+    <div class="card" style="border-color:var(--teal)"><div class="ico">😄</div><b>今天之後</b>
+      <table style="margin-top:8px"><tr><th>孩子</th><th>狀態</th></tr>
+      <tr><td>小明</td><td class="ok">OK</td></tr>
+      <tr><td>小華</td><td class="no">待補：缺手機</td></tr>
+      <tr><td>小美</td><td class="no">已更新（送出 2 次）</td></tr></table>
+      <small>＋每個人的通知草稿都寫好了</small>
+    </div>
+  </div>
+</section>
+
+<!-- 3 名詞小卡 -->
+<section class="slide" data-min="5" data-notes="只講比喻，不講技術。之後聽到這些詞，請老師翻回這一頁。">
+  <span class="tag">先認識 4 個名詞</span>
+  <h2>聽不懂的時候，回來看這頁</h2>
+  <div class="row">
+    <div class="card"><div class="ico">📝</div><b>Google 表單</b>報名單<small><br>家長填的地方</small></div>
+    <div class="card"><div class="ico">📊</div><b>試算表</b>收件箱<small><br>每填一筆，就多一行</small></div>
+    <div class="card"><div class="ico">🤖</div><b>Apps Script</b>住在試算表裡的小幫手<small><br>照程式幫你做事</small></div>
+    <div class="card"><div class="ico">🔔</div><b>觸發器</b>門鈴<small><br>有人送出表單，小幫手就開始工作</small></div>
+  </div>
+</section>
+
+<!-- 4 流程 -->
+<section class="slide" data-min="15" data-notes="先讓老師猜，再點卡片揭曉。重點：電腦負責檢查和寫草稿，最後一定是人來確認。">
+  <span class="tag">先想清楚流程</span>
+  <h2>報名資料會走這 5 步</h2>
+  <ol class="flow">
+    <li><span>👨‍👩‍👧</span>家長填表</li>
+    <li><span>📊</span>進到試算表</li>
+    <li><span>🔍</span>小幫手檢查</li>
+    <li><span>✉️</span>寫好通知草稿</li>
+    <li><span>🙋</span>老師確認</li>
+  </ol>
+  <p class="big">遇到這些狀況，小幫手該怎麼做？<b>先猜，再點開答案</b></p>
+  <div class="row">
+    <div class="card q"><b>😶 漏填手機</b><span class="hint">點我看答案</span><div class="reveal">標成「待補」，草稿寫：請補填手機</div></div>
+    <div class="card q"><b>🔁 同一人送兩次</b><span class="hint">點我看答案</span><div class="reveal">只留一筆，以最後一次為準</div></div>
+    <div class="card q"><b>🔀 改報別的營隊</b><span class="hint">點我看答案</span><div class="reveal">用同一個報名編號更新，不會變兩筆</div></div>
+  </div>
+</section>
+
+<!-- 5 動手 1 貼程式 -->
+<section class="slide" data-min="15" data-notes="走動巡堂。最常卡：沒刪掉原本的 function myFunction；新增 HTML 檔時名字要打 Index（大寫 I）。">
+  <span class="tag">動手 1／3</span>
+  <h2>把程式貼進試算表</h2>
+  <ol class="steps">
+    <li>開一個新的試算表：網址列打 <span class="menu">sheets.new</span></li>
+    <li>點選單 <span class="menu">擴充功能</span> → <span class="menu">Apps Script</span></li>
+    <li>把裡面原本的字全部刪掉，按下面按鈕 <b>複製 Code.gs</b>，貼上</li>
+    <li>點左邊 <span class="menu">＋</span> → <span class="menu">HTML</span>，檔名打 <b>Index</b>，複製 Index.html 貼上</li>
+    <li>按 <span class="menu">💾 儲存</span></li>
+  </ol>
+  <div class="actions">
+    <button class="btn copy" data-src="src-gs">📋 複製 Code.gs</button>
+    <button class="btn copy" data-src="src-html">📋 複製 Index.html</button>
+  </div>
+</section>
+
+<!-- 6 動手 2 執行與授權 -->
+<section class="slide" data-min="10" data-notes="授權畫面是老師最害怕的地方。說明：這是你自己寫的程式，所以 Google 會跳出「未驗證」，用自己的帳號就沒問題。學校帳號若被擋，改用個人帳號或看講師示範。">
+  <span class="tag">動手 2／3</span>
+  <h2>按執行，跳出警告不要怕</h2>
+  <div class="split">
+    <ol class="steps" style="margin:0">
+      <li>上方選 <span class="menu">setupWorkshop</span>，按 <span class="menu">▶ 執行</span></li>
+      <li>跳出「需要授權」→ 按 <span class="menu">審查權限</span>，選自己的帳號</li>
+      <li>看到「Google 尚未驗證」→ 點 <span class="menu">進階</span> → <span class="menu">前往（不安全）</span></li>
+      <li>按 <span class="menu">允許</span></li>
+    </ol>
+    <div>
+      <div class="mock"><div class="bar">Google</div>⚠️ Google 尚未驗證這個應用程式<br><br><span class="pick">進階</span><br>前往「未命名的專案」<span class="pick">（不安全）</span></div>
+      <div class="callout">為什麼會「不安全」？<br>因為這是<b>你自己剛做的程式</b>，Google 還不認識它而已。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 動手 3 填表看結果 -->
+<section class="slide" data-min="15" data-notes="請每位老師填 1 筆正常的。填完回試算表看「通知預覽」分頁，會自動多一行。這就是門鈴（觸發器）在工作。">
+  <span class="tag">動手 3／3</span>
+  <h2>填一筆，看它自動跑出來</h2>
+  <ol class="steps">
+    <li>回到試算表，打開最前面的 <span class="menu">從這裡開始</span> 分頁</li>
+    <li>點 ① 的連結，用假資料填一筆，送出</li>
+    <li>打開 <span class="menu">通知預覽</span> 分頁 → 多出一行、草稿寫好了 🎉</li>
+  </ol>
+  <div class="callout">🔔 你沒有按任何按鈕，它自己跑了：這就是<b>門鈴（觸發器）</b>。<br>程式在剛剛那一步已經幫你裝好了。</div>
+</section>
+
+<!-- 8 休息 -->
+<section class="slide" data-min="10" data-notes="休息時巡堂，幫卡住的老師處理授權或貼錯檔案。">
+  <span class="tag">休息</span>
+  <h1>休息 10 分鐘 ☕</h1>
+  <p class="big">卡住了沒關係：<b>把錯誤畫面截圖</b>，休息時拿來給我看。</p>
+  <div class="row">
+    <div class="card"><div class="ico">✅</div><b>已經完成</b>預覽分頁有出現一行</div>
+    <div class="card"><div class="ico">🆘</div><b>還沒成功</b>舉手，或截圖給講師</div>
+  </div>
+</section>
+
+<!-- 9 故意填錯 -->
+<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師回到自己的表單真的填一次。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
+  <span class="tag">驗收</span>
+  <h2>故意填錯，看它會不會出包</h2>
+  <p class="big">按按鈕模擬家長填表，<b>先猜結果，再看表格</b>。</p>
+  <div class="sim-btns">
+    <button data-case="ok">① 正常填寫</button>
+    <button data-case="miss">② 漏填手機</button>
+    <button data-case="dup">③ 同一人再送一次</button>
+    <button data-case="zero">④ 手機開頭的 0 不見了</button>
+    <button data-case="reset" style="border-color:#999;color:#666">重來</button>
+  </div>
+  <div id="simMsg"></div>
+  <table><thead><tr><th>編號</th><th>孩子</th><th>營隊</th><th>手機</th><th>狀態</th></tr></thead><tbody id="simBody"><tr><td colspan="5" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr></tbody></table>
+  <div class="callout">換你：回到自己的表單，<b>真的填一筆漏填的</b>，看看預覽分頁怎麼寫。</div>
+</section>
+
+<!-- 10 變成網址 -->
+<section class="slide" data-min="15" data-notes="存取權先選「只有我自己」，練習完再視需要改成學校網域。網址列結尾是 /exec 的才是正式連結。">
+  <span class="tag">分享結果</span>
+  <h2>把預覽變成一個網址</h2>
+  <ol class="steps">
+    <li>在 Apps Script 右上角按 <span class="menu">部署</span> → <span class="menu">新增部署作業</span></li>
+    <li>類型選 <span class="menu">網頁應用程式</span></li>
+    <li>誰可以存取：先選 <span class="menu">只有我自己</span></li>
+    <li>按 <span class="menu">部署</span>，複製網址，貼到瀏覽器打開</li>
+  </ol>
+  <div class="callout">網頁只顯示<b>草稿</b>，不會寄信。要分享給同事時，再把存取權改成學校的人。</div>
+</section>
+
+<!-- 11 帶回家 -->
+<section class="slide" data-min="10" data-notes="每位老師寫一句自己的版本，貼到 Padlet 或念出來。這句話就是之後給 AI 的需求。">
+  <span class="tag">帶回家</span>
+  <h2>換成你自己的工作</h2>
+  <p class="big">把這句話填完，就是一份給 AI 的需求：</p>
+  <div class="fill">當 <u></u> 送出 <u></u> 時，<br>我希望自動 <u></u>，<br>如果 <u></u>，就 <u></u>。</div>
+  <div class="callout">例：當<b>家長</b>送出<b>回條</b>時，我希望自動<b>統計人數</b>，如果<b>沒勾選同意</b>，就<b>標成待確認</b>。</div>
+</section>
+
+<!-- 12 進階：請 AI 改 -->
+<section class="slide" data-min="25" data-notes="時間夠再上。示範：把 Code.gs 整份貼給 ChatGPT／Gemini／Claude，加上下面這段，請它只改一個地方。改完貼回去、儲存、重新執行 setupWorkshop。">
+  <span class="tag adv">時間夠再上</span>
+  <h2>請 AI 幫你改一個地方</h2>
+  <p class="big">把 Code.gs 貼給 AI，再加上這段話：</p>
+  <pre class="prompt" id="p1">這是我的 Google Apps Script 程式。
+請只改一個地方：表單多一題「年級」，預覽分頁也要顯示年級，漏填也要標成「待補」。
+其他功能不要動，不要加寄信功能。
+請給我修改後的完整程式，並用中文告訴我改了哪裡。</pre>
+  <div class="actions"><button class="btn copy" data-src="p1">📋 複製這段話</button></div>
+  <div class="callout warn">一次只改一件事。改壞了？把剛剛的 Code.gs 再複製貼上一次就回來了。</div>
+</section>
+
+<!-- 13 進階：發布新版 -->
+<section class="slide" data-min="20" data-notes="常見誤會：改了程式但網址沒變。要到「管理部署作業」→ 鉛筆 → 版本選「新版本」→ 部署。">
+  <span class="tag adv">時間夠再上</span>
+  <h2>存檔 ≠ 交作業</h2>
+  <div class="split">
+    <div class="card"><div class="ico">💾</div><b>儲存</b>只有你自己看到改好的程式<small><br>就像作業寫完放在書包</small></div>
+    <div class="card" style="border-color:var(--teal)"><div class="ico">📮</div><b>發布新版本</b>網址打開才會是新的<small><br>就像把作業交給老師</small></div>
+  </div>
+  <ol class="steps">
+    <li><span class="menu">部署</span> → <span class="menu">管理部署作業</span></li>
+    <li>按 <span class="menu">✏️</span>，版本選 <span class="menu">新版本</span> → <span class="menu">部署</span></li>
+    <li>重新整理網址，確認變成新的</li>
+  </ol>
+</section>
+
+<!-- 14 進階：寫需求給 AI -->
+<section class="slide" data-min="10" data-notes="把第 11 頁那句話，擴寫成下面的格式，貼給 AI 就能從零做出自己的版本。">
+  <span class="tag adv">時間夠再上</span>
+  <h2>從零做自己的版本</h2>
+  <p class="big">照這個格式寫給 AI，它就會給你可以貼上的程式：</p>
+  <pre class="prompt" id="p2">請幫我寫 Google Apps Script（綁在試算表上）。
+【資料】表單有這些題目：＿＿＿、＿＿＿、＿＿＿
+【要做的事】每收到一筆就檢查：＿＿＿
+【結果】在新分頁列出：＿＿＿
+【不能做】不要寄信、不要刪除原始資料
+【給我】完整程式＋每段中文註解＋一步一步的貼上教學</pre>
+  <div class="actions"><button class="btn copy" data-src="p2">📋 複製這個格式</button></div>
+</section>
+
+<!-- 15 結尾 -->
+<section class="slide" data-min="5" data-notes="收尾：請老師說一個回去想自動化的工作。">
+  <span class="tag">今天學到</span>
+  <h1>三件事帶回去</h1>
+  <div class="row">
+    <div class="card"><div class="ico">🗺️</div><b>先想流程</b>先說清楚怎麼做，<br>再請 AI 寫</div>
+    <div class="card"><div class="ico">📋</div><b>複製貼上就能跑</b>不用安裝，<br>瀏覽器就夠了</div>
+    <div class="card"><div class="ico">🧪</div><b>故意填錯來驗收</b>填錯也處理對，<br>才算真的完成</div>
+  </div>
+</section>
+
+</main>
+<div id="notes"></div>
+<div class="foot">
+  <button id="prev">◀ 上一頁</button>
+  <span id="count"></span>
+  <button id="next">下一頁 ▶</button>
+  <span class="grow"></span>
+  <span id="timer">⏱ --</span>
+  <button id="tbtn">開始計時</button>
+  <button id="nbtn">講師備註 (N)</button>
+  <button id="fbtn">全螢幕 (F)</button>
+</div>
+</div>
+<div class="toast" id="toast">已複製！到 Apps Script 按 Ctrl+V 貼上</div>
+
+<textarea class="src" id="src-gs" readonly>/**
+ * 營隊報名小幫手（工作坊測試用）
+ * 用法：選上方的 setupWorkshop，按「執行」。只要做一次。
+ * 安全：只用假資料，不寄信、不刪資料。
+ */
+
+const OUT_NAME = '通知預覽';
+const START_NAME = '從這裡開始';
+
+/** 第一次使用：建立測試表單、預覽分頁、門鈴（觸發器） */
+function setupWorkshop() {
+  const ss = SpreadsheetApp.getActive();
+  const props = PropertiesService.getDocumentProperties();
+
+  // 1. 建立（或沿用）測試表單
+  let form;
+  const oldId = props.getProperty('FORM_ID');
+  try { if (oldId) form = FormApp.openById(oldId); } catch (err) { form = null; }
+  if (!form) {
+    form = FormApp.create('營隊報名（測試用）');
+    form.setDescription('工作坊練習用，請填假資料。');
+    form.addTextItem().setTitle('報名編號').setHelpText('例如 A001').setRequired(false);
+    form.addTextItem().setTitle('孩子暱稱').setRequired(false);
+    form.addMultipleChoiceItem().setTitle('營隊')
+      .setChoiceValues(['星光營', '海洋營', '森林營']).setRequired(false);
+    form.addTextItem().setTitle('家長手機').setHelpText('例如 0910000001').setRequired(false);
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+    props.setProperty('FORM_ID', form.getId());
   }
-};</script><script>'use strict';
-(() => {
-const decks = window.WORKSHOP_DECKS;
-const $ = id => document.getElementById(id);
-const p = new URLSearchParams(location.search);
-const day = Object.keys(decks)[0];
-let mode = p.get('mode') === '120' ? '120' : '180';
-let index = Math.max(0,(Number(location.hash.slice(1)) || 1) - 1);
-let showNotes = false, remaining = 0, deadline = null, ticker = null;
-const el = (name,text,cls) => { const n = document.createElement(name); if(text) n.textContent=text; if(cls)n.className=cls; return n; };
-const active = () => decks[day].cards.filter(c => mode === '180' || !c.extra);
-const learner = () => 'index.html';
-function showTime() {
-  $('time').textContent = String(Math.floor(remaining/60)).padStart(2,'0') + ':' + String(remaining%60).padStart(2,'0');
-  $('start').textContent = deadline ? '暫停' : (remaining>0 ? '開始計時' : '時間到');
-  $('start').disabled = !deadline && remaining === 0;
+  SpreadsheetApp.flush();
+
+  // 2. 建立「從這裡開始」說明分頁
+  const start = ss.getSheetByName(START_NAME) || ss.insertSheet(START_NAME, 0);
+  start.clear();
+  start.getRange('A1:B5').setValues([
+    ['① 填表單（假資料）', form.getPublishedUrl()],
+    ['② 看結果', '點下方「' + OUT_NAME + '」分頁'],
+    ['③ 修改表單題目', form.getEditUrl()],
+    ['提醒', '這是測試表單，不會寄信給任何人。'],
+    ['', '']
+  ]);
+  start.setColumnWidth(1, 180).setColumnWidth(2, 520);
+  start.getRange('A1:A4').setFontWeight('bold');
+
+  // 3. 建立預覽分頁
+  const out = ss.getSheetByName(OUT_NAME) || ss.insertSheet(OUT_NAME);
+  out.clear();
+  out.appendRow(['報名編號', '孩子暱稱', '營隊', '家長手機', '狀態', '通知草稿']);
+  out.getRange('A:D').setNumberFormat('@'); // 當文字存，手機開頭的 0 不會不見
+  out.setFrozenRows(1);
+
+  // 4. 裝門鈴：表單一送出，就執行 handleFormSubmit（先拆掉舊的，避免裝兩個）
+  ScriptApp.getProjectTriggers()
+    .filter(t =&gt; t.getHandlerFunction() === 'handleFormSubmit')
+    .forEach(t =&gt; ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('handleFormSubmit').forSpreadsheet(ss).onFormSubmit().create();
+
+  rebuildPreview();
+  Logger.log('完成！回到試算表，打開「' + START_NAME + '」分頁。表單網址：' + form.getPublishedUrl());
 }
-function stop() { clearInterval(ticker); ticker=null; deadline=null; }
-function tick() { if(!deadline)return; remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000)); if(!remaining){stop();$('announce').textContent='活動時間到';} showTime(); }
-function setTimer(n){stop();remaining=n*60;showTime();}
-function refreshNotes() {
-  $('notes').hidden=!showNotes;
-  $('notes-toggle').setAttribute('aria-expanded',String(showNotes));
+
+/** 門鈴響了（有人送出表單）就會跑這裡 */
+function handleFormSubmit(e) {
+  rebuildPreview();
 }
-async function fullscreen(){
-  try {if(document.fullscreenElement) {await document.exitFullscreen();return;} if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();return;}} catch{}
-  $('announce').textContent='瀏覽器未開放全螢幕。可使用瀏覽器的全螢幕功能。';
+
+/** 找到表單回應的分頁 */
+function findResponseSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  const linked = ss.getSheets().filter(s =&gt; s.getFormUrl());
+  if (linked.length) return linked[linked.length - 1];
+  return ss.getSheets().find(s =&gt; /表單回應|Form Responses/.test(s.getName())) || null;
 }
-function printDeck(cards){
-  const root=$('print-deck');
-  root.replaceChildren(el('h1',decks[day].date+'｜'+decks[day].name));
-  cards.forEach((card,k)=>{
-    const sec=el('section',null,'print-slide');
-    sec.append(el('h2',(k+1)+'｜'+card.title),el('p',card.phase+'・'+card.minutes+' 分'),el('p',card.lead));
-    const ul=el('ul'); card.tiles.forEach(([h,b])=>ul.append(el('li',h+'：'+b)));
-    sec.append(ul,el('p','講師備註：'+card.notes));
-    if(card.interactive?.value)sec.append(el('p','揭曉：'+card.interactive.value));
-    if(card.interactive?.q)sec.append(el('p','提問：'+card.interactive.q+'　答案：'+card.interactive.choices[card.interactive.ok]+'。'+card.interactive.yes));
-    root.append(sec);
+
+/** 每次都從原始回應重新整理一次：同一筆跑幾次，結果都一樣 */
+function rebuildPreview() {
+  const ss = SpreadsheetApp.getActive();
+  const raw = findResponseSheet_();
+  const out = ss.getSheetByName(OUT_NAME);
+  if (!raw || !out) return;
+
+  const rows = raw.getDataRange().getDisplayValues();
+  const head = rows.shift() || [];
+  const col = name =&gt; head.indexOf(name);
+  const cId = col('報名編號'), cName = col('孩子暱稱'), cCamp = col('營隊'), cPhone = col('家長手機');
+
+  const byId = {};   // 同一個編號只留最後一次
+  const count = {};
+  const noId = [];
+  rows.forEach(r =&gt; {
+    const item = {
+      id: (r[cId] || '').trim(),
+      name: (r[cName] || '').trim(),
+      camp: (r[cCamp] || '').trim(),
+      phone: fixPhone_(r[cPhone])
+    };
+    if (!item.id) { noId.push(item); return; }
+    byId[item.id] = item;
+    count[item.id] = (count[item.id] || 0) + 1;
   });
-}
-function render(focus=false){
-  const cards=active(); index=Number.isInteger(index)?Math.min(Math.max(0,index),cards.length-1):0;
-  const c=cards[index];
-  const out=el('div',null,'inner');
-  out.append(el('p',decks[day].date+'  /  '+String(index+1).padStart(2,'0')+'　'+c.phase+'　·　'+c.minutes+' 分','deck-label'),el('h1',c.title,index===0?'hero-title':null),el('p',c.lead,'lead'));
-  const tile=el('ul',null,'tiles');
-  c.tiles.forEach(([label,body])=>{const item=el('li',null,'tile');item.append(el('strong',label),el('span',body));tile.append(item);});
-  out.append(tile);
-  if(day==='1223' && index===0){out.children[1].textContent='AI 幫你寫程式：教師必學的';out.children[1].append(el('br'),document.createTextNode('Google Apps Script 自動化工作流'));}
-  if((day==='1223'&&[1,3,8,9].includes(index))||(day==='1230'&&[1,2,3,5,8].includes(index))) tile.classList.add('sequence');
-  if(day==='1230' && index===3){const img=el('img');img.src='game/leaf.svg';img.alt='觀察葉脈從葉柄延伸到葉尖的方向';out.classList.add('leaf');out.insertBefore(img,tile);}
 
-  if(c.interactive?.title || c.link){
-    const row=el('div',null,'slide-action');out.append(row);
-    if(c.link){ const a=el('a',c.link+' ↗'); const targets = {'模擬家長填表':'index.html#practice','試玩植物特徵搜查隊':'game/index.html',
-      '開啟程式與步驟':'index.html#route',
-      '打開部署指南':'index.html#route',
-      '開啟 clasp 操作講義':'index.html#extension',
-      '開啟教材及 NotebookLM 提示詞':'index.html#flow',
-      '開啟示範與可改範本':'index.html',
-      '開啟技術延伸':'index.html#advanced'
-    }; a.href=targets[c.link] || learner();a.target='_blank';a.rel='noopener';row.append(a);}
-    if(c.interactive?.title){
-      const reveal=el('button',c.interactive.title,'reveal');reveal.type='button'; reveal.setAttribute('aria-expanded','false');reveal.setAttribute('aria-controls','reveal-content');
-      const answer=el('div',c.interactive.value,'reveal-content');answer.id='reveal-content';answer.hidden=true;
-      reveal.onclick=()=>{answer.hidden=!answer.hidden;reveal.setAttribute('aria-expanded',String(!answer.hidden));if(!answer.hidden)answer.scrollIntoView({block:'nearest'});reveal.textContent=answer.hidden?c.interactive.title:'收起答案';};
-      row.append(reveal);out.append(answer);
+  const result = [];
+  Object.keys(byId).forEach(id =&gt; result.push(makeLine_(byId[id], count[id])));
+  noId.forEach(item =&gt; result.push(makeLine_(item, 1)));
+
+  if (out.getLastRow() &gt; 1) out.getRange(2, 1, out.getLastRow() - 1, 6).clearContent();
+  if (result.length) out.getRange(2, 1, result.length, 6).setValues(result);
+}
+
+/** 決定狀態和通知草稿 */
+function makeLine_(item, times) {
+  const missing = [];
+  if (!item.id) missing.push('報名編號');
+  if (!item.name) missing.push('孩子暱稱');
+  if (!item.camp) missing.push('營隊');
+  if (!item.phone) missing.push('家長手機');
+
+  let status, draft;
+  const who = (item.name || '孩子') + '的家長您好：';
+  if (missing.length) {
+    status = '待補';
+    draft = who + '報名資料缺少「' + missing.join('、') + '」，請協助補填，謝謝。';
+  } else if (times &gt; 1) {
+    status = '已更新（送出 ' + times + ' 次）';
+    draft = who + '已收到您更新後的報名：' + item.camp + '。以最後一次為準。';
+  } else {
+    status = 'OK';
+    draft = who + '已收到「' + item.camp + '」報名，行前通知會再寄給您。';
+  }
+  return [item.id, item.name, item.camp, item.phone, status, draft];
+}
+
+/** 手機號碼：910000001 這種掉了 0 的，幫它補回來 */
+function fixPhone_(v) {
+  let p = String(v || '').replace(/[\s-]/g, '');
+  if (/^9\d{8}$/.test(p)) p = '0' + p;
+  return p;
+}
+
+/** 網頁入口：把預覽變成一個網址 */
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index').setTitle('營隊報名・通知預覽');
+}
+
+/** 給網頁讀資料用 */
+function getPreview() {
+  const out = SpreadsheetApp.getActive().getSheetByName(OUT_NAME);
+  return out ? out.getDataRange().getDisplayValues() : [];
+}
+</textarea>
+<textarea class="src" id="src-html" readonly>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;base target="_top"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;style&gt;
+  body { font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; margin: 24px; color: #17262d; }
+  h1 { font-size: 24px; }
+  p { color: #45555a; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border-bottom: 1px solid #ccd; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #d7efe4; }
+  .ok { color: #146143; font-weight: bold; }
+  .warn { color: #b64924; font-weight: bold; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;營隊報名・通知預覽&lt;/h1&gt;
+  &lt;p&gt;這裡只顯示草稿，不會寄信。確認沒問題，再由承辦老師自己發送。&lt;/p&gt;
+  &lt;div id="box"&gt;讀取中…&lt;/div&gt;
+  &lt;script&gt;
+    function show(rows) {
+      if (!rows || rows.length &lt; 2) { document.getElementById('box').textContent = '目前還沒有資料。先去填一筆測試表單吧！'; return; }
+      var html = '&lt;table&gt;&lt;tr&gt;' + rows[0].map(function (h) { return '&lt;th&gt;' + esc(h) + '&lt;/th&gt;'; }).join('') + '&lt;/tr&gt;';
+      rows.slice(1).forEach(function (r) {
+        html += '&lt;tr&gt;' + r.map(function (c, i) {
+          var cls = i === 4 ? (c === 'OK' ? 'ok' : 'warn') : '';
+          return '&lt;td class="' + cls + '"&gt;' + esc(c) + '&lt;/td&gt;';
+        }).join('') + '&lt;/tr&gt;';
+      });
+      document.getElementById('box').innerHTML = html + '&lt;/table&gt;';
     }
-  }
-  if(c.interactive?.q){
-    const quiz=el('div',null,'quiz');quiz.append(el('p',c.interactive.q));
-    const opts=el('div',null,'quiz-options'), result=el('div',null,'feedback');result.setAttribute('role','status');
-    c.interactive.choices.forEach((choice,n)=>{const button=el('button',choice);button.type='button';button.setAttribute('aria-pressed','false');button.onclick=()=>{for(const b of opts.children)b.setAttribute('aria-pressed',String(b===button));result.textContent=n===c.interactive.ok?c.interactive.yes:c.interactive.no;result.scrollIntoView({block:'nearest'});};opts.append(button);});
-    quiz.append(opts,result);out.append(quiz);
-  }
-  $('stage').replaceChildren(out);$('notes').replaceChildren(el('p','講師備註｜'+c.notes));refreshNotes();$('stage').scrollTop=0;$('notes').scrollTop=0;
-  $('mode').value=mode;
-  $('jump').replaceChildren(...cards.map((entry,n)=>new Option((n+1)+' / '+cards.length+'　'+entry.phase,n)));
-  $('jump').value=index;$('prev').disabled=index===0;$('next').disabled=index===cards.length-1;
-  $('learner').href=learner();$('progress').style.width=((index+1)/cards.length*100)+'%';
-  document.title=c.phase+'｜'+decks[day].date+' 講師互動簡報';
-  $('announce').textContent='第 '+(index+1)+' 張，共 '+cards.length+' 張：'+c.title;
-  try{history.replaceState(null,'','?mode='+mode+'#'+(index+1));}catch{}
-  if(focus) $('stage').focus({preventScroll:true});
-  setTimer(c.minutes);printDeck(cards);
-}
-function move(n,focus=false){const next=Math.min(Math.max(n,0),active().length-1);if(next===index)return;index=next;render(focus);}
+    function esc(s) { return String(s).replace(/[&amp;&lt;&gt;"]/g, function (c) { return { '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;' }[c]; }); }
+    google.script.run.withSuccessHandler(show).getPreview();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</textarea>
 
-$('mode').onchange = e=>{mode=e.target.value;render();};
-$('prev').onclick=()=>move(index-1,true);$('next').onclick=()=>move(index+1,true);
-$('jump').onchange=e=>move(Number(e.target.value));
-$('notes-toggle').onclick=()=>{showNotes=!showNotes;refreshNotes();};
-$('full').onclick=fullscreen;
-document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'離開全螢幕':'全螢幕';});
-$('start').onclick=()=>{if(deadline){tick();stop();showTime();}else if(remaining>0){deadline=Date.now()+remaining*1000;ticker=setInterval(tick,200);showTime();}};
-$('reset').onclick=()=>setTimer(active()[index].minutes);
-addEventListener('keydown',e=>{
-  if(!document.getElementById("overlay").hidden)return;if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.closest?.('select,input,textarea,[contenteditable]'))return;
-  if(['PageDown','PageUp','ArrowRight','ArrowLeft','Home','End','n','N','f','F'].includes(e.key))e.preventDefault();
-  if(e.key==='PageDown'||e.key==='ArrowRight')move(index+1,true);
-  if(e.key==='PageUp'||e.key==='ArrowLeft')move(index-1,true);
-  if(e.key==='Home')move(0,true);
-  if(e.key==='End')move(active().length-1,true);
-  if(e.key.toLowerCase()==='n'){showNotes=!showNotes;refreshNotes();}
-  if(e.key.toLowerCase()==='f')fullscreen();
-});
-render();
-})();
-</script><script>
-
-</script><section hidden id="overlay" style="position:fixed;inset:0;top:0;bottom:0;left:0;right:0;background:#fff;z-index:30"><div style="display:flex;align-items:center;justify-content:space-between;background:#112e35;color:white;height:48px;padding:0 12px"><button style="background:#f8dfaf;color:#112e35;border:0;border-radius:6px" id="again">回講師簡報</button><button id="activity" style="background:transparent;color:white;border:0">老師實作頁</button></div><iframe style="border:0;width:100%;height:calc(100% - 48px)" title="研習實作"></iframe></section>
 <script>
-(()=>{const pages={"index.html": "\u003c!doctype html>\u003chtml lang=\"zh-Hant\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>12/23｜行政自動化練習台\u003c/title>\u003cstyle>@charset \"UTF-8\";\n:root{color-scheme:light;--bg:#f8f5eb;--paper:#fffdf7;--ink:#17262d;--muted:#45555a;--line:#c8cec5;--teal:#12574e;--mint:#d7efe4;--sand:#f8dfaf;--orange:#b64924;--deep:#142e35;--radius:20px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--font:system-ui,\"Noto Sans TC\",\"Microsoft JhengHei\",\"PingFang TC\",sans-serif}\n*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 var(--font)}a{color:var(--teal);text-underline-offset:.19em}a:hover{text-decoration-thickness:2px}button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.48}img,svg{max-width:100%;height:auto}h1,h2,h3,p{margin:0 0 .68em}h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1.13;letter-spacing:-.05em}h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.28}h3{line-height:1.3}section{scroll-margin-top:16px}.wrap{max-width:1140px;margin:auto;padding:0 clamp(16px,4vw,42px)}.muted{color:var(--muted)}.card{border:1px solid var(--line);background:var(--paper);padding:clamp(16px,3vw,30px);border-radius:var(--radius);min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.stack>*+*{margin-top:18px}.pill,.tag{display:inline-block;padding:.23em .74em;border-radius:999px;background:var(--mint);color:var(--teal);font-weight:730;font-size:.82rem;letter-spacing:.02em}.button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1rem;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:white;font-weight:730;text-decoration:none;text-align:center}.button.secondary,.btn.secondary{background:transparent;color:var(--teal)}.button:hover,.btn:hover{box-shadow:inset 0 0 0 1px currentColor}.actions{display:flex;flex-wrap:wrap;gap:8px}.mastbar{border-bottom:1px solid var(--line);background:var(--paper)}.mastbar .wrap{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-weight:850;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}.logo{width:24px;height:24px;margin:0;flex:0 0 auto}.eyebrow{color:var(--teal);font:800 .88rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.callout{padding:14px 18px;background:var(--mint);border-radius:12px;border-left:4px solid var(--teal)}.skip{position:absolute;top:6px;left:6px;transform:translateY(-180%);background:white;padding:8px;z-index:5}.skip:focus{transform:none}:focus-visible{outline:3px solid #ab471b;outline-offset:3px}pre,code{font-family:var(--mono)}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e9efe8;padding:12px;border-radius:9px}label{font-weight:670}textarea{width:100%;min-height:95px}footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}\n@media(print){.button,.btn,.skip,.no-print,.mastbar{display:none!important}body{background:white;color:black;font-size:11pt}.wrap{max-width:none;padding:0}.card{break-inside:avoid}.card,pre,.callout{background:white}}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n\u003c/style>\u003cstyle>.gas-topic{padding-block:clamp(1.25rem,4vw,3rem)}.gas-topic h1{font-size:clamp(2.25rem,6vw,4.6rem);line-height:1.06;margin:.35em 0}.gas-lead{max-width:52ch}.eyebrow{font-weight:700;letter-spacing:.045em;margin-bottom:.25rem}.gas-links{display:flex;gap:.65rem 1.1rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}.gas-band{margin-bottom:1.5rem}.gas-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;list-style:none;padding:0}.gas-track li{border:1px solid #8faeaa;border-radius:.7rem;padding:.75rem}.gas-track span{display:block;font-size:.89em}.gas-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.gas-fields label{display:grid;gap:.35rem;font-weight:650}.gas-fields input,.gas-steps textarea{width:100%;box-sizing:border-box;font:inherit;color:#142f35;background:white;border:1px solid #769591;border-radius:.35rem;padding:.55rem}.gas-fields button{justify-self:start}.gas-scroll{overflow:auto}.gas-scroll table{width:100%;min-width:40rem;border-collapse:collapse}.gas-scroll th,.gas-scroll td{text-align:left;vertical-align:top;padding:.67rem;border-bottom:1px solid #b1c9c5}.gas-scroll th{background:#e3f2ee;color:#113c3b}.gas-pass{color:#146143;font-weight:760}.gas-flag{color:#963900;font-weight:760}.gas-steps{list-style:none;padding:0;display:grid;gap:.7rem}.gas-check{cursor:pointer;display:flex;gap:.65rem;font-size:1.18rem;font-weight:760;align-items:center}.gas-check input{inline-size:1.1rem;block-size:1.1rem;accent-color:#126254}.gas-steps details{margin-block:.8rem}.gas-steps textarea{margin:.4rem 0}.gas-footer{padding-block:1.3rem}.gas-topic a:focus-visible,main a:focus-visible,main :is(input,button,summary):focus-visible{outline:3px solid #e38a23;outline-offset:3px}\n@media(max-width:700px){.gas-track,.gas-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.gas-scroll table{min-width:35rem}}\n@media print{nav,.gas-links,.gas-fields,button{display:none!important}.gas-track{break-inside:avoid}.gas-steps li{break-inside:avoid}}\n.lesson,.predict{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}\n.lesson{background:var(--mint);padding:12px 16px;border-radius:10px;margin:14px 0;color:var(--teal);font-weight:700}\n#practice .gas-links{gap:8px}#practice .gas-links button,#guess{border:1px solid #93afa3;border-radius:8px;padding:7px 12px;font:inherit;background:white;color:var(--teal)}\n#practice .gas-links button:is(:hover,[aria-pressed=true]){background:var(--teal);color:white}\n#situation{border-left:4px solid #ce722f;padding:7px 14px;background:#fff3dd}\n.gas-fields>*{min-width:0}.predict{grid-column:1/-1;align-items:end;margin:4px 0 12px}.predict label{max-width:100%}#guess{max-width:100%}#outcome[data-pass=false]{background:#fff0da}td{overflow-wrap:anywhere}.gas-scroll table{table-layout:fixed;min-width:780px}.gas-scroll th:nth-child(1){width:8%}.gas-scroll th:nth-child(2){width:11%}.gas-scroll th:nth-child(6){width:33%}\n@media(max-width:460px){.gas-fields{grid-template-columns:1fr}.lesson{display:grid;gap:2px}}\n\n.lesson,.predict,#practice .gas-links{gap:0}.lesson>*{margin-right:24px}.predict{align-items:flex-end}.predict label{margin-right:14px}#practice .gas-links>*{margin:4px 8px 4px 0}#cases button[aria-pressed=true]{background:#12574e!important;color:white!important}.gas-fields input{min-width:0}\n\u003c/style>\u003c/head>\n\u003cbody>\u003cheader class=\"wrap gas-topic\">\u003cnav aria-label=\"研習導覽\"> · \u003ca href=\"slides.html\">講師簡報\u003c/a> · \u003ca href=\"#practice\">立即練習\u003c/a>\u003c/nav>\u003cp class=\"pill\">12/23 · 教師工作坊 · 120 分鐘＋60 分鐘延伸\u003c/p>\n\u003ch1>把重複的行政工作\u003cbr>做成可驗收的流程\u003c/h1>\n\u003cp class=\"gas-lead\">從一筆營隊報名開始：表單收件，試算表保存資料，Apps Script 分類，網頁只顯示通知預覽。\u003c/p>\n\u003cdiv class=\"gas-links\">\u003ca class=\"button\" href=\"data:application/octet-stream;base64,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\" download=\"gas-workshop-kit.zip\">下載 12/23 練習檔 ZIP\u003c/a>\u003ca href=\"data:application/octet-stream;base64,IyAxMi8yM++9nEFJIOW5q+S9oOWvq+eoi+W8j++8muaVmeW4q+W/heWtuOeahCBHb29nbGUgQXBwcyBTY3JpcHQg6Ieq5YuV5YyW5bel5L2c5rWBCuism+W4q++8mumdkua6quWci+WwjyDpu4Plv5fosarvvZzmlZnluKvpm7bnqIvlvI/ln7rnpI7lj6/lj4PoiIfvvZwxMjAg5YiG6ZCY5qC45b+D77yM5Y+mIDYwIOWIhumQmOW7tuS8uAoKIyMg56CU57+S5oiQ5p6cCuavj+S6uuWBmuWHuuS4gOW8teiHquW3seeahOihjOaUv+W3peS9nOa1geWNoeOAgeS4gOS7veWbm+aDheWig+mpl+aUtuihqO+8m0dvb2dsZSDnkrDlooPmnInmrIrpmZDogIXlj6blrozmiJDoh6rlt7Hlj6/plovllZ/nmoTpgJrnn6XpoJDopr3jgILnhKHms5XmjojmrIrmmYLlj6/mlLnmk43kvZwgR2l0SHViIFBhZ2VzIOeahOeAj+imveWZqOaooeaTrO+8jOWIhumWi+aomeiomOOAjOaooeaTrOmAmumBju+8j0dvb2dsZSDlvoXmuKzjgI3jgIIKCiMjIOevgOWlj+iIh+ism+W4q+aTjeS9nAp8IOaguOW/g+WIhumQmCB8IOism+W4q+WBmuS7gOm6vCB8IOWtuOWToeeVmeS4i+S7gOm6vCB8CnwtLS18LS0tfC0tLXwKfCAwMOKAkzMwIHwg5ZWP44CM5pS25a6M6KGo5Zau77yM54K65LuA6bq86YKE6KaB6YeN5YGa77yf44CN55So57y65qyE6IiH6YeN6KSH55qE5qij5pys55Wr5rWB56iL77yb5pON5L2c5a245ZOh6aCB55qE5qih5pOsIHwg5bel5L2c5rWB5LqU5qC85Y+K5LiA5YCL5Y+v6amX5pS25qKd5Lu2IHwKfCAzMOKAkzU1IHwg57ay6aCBIEFJIOeUn+aIkOWFqeaqlO+8jOWwjeeFp+WuieWFqOeJiO+8m+ekuuevhCBBcHBzIFNjcmlwdCDmiYvli5Xln7fooYzoiIfntIDpjIQgfCDmlrDmuKzoqaboqabnrpfooajkuK3nmoTpgJrnn6XpoJDopr3lj4rmuKzoqabntIDpjIQgfAp8IDU14oCTNzUgfCBHb29nbGUg6KGo5Zau5Zue6KaG6YCjIFNoZWV0c++8jOWuieijneippueul+ihqOerr+aPkOS6pOinuOeZvOaineS7tiB8IOmAgeaIkOWKn+OAgee8uuashOiIh+mHjeikh+aoo+acrO+8jOaguOWwjei8uOWHuiB8CnwgNzXigJM4NSB8IOS8keaBryB8IHwKfCA4NeKAkzExMCB8IOengeaciea4rOippumDqOe9suOAgeengeacieeJiOacrOeZvOW4g++8jOekuuevhOaUueWtl+W+jOabtOaWsOWQjOS4gOmDqOe9siB8IOiDveW+niAvZGV2IOiIhyAvZXhlYyDmiZPplovjgIHnkIbop6Plt67nlbDvvIjoi6XpmZDmrIrliYflj6rpqZcgL2RldiDmiJbmqKHmk6zvvIkgfAp8IDExMOKAkzEyMCB8IOavj+e1hOaMh+WumuS4gOS9jeWQjOWEleiugOmpl+aUtuihqCB8IOS4gOS7veWPr+W4tuWbnuWOu+aUueeahOimj+agvCB8CnwgMTIw4oCTMTM177yI6YG477yJIHwgY2xhc3Ag55Kw5aKD5rqW5YKZ44CB6L6o6K2Y5LiJ56iuIElEIHwg56K66KqN5ris6Kmm5bCI5qGI6IiHIEdvb2dsZSDluLPomZ8gfAp8IDEzNeKAkzE2MO+8iOmBuO+8iSB8IOS7o+eQhuS6uuWPquaUuemAmuefpeaOqui+re+8jOWtuOWToeeci+W3rueVsOOAgeacrOapn+a4rOippiB8IOS4gOWAi+WPr+WbnuW+qeeahOaUueWLlSB8CnwgMTYw4oCTMTgw77yI6YG477yJIHwg6Kyb5bir56S656+E5oqK5pS55YuV5o6o5Zue5ris6Kmm5bCI5qGI77yM5YaN5pu05paw54mI5pysIHwg5YiG5riF5pys5qmf44CB6Zuy56uv5Y6f5aeL56K86IiH55uu5YmN55m85biD54mI5pysIHwKCiMjIOiqsuWJjSAxMCDliIbpkJjmqqLmn6UKLSDogIHluKvkvb/nlKjmnInmrIrlu7rnq4sgU2hlZXRz44CBRm9ybXPjgIFBcHBzIFNjcmlwdCDnmoTluLPomZ/vvJvorJvluKvlhYjnlKjlkIznqK7luLPomZ/plovmuKzoqabmqpTpqZforYnkuIDmrKHjgILkuI3lkIzlrbjmoKHnmoQgV29ya3NwYWNlIOeuoeeQhuaUv+etluWPr+iDveS4jeWQjOOAggotIOW7uueriyoq5YWo5paw5ris6KmmKiroqabnrpfooajoiIfooajllq7vvJvkuI3opoHkvb/nlKjnj77mnInlrbjnlJ/os4fmlpnjgIHmraPlvI/llY/ljbfmiJbmraPlvI8gQXBwcyBTY3JpcHQg5bCI5qGI44CC5YWI5oqKIFpJUCDop6Plo5PnuK7jgIIKLSDorJvluKvnlKjmipXlvbHpoa/npLrmraXpqZ/vvJvlrbjlk6Hlj6bplovnoJTnv5LntrLnq5njgILmupblgpnlhanmop3ot6/vvJpHb29nbGUg5Yid6ZqO5a+m5L2c77yM5Lul5Y+K5YWN55m75YWl55qE54CP6Ka95Zmo5qih5pOs44CCCi0g6KaG5qC444CB6YyE5Y+W5Y+K5a+E6YCB55Sx55yf5Lq65rG65a6a77yM56+E5L6L5LiN5a2Y5Zyo5Lu75L2V5a+E5L+h44CB5ZCN6aGN5Yik5pa35oiW5q2j5byP5qC45YeG5Yqf6IO944CCCi0g5bu25Ly457WE5omN6aCQ5YWI5a6J6KOdIE5vZGUvbnBtL2NsYXNw44CB5ris55m75YWl44CC5YWo54+t5LiN5b+F5Zyo5LiK6Kqy5pmC5ZCM5pmC5a6J6KOd44CCCgojIyDlr6bkvZzkuIDvvJrlvp7osrznqIvlvI/liLDnrKzkuIDku73poJDopr0KMS4g5paw55qEIEdvb2dsZSDoqabnrpfooagg4oaSIOaTtOWFheWKn+iDvSDihpIgQXBwcyBTY3JpcHTvvJvlsIfkuIvovInnmoQgQ29kZS5ncyDlhajpg6josrzlhaXpoJDoqK3nqIvlvI/mqpTjgIIKMi4g44CM77yLIOKGkiBIVE1M44CN6Ly45YWlIEluZGV477yM5bCHIEluZGV4Lmh0bWwg5YWo6YOo6LK86YCy6Kmy5qqU77yI5LiN6KaB5Zyo5ZCN56ix6YeN6KSH5aGr5YWl5Ymv5qqU5ZCN77yJ44CC5YSy5a2Y44CCCjMuIOWHveW8j+S4i+aLiemBuCBzZXR1cFdvcmtzaG9wIOKGkiDln7fooYzvvJvlj6rmnInnorroqo0gR29vZ2xlIOaOiOasiuaPkOekuueahOWwiOahiOaYr+iHquW3seeahOa4rOippuWwiOahiOaJjeWFgeioseWtmOWPluOAguiLpemBh+euoeeQhumZkOWItu+8jOi9ieeUqOaooeaTrO+8jOWLv+W8seWMlumDqOe9suasiumZkOOAggo0LiDoqabnrpfooajmnIPmlrDlop7jgIznoJTnv5LmqKPmnKzjgI3lj4rjgIznoJTnv5LpgJrnn6XpoJDopr3jgI3jgILmqKPmnKzlm5vnrYbvvIzntZDmnpzmh4nngrrlj6/poJDopr3jgIHnvLrlsJHmrITkvY3jgIHph43opIfloLHlkI3jgIHpm7voqbHmoLzlvI/lvoXmoLjlsI3jgILnlKjlh73lvI8gcnVuV29ya3Nob3BTZWxmVGVzdCDlj6bot5HntJTopo/liYfmuKzoqabjgIIKNS4g5L+u5pS544CM56CU57+S5qij5pys44CN5LiA562G6Jmb5qeL6LOH5paZ77yM5omL5YuVIHJ1blByZXZpZXcg5b6M5YaN6LeR5LiA5qyh77yM56K66KqN5Y+q6YeN5bu66aCQ6Ka944CB5rKS5pyJ57Sv5Yqg44CC5qij5pys6Zu76Kmx5qyE5bey5L2/55So57SU5paH5a2X44CCCgojIyDlr6bkvZzkuozvvJrmlLnmjqXkuIDlvLXmuKzoqabooajllq4KMS4gR29vZ2xlIEZvcm1zIOmWi+aWsOihqOWWru+8jOS4iuaWueS+nemcgOaxgueZvOW4g+S6iOiHquW3seeahOa4rOippui6q+WIhuOAguS4jeimgeimgeaxgumbu+WtkOmDteS7tuaUtumbhuOAgeS4jeimgeWIhuS6q+WFrOmWi+e2suWdgOOAggoyLiDmlrDlop7lm5vpoYznsKHnrZTvvIzpoYzlkI3nsr7norrngrrjgIzloLHlkI1JROOAjeOAgeOAjOaaseeoseOAjeOAgeOAjOa0u+WLleOAjeOAgeOAjOiBr+e1oembu+ipseOAjeOAgumbu+ipseS4jeWPr+ioreaIkOaVuOWtl+mhjO+8jOaaq+S4jeioreW/heWhq+S7pea4rOe8uuashO+8m+S4jeimgeaUtuecn+Wvpumbu+ipseOAggozLiDjgIzlm57opobjgI3pgKPntZDliLDml6LmnInnmoTpgqPlvLXmuKzoqaboqabnrpfooajvvJvlsIfmlrDliIbpoIHmlLnlkI3ngrrjgIznoJTnv5Looajllq7lm57mh4njgI3jgIJBcHBzIFNjcmlwdCDln7fooYwgdXNlRm9ybVJlc3BvbnNlc++8jOacg+aguOWwjeashOS9jeOAgeaKiuWbnuaHieWIhumggeiBr+e1oembu+ipseashOioreeCuue0lOaWh+Wtl+OAgeWIh+aPm+S+hua6kOS4puabtOaWsOmgkOimveOAggo0LiBBcHBzIFNjcmlwdCDlt6blgbTjgIzop7jnmbzmop3ku7bjgI3ihpIg5paw5aKe77ya6YG4IGhhbmRsZUZvcm1TdWJtaXTjgIHpg6jnvbIgSGVhZOOAgeS6i+S7tuS+hua6kOOAjOippueul+ihqOOAjeOAgeS6i+S7tumhnuWei+OAjOaPkOS6pOihqOWWruaZguOAjeOAguS4jeimgeWQjOS4gOWHveW8j+ijneWFqeaineOAggo1LiDplovloavnrZTpoIHmj5DkuqQgUjAx77yP5rW35pif77yP57SZ6aOb5qmf54ef77yPMDkxMDAwMDAwMe+8m+WGjeaPkOS6pOWPpuS4gOWAiyBJRCDnvLrpm7voqbHjgIHku6Xlj4rph43opIcgUjAx44CC5p+l55yL5Z+36KGM6aCF55uu77yL6aCQ6Ka95YiG6aCB44CC5omL5YuV5aSa6LeR5LiA5qyhIHJ1blByZXZpZXfvvIzmr4/lgIvmnInmlYggSUQg5LuN5pyA5aSa5LiA562G44CCCjYuIOeUqOWOn+WniyBGb3JtcyDlm57opoboiIcgU2hlZXQg6aGv56S65YC85Lqk5Y+J5qC45bCN5YmN5bCOIDDjgILoi6XlgrPovLjmiJbljK/lhaXlt7LovYnngrrmlbjlrZflsI7oh7TpgbrlpLHvvIznqIvlvI/mnIPmqJnoqJjvvIzkuI3mnIPnjJzjgILlj6/lj6bnlKjoqabnrpfooajmqKPmnKzpqZfmlLbntJTmloflrZfnrZbnlaXvvJvkuI3opoHogbLnqLHlt7LpgJrpgY4gR29vZ2xlIOerr+err+WIsOerr+OAggo3LiDoi6XopoHlm57liLDmqKHmk6zmqKPmnKzvvIzmiYvli5Xln7fooYwgdXNlU2FtcGxlUmVzcG9uc2Vz77yb57WQ5p2f5b6M56e76Zmk6Ieq5bu655qE5ris6Kmm6Ke455m85Zmo5Y+K5YGc5q2i5o6l5Y+X5ris6Kmm6KGo5Zau5Zue5oeJ44CCCgojIyDlr6bkvZzkuInvvJrpg6jnvbLllK/oroAgV2ViIEFwcAoxLiDjgIzpg6jnvbIg4oaSIOa4rOippumDqOe9siDihpIg57ay6aCB5oeJ55So56iL5byP44CN44CC5bCHIC9kZXYgVVJMIOWcqOS9oOacrOS6uueZu+WFpeeahOWIhumggemWi+WVn+OAguWPqumZkOWwiOahiOe3qOi8r+iAhe+8jOeUqOacgOaWsOWEsuWtmOS+hua6kOOAggoyLiDjgIzpg6jnvbIg4oaSIOaWsOWinumDqOe9siDihpIg57ay6aCB5oeJ55So56iL5byP44CN77yb5ZCN56ix5aGr44CM56CU57+S56eB5pyJ5ris6Kmm44CN77yb5Lul5L2g5pys5Lq65Z+36KGM44CB6Kqw6IO95a2Y5Y+W6YG444CM5Y+q5pyJ5oiR44CN77yM56K66KqN5omN6YOo572y44CC6Iul5biz6Jmf5rKS5pyJ44CM5Y+q5pyJ5oiR44CN77yM5Y+q5YGaIC9kZXbvvIzlkIzmraXoqJjpjITlr6bpmpvpmZDliLbvvIzkuI3mlLnngrrlhazplovjgIIKMy4g6ZaLIC9leGVj77yM5oyJ44CM6YeN6K6A6aCQ6Ka944CN44CC5q2k6aCB6K6A5Y+W6Kmm566X6KGo6Ly45Ye677yM5LiN6YeN5paw6LeR6KaP5YmH77yM5Lmf5LiN5a+E5L+h44CC55So5pyq55m75YWl55qE54CP6Ka95Zmo6KaW56qX56K66KqN5LiN5oeJ5Ye654++6YCa55+l5YWn5a6544CCCjQuIOaUuSBJbmRleCDpoIHpnaLmqJnpoYzvvIzlnKggL2RldiDlj6/opovkvYboiIogL2V4ZWMg5LiN6K6K44CC6YOo572yIOKGkiDnrqHnkIbpg6jnvbIg4oaSIOe3qOi8ryDihpIg6YG444CM5paw54mI5pys44CN4oaSIOmDqOe9su+8jOWGjemWi+WOnyAvZXhlYyDnorroqo3mlrDlrZfjgIIKNS4g5q2k6aCB5LiN6IO96Z2g5oqKIEluZGV4Lmh0bWwg5LiK5YKzIEdpdEh1YiBQYWdlcyDlsLHpgKMgR29vZ2xl77yb6Kyb5bir77yP5a245ZOh57ay6aCB5piv6Z2c5oWL5qih5pOs77yMR29vZ2xlIOerr+WPpuWkluaOiOasiuiIh+mDqOe9suOAggoKIyMg5qqU5qGI55So6YCUCi0gQ29kZS5nc+OAgUluZGV4Lmh0bWzvvJrosrzlhaUgQXBwcyBTY3JpcHQg55qE5a6M5pW05Y+v5Z+36KGM56+E5pys77yM56ys5LiA6ZqO5q615LiN55SoIGNsYXNw44CCCi0gY2FtcC10ZXN0LnRzdu+8muWbm+ethuiZm+ani+a4rOippuizh+aWme+8m+S+m+mWseiugOaIluWMr+WFpeaWsOaoo+acrOaZguS9v+eUqOOAguWMr+WFpeWJjemXnOmWieiHquWLlei9ieaPm+aVuOWtl+OAgeaXpeacn+iIh+WFrOW8j++8jOmBv+WFjeegtOWjnuekuuevhOOAggotIHdvcmtmbG93LWNhcmQubWTjgIFhaS1wcm9tcHQudHh077ya6Ieq5bex55qE5rWB56iL6Kit6KiI6IiH57ay6aCB54mIIEFJIOaPkOekuuipnuOAggotIGFjY2VwdGFuY2UubWTvvJrpqZfmlLbmlrnlvI/jgIHpl5zljaHnrZTmoYjlkozoqrLlvoznp7vmpI3mlrnlkJHjgIIKLSBDTEFTUC5tZO+8muS7o+eQhuS6uu+8i2NsYXNwIOW7tuS8uOOAggoK5a6Y5pa55Y+D6ICD77yaW0dvb2dsZSBIVE1MIFNlcnZpY2VdKGh0dHBzOi8vZGV2ZWxvcGVycy5nb29nbGUuY29tL2FwcHMtc2NyaXB0L2d1aWRlcy9odG1sLykgwrcKW+e2sumggeaHieeUqOeoi+W8j10oaHR0cHM6Ly9kZXZlbG9wZXJzLmdvb2dsZS5jb20vYXBwcy1zY3JpcHQvZ3VpZGVzL3dlYikgwrcKW+WuieijneWei+inuOeZvOaineS7tl0oaHR0cHM6Ly9kZXZlbG9wZXJzLmdvb2dsZS5jb20vYXBwcy1zY3JpcHQvZ3VpZGVzL3RyaWdnZXJzL2luc3RhbGxhYmxlKQoKIyMg5a626ZW35aGr562U5qih5pOsCueglOe/kuimj+WJh+S9v+eUqCBSIOWKoOWFqeS9jeaVuOeahCBJRO+8jOa0u+WLlemZkOe0memjm+apn+eHn+aIluaooeWei+eHn+OAguaJi+apn+e1seS4gOWFqOW9ouaVuOWtl+S4puenu+mZpOepuueZveiIh+mAo+Wtl+iZn+W+jO+8jOmgiOS7pSAwOSDplovpoK3kuJTlhbHljYHnorzjgILnlpHkvLzmuKzoqabmmrHnqLHmiJbmmI7poa/ph43opIfmlbjlrZfnmoTmiYvmqZ/pnIDkurrlt6XmoLjlsI3jgILlkIwgSUQg5bey5pyJ5pyJ5pWI6LOH5paZ5pmC77yM55u45ZCM5YWn5a655LiN6YeN5YGa77yM5YWn5a655LiN5ZCM5Lqk6ICB5bir5qC45bCN77yM5LiN6KaG6JOL44CCCgrlhYjpgbjjgIzmvI/loavmiYvmqZ/jgI3vvIzliKTlrprlvozoo5zkuIogMDkxMDAwMDAwNiDlho3pgIHjgILmjqXokZfpgbjjgIzlkIwgSUQg5pS55aCx5Yil54ef44CN77yM5qqi5p+l5YWI5YmN6LOH5paZ5piv5ZCm5L+d55WZ44CC6KuL6KiO6KuW5ZOq5Lqb5qyE5L2N6IO95pS554K66YG45Zau77yM5ZOq5Lqb6ZyA6KaB5Lq65bel56K66KqN44CCCg==\" download=\"GUIDE.md\">下載講義 Markdown\u003c/a>\u003ca href=\"#route\">看操作步驟\u003c/a>\u003c/div>\u003c/header>\n\u003cmain class=\"wrap\">\n\u003csection class=\"card gas-band\" aria-label=\"資料流程\">\n\u003cp class=\"eyebrow\">同一案例，三層驗證\u003c/p>\u003ch2>先試規則，再用自己的帳號小規模部署\u003c/h2>\n\u003col class=\"gas-track\">\u003cli>\u003cstrong>Google 表單\u003c/strong>\u003cspan>只收虛構回應\u003c/span>\u003c/li>\u003cli>\u003cstrong>試算表\u003c/strong>\u003cspan>來源與預覽分頁分開\u003c/span>\u003c/li>\u003cli>\u003cstrong>Apps Script\u003c/strong>\u003cspan>缺欄、格式、重複判定\u003c/span>\u003c/li>\u003cli>\u003cstrong>預覽網頁\u003c/strong>\u003cspan>唯讀、只限本人、不寄信\u003c/span>\u003c/li>\u003c/ol>\u003c/section>\n\u003csection id=\"practice\" class=\"card\" aria-labelledby=\"practice-title\">\u003cp class=\"eyebrow\">12/23　營隊報名模擬\u003c/p>\u003ch2 id=\"practice-title\">家長送出報名表，這筆資料能直接用嗎？\u003c/h2>\n\u003cp>假設你是營隊承辦人。家長可能漏填手機、按兩次送出，或想改報另一個營隊。先用虛構資料試跑，看看哪些能產生通知草稿，哪些要停下來問清楚。\u003c/p>\n\u003cdiv class=\"lesson\">\u003cstrong>1　選一種家長填法\u003c/strong>\u003cspan>2　猜猜系統該怎麼處理\u003c/span>\u003cspan>3　按下判定，核對原因\u003c/span>\u003c/div>\n\u003cp class=\"muted\">本次規則只接受 R 加兩位數的報名 ID、紙飛機營或模型營，以及 09 開頭的 10 碼手機。格式正確仍無法證明身分或號碼真實。\u003c/p>\n\u003cdiv id=\"cases\" class=\"gas-links\" aria-label=\"家長填答情境\">\u003c/div>\n\u003cp id=\"situation\" aria-live=\"polite\">可選情境帶入資料，也能直接在下方試填。請只用虛構資料。\u003c/p>\n\u003cform id=\"row-form\" class=\"gas-fields\">\u003clabel>報名 ID\u003cinput name=\"id\" placeholder=\"R05\" autocomplete=\"off\" maxlength=\"18\">\u003c/label>\n\u003clabel>暱稱\u003cinput name=\"name\" placeholder=\"小海\" autocomplete=\"off\" maxlength=\"24\">\u003c/label>\n\u003clabel>活動\u003cinput name=\"camp\" placeholder=\"模型營\" autocomplete=\"off\" maxlength=\"40\">\u003c/label>\n\u003clabel>聯絡電話\u003cinput name=\"phone\" type=\"text\" inputmode=\"numeric\" placeholder=\"0910000005\" autocomplete=\"off\" maxlength=\"24\">\u003c/label>\u003cdiv class=\"predict\">\u003clabel>我的預測\u003cselect id=\"guess\">\u003coption value=\"\">先想一想（可略過）\u003c/option>\u003coption>可預覽\u003c/option>\u003coption>補件\u003c/option>\u003coption>人工核對\u003c/option>\u003coption>略過重複\u003c/option>\u003c/select>\u003c/label>\u003cbutton type=\"submit\" class=\"button\">加入並判定\u003c/button>\u003c/div>\u003c/form>\n\u003cp id=\"outcome\" class=\"callout\" role=\"status\" hidden>\u003c/p>\u003cp class=\"muted\">修改欄位後可再次判定。補件後沿用原 ID，已有有效紀錄時會比對兩次內容。模擬資料只留在目前頁面，重新整理即清除，不寄信、不決定錄取。\u003c/p>\n\u003cdiv class=\"gas-links\">\u003cbutton type=\"button\" id=\"load-fixture\">以 4 筆研習樣本取代清單\u003c/button>\u003cbutton type=\"button\" class=\"secondary\" id=\"clear\">清空模擬\u003c/button>\u003ca href=\"data:application/octet-stream;base64,5aCx5ZCNSUQJ5pqx56ixCea0u+WLlQnoga/ntaHpm7voqbEKUjAxCea1t+aYnwnntJnpo5vmqZ/nh58JMDkxMDAwMDAwMQpSMDIJ55m96be6Cee0memjm+apn+eHnwkKUjAxCea1t+aYnwnntJnpo5vmqZ/nh58JMDkxMDAwMDAwMQpSMDQJ5bCP5qi5CeaooeWei+eHnwk5MTAwMDAwMDEK\" download=\"camp-test.tsv\">下載 4 筆樣本 TSV\u003c/a>\u003c/div>\n\u003cp id=\"result-count\" role=\"status\">\u003c/p>\n\u003cdiv class=\"gas-scroll\" tabindex=\"0\" aria-label=\"判定結果，可橫向捲動\">\u003ctable>\u003cthead>\u003ctr>\u003cth scope=\"col\">來源列\u003c/th>\u003cth scope=\"col\">報名 ID\u003c/th>\u003cth scope=\"col\">暱稱／活動\u003c/th>\u003cth scope=\"col\">聯絡電話\u003c/th>\u003cth scope=\"col\">判定\u003c/th>\u003cth scope=\"col\">預覽或原因\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody id=\"results\">\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp class=\"muted\">挑戰：把 R01 再加一次，或故意拿掉電話前導 0。說出你預期看到的結果，再試。\u003c/p>\u003c/section>\n\u003csection id=\"route\" aria-labelledby=\"route-title\">\u003cp class=\"eyebrow\">實作路線 · 120 分鐘\u003c/p>\u003ch2 id=\"route-title\">每一站做完，再進下一站\u003c/h2>\u003cp id=\"progress-summary\" role=\"status\">進度：0／5\u003c/p>\n\u003col class=\"gas-steps\">\n\u003cli class=\"card\">\u003clabel class=\"gas-check\">\u003cinput type=\"checkbox\" data-step=\"work\">\u003cspan>01｜開場與拆工作流 · 30 分\u003c/span>\u003c/label>\u003cp>先想誰提交、哪張表、哪個異常要擋、誰核准。用工作流卡寫一個「給定／操作／預期」，再玩上面的模擬。\u003c/p>\u003ca href=\"data:application/octet-stream;base64,IyDooYzmlL/lt6XkvZzmtYHljaHvvZznqbrnmb3niYjvvIjlj6/liJfljbDmiJbopIfoo73vvIkKCuW3peS9nOWQjeeose+8ml9fX19fX19f44CA5L2/55So6ICF77yP6KaG5qC46ICF77yaX19fX19fX18KCnwg5ZWP6aGMIHwg5oiR55qE562U5qGIIHwKfC0tLXwtLS18Cnwg5oiR54++5Zyo5q+P6YCx6YeN5YGa5ZOq5LiA5q2l77yf5ZOq5LiA5q2l5pyA5bi45Ye66Yyv77yfIHwgfAp8IOS7gOm6vOS6i+S7tuinuOeZvOmAmeWAi+W3peS9nO+8nyB8IHwKfCDovLjlhaXkvoboh6rlk6roo6HvvJ/lk6rkupvmrITkvY3lv4XpoIjmmK/ntJTmloflrZfvvJ8gfCB8Cnwg5q2j5bi46JmV55CG6KaP5YmH77yf57y65YC844CB6YeN6KSH5oiW5qC85byP6Yyv6Kqk5oCO6bq85YGa77yfIHwgfAp8IOiqsOiDveeci+WIsOe1kOaenO+8n+iqsOiDveaUueimj+WJh++8nyB8IHwKfCDlk6rkuIDmraXkuqTntaYgQXBwcyBTY3JpcHTjgIHlk6rkuIDmraXkuqTntaYgQUnjgIHlk6rkuIDmraXnlZnntabkurrvvJ8gfCB8Cnwg5YWI5YGa5ZOq5YCL5pyA5bCP5Y+v55So54mI5pys77yf5piO56K65LiN5YGa5LuA6bq877yfIHwgfAp8IOe1puWumiBfX1/vvIzlgZrkuoYgX19f77yM5oiR6aCQ5pyf55yL5YiwIF9fXyDjgIIgfCB8CgojIyDlt7Lloavnr4TkvovvvJrnh5/pmorloLHlkI3norroqo3ojYnnqL8KR29vZ2xlIEZvcm1zIOaUtuWIsOWbnuaHie+8jFNoZWV0cyDkv53nlZnljp/lp4vos4fmlpnvvJtBcHBzIFNjcmlwdCDmlbTnkIblkI3llq7kuKbpoJDopr3pgJrnn6XvvIznlLHmib/ovqbkurrnorroqo3jgILnm7jlkIzloLHlkI0gSUQg5Y+q5o6l5Y+X5LiA562G5pyJ5pWI6LOH5paZ77yM57y65qyE77yP6Zu76Kmx5qC85byP6Yyv6Kqk5YiX54K65b6F5qC45bCN44CC5YWI5LiN5YGa5oq957Gk44CB6YyE5Y+W5Yik5a6a44CB5a+E5L+h6IiH5a626ZW355m75YWl44CCCg==\" download=\"workflow-card.md\">工作流卡（含填寫範例）\u003c/a>\u003c/li>\n\u003cli class=\"card\">\u003clabel class=\"gas-check\">\u003cinput type=\"checkbox\" data-step=\"code\">\u003cspan>02｜從網頁 AI 到 Apps Script · 25 分\u003c/span>\u003c/label>\u003cp>把規格貼到你慣用的網頁 AI，比較 AI 生成和範本的差異。建立新的測試試算表 → 擴充功能 → Apps Script。貼 \u003ccode>Code.gs\u003c/code>；新增 HTML 檔名 \u003ccode>Index\u003c/code> 並貼 HTML。儲存後執行 \u003ccode>setupWorkshop\u003c/code>、再執行 \u003ccode>runWorkshopSelfTest\u003c/code>，查看執行記錄。授權前確認是自己的測試試算表。\u003c/p>\u003cdiv class=\"gas-links\">\u003ca href=\"data:application/octet-stream;base64,6KuL5YWI5qqi5p+l5oiR55qE6KGM5pS/5bel5L2c5rWB6KaP5qC877yM5LiN56K65a6a55qE5Zyw5pa56KuL5YiX5ZWP6aGM77yM5LiN6KaB6Ieq6KGM5pO05by15Yqf6IO944CCCuaDheWig++8mua4rOippueHn+maiuWgseWQjSDihpIgR29vZ2xlIEZvcm1zIOKGkiBTaGVldHMg4oaSIEFwcHMgU2NyaXB0IOKGkiDllK/oroDpgJrnn6XpoJDopr3jgIIK5qyE5L2N77ya5aCx5ZCNSUTjgIHmmrHnqLHjgIHmtLvli5XjgIHoga/ntaHpm7voqbHvvIzlhajpg6jnlKjomZvmp4vos4fmlpnvvJvpm7voqbHnlbbmloflrZforoDlr6vvvIznvLogMCDpoIjmqJnoqJjlvoXmoLjlsI3jgIHkuI3oh6rli5Xoo5zjgIIK5q2j5bi477ya5Zub5qyE6YO95Zyo44CB6Zu76Kmx5qC85byP54K6IDA5IOmWi+mgreWNgeS9jeaVuOOAgemmluasoeacieaViOeahOWgseWQjUlE77yM55Si55Sf6YCa55+l6aCQ6Ka944CCCueVsOW4uO+8mue8uuashOOAgemHjeikhyBJROOAgembu+ipseagvOW8j+S4jeespu+8jOWIhuWIpeaomeekuuWOn+WboOS4lOS4jeeUoueUn+mAmuefpeOAggrnqIvlvI/vvJroq4vliIbmiJAgQ29kZS5ncyDlkowgSW5kZXguaHRtbOOAguWinuWKoOWPr+aJi+WLleWft+ihjOeahCBzZXR1cFdvcmtzaG9w44CBcnVuUHJldmlld++8m+mDqOe9sueCuiBXZWIgQXBwIOW+jOWPquiugOmgkOimve+8jOS4jeWvq+WFpeWOn+Wni+WbnuaHieOAguihqOWWruaPkOS6pOaZgueUqOippueul+ihqOWuieijneWei+inuOeZvOWZqOOAgumHjei3keWPqumHjeW7uuWwiOWxrOa4rOippumgkOimve+8jOS4jee0r+WKoOOAgeS4jea4hemZpOWFtuS7luW3peS9nOihqOOAggrnpoHmraLpoIXnm67vvJrnnJ/lr6bos4fmlpnvvI/lr4Tkv6HvvI/pjITlj5bliKTlrprvvI/lhazplovpg6jnvbLvvI/miormrIrmnZbmiJYgSUQg5a+r6YCy5YWs6ZaL56iL5byP56K844CC5YmN56uv55SoIHRleHRDb250ZW5044CC6Ziy5q2i5LiN5Y+X5L+h6Ly45YWl6KKrIFNoZWV0cyDnlbblhazlvI/jgIIK5YWI5o+Q5L6b6LOH5paZ5a2X5YW46IiH6aCQ5pyf6Ly45Ye677yM5YaN6ZmE56iL5byP56K844CB5o6I5qyK5ZKM6YOo572y5q2l6amf44CB5a+m6Zqb6amX5pS25riF5Zau77yb5pyq5ZyoIEdvb2dsZSDlr6bmuKzkuI3opoHmqJnnpLrlt7LpqZfmlLbjgIIKCueglOe/kuimj+WJh+S9v+eUqCBSIOWKoOWFqeS9jeaVuOeahCBJRO+8jOa0u+WLlemZkOe0memjm+apn+eHn+aIluaooeWei+eHn+OAguaJi+apn+e1seS4gOWFqOW9ouaVuOWtl+S4puenu+mZpOepuueZveiIh+mAo+Wtl+iZn+W+jO+8jOmgiOS7pSAwOSDplovpoK3kuJTlhbHljYHnorzjgILnlpHkvLzmuKzoqabmmrHnqLHmiJbmmI7poa/ph43opIfmlbjlrZfnmoTmiYvmqZ/pnIDkurrlt6XmoLjlsI3jgILlkIwgSUQg5bey5pyJ5pyJ5pWI6LOH5paZ5pmC77yM55u45ZCM5YWn5a655LiN6YeN5YGa77yM5YWn5a655LiN5ZCM5Lqk6ICB5bir5qC45bCN77yM5LiN6KaG6JOL44CCCg==\" download=\"ai-prompt.txt\">AI 提示詞\u003c/a>\u003ca href=\"data:application/octet-stream;base64,LyoqCiAqIOeglOe/kueUqO+8muWPquiugOWPlua4rOippuWbnuaHieOAgeWvq+WFpeeglOe/kumgkOimve+8jOS4jeWvhOS/oeOAgeS4jeaxuuWumumMhOWPluOAggogKiDmlL7lnKjmlrDlu7rmuKzoqaboqabnrpfooajnmoTjgIzmk7TlhYXlip/og70g4oaSIEFwcHMgU2NyaXB044CN44CC5ZWf55SoIFY444CCCiAqLwpjb25zdCBDQU1QID0gT2JqZWN0LmZyZWV6ZSh7CiAgc2FtcGxlOiAn56CU57+S5qij5pysJywKICBmb3JtOiAn56CU57+S6KGo5Zau5Zue5oeJJywKICBwcmV2aWV3OiAn56CU57+S6YCa55+l6aCQ6Ka9JywKICBmaWVsZHM6IFsn5aCx5ZCNSUQnLCAn5pqx56ixJywgJ+a0u+WLlScsICfoga/ntaHpm7voqbEnXSwKICBvdXRwdXQ6IFsn5L6G5rqQ5YiXJywgJ+WgseWQjUlEJywgJ+iBr+e1oembu+ipsScsICfni4DmhYsnLCAn6YCa55+l6aCQ6Ka95oiW5Y6f5ZugJ10sCiAgcm93czogWwogICAgWydSMDEnLCfmtbfmmJ8nLCfntJnpo5vmqZ/nh58nLCcwOTEwMDAwMDAxJ10sCiAgICBbJ1IwMicsJ+eZvem3uicsJ+e0memjm+apn+eHnycsJyddLAogICAgWydSMDEnLCfmtbfmmJ8nLCfntJnpo5vmqZ/nh58nLCcwOTEwMDAwMDAxJ10sCiAgICBbJ1IwNCcsJ+Wwj+aouScsJ+aooeWei+eHnycsJzkxMDAwMDAwMSddCiAgXSwKfSk7Ci8qKiDnrKzkuIDmrKHmiYvli5Xln7fooYzvvI/mjojmrIrvvJvph43ot5HkuI3opobok4vmqKPmnKzmiJbph43nva7lt7LpgbjkvobmupDjgIIgKi8KZnVuY3Rpb24gc2V0dXBXb3Jrc2hvcCgpIHsKICBjb25zdCBib29rID0gU3ByZWFkc2hlZXRBcHAuZ2V0QWN0aXZlU3ByZWFkc2hlZXQoKTsKICBpZiAoIWJvb2spIHRocm93IG5ldyBFcnJvcign6KuL5b6e5ris6Kmm6Kmm566X6KGo6ZaL5ZWfIEFwcHMgU2NyaXB044CCJyk7CiAgY29uc3QgcHJvcHMgPSBQcm9wZXJ0aWVzU2VydmljZS5nZXRTY3JpcHRQcm9wZXJ0aWVzKCk7CiAgY29uc3QgYm91bmQgPSBwcm9wcy5nZXRQcm9wZXJ0eSgnQ0FNUF9CT09LX0lEJyk7CiAgaWYgKGJvdW5kICYmIGJvdW5kICE9PSBib29rLmdldElkKCkpIHRocm93IG5ldyBFcnJvcign5LiN5piv5bey6Kit5a6a55qE5ris6Kmm6Kmm566X6KGo44CCJyk7CiAgbGV0IHNoID0gYm9vay5nZXRTaGVldEJ5TmFtZShDQU1QLnNhbXBsZSk7CiAgaWYgKCFzaCkgewogICAgc2ggPSBib29rLmluc2VydFNoZWV0KENBTVAuc2FtcGxlKTsKICAgIHNoLmdldFJhbmdlKDEsMSxDQU1QLnJvd3MubGVuZ3RoKzEsQ0FNUC5maWVsZHMubGVuZ3RoKS5zZXROdW1iZXJGb3JtYXQoJ0AnKTsKICAgIHNoLmdldFJhbmdlKDEsMSxDQU1QLnJvd3MubGVuZ3RoKzEsQ0FNUC5maWVsZHMubGVuZ3RoKS5zZXRWYWx1ZXMoW0NBTVAuZmllbGRzLCAuLi5DQU1QLnJvd3NdKTsKICAgIHNoLnNldEZyb3plblJvd3MoMSk7CiAgfQogIGlmICghcHJvcHMuZ2V0UHJvcGVydHkoJ0NBTVBfU09VUkNFJykpIHByb3BzLnNldFByb3BlcnR5KCdDQU1QX1NPVVJDRScsIENBTVAuc2FtcGxlKTsKICBwcm9wcy5zZXRQcm9wZXJ0eSgnQ0FNUF9CT09LX0lEJywgYm9vay5nZXRJZCgpKTsKICByZXR1cm4gcnVuUHJldmlldygpOwp9Ci8qKiDlt7LpgKPntZDmuKzoqaYgRm9ybXMg5b6M5YWI5oqK5YW25Zue5oeJ5YiG6aCB5pS55ZCN54K644CM56CU57+S6KGo5Zau5Zue5oeJ44CN77yM5YaN5Z+36KGM5pys5Ye95byP44CCICovCmZ1bmN0aW9uIHVzZUZvcm1SZXNwb25zZXMoKSB7IHNlbGVjdFNvdXJjZV8oQ0FNUC5mb3JtKTsgcmV0dXJuIHJ1blByZXZpZXcoKTsgfQpmdW5jdGlvbiB1c2VTYW1wbGVSZXNwb25zZXMoKSB7IHNlbGVjdFNvdXJjZV8oQ0FNUC5zYW1wbGUpOyByZXR1cm4gcnVuUHJldmlldygpOyB9CmZ1bmN0aW9uIHNlbGVjdFNvdXJjZV8obmFtZSkgewogIGNvbnN0IGJvb2sgPSB3b3Jrc2hvcEJvb2tfKCk7CiAgY29uc3Qgc291cmNlID0gYm9vay5nZXRTaGVldEJ5TmFtZShuYW1lKTsKICBpZiAoIXNvdXJjZSkgdGhyb3cgbmV3IEVycm9yKCfmib7kuI3liLDkvobmupDliIbpoIHvvJonICsgbmFtZSk7CiAgY29uc3QgaGVhZGVycyA9IHNvdXJjZS5nZXRSYW5nZSgxLDEsMSxzb3VyY2UuZ2V0TGFzdENvbHVtbigpKS5nZXREaXNwbGF5VmFsdWVzKClbMF07CiAgcmVxdWlyZWRDb2x1bW5zXyhoZWFkZXJzKTsKICBpZiAobmFtZSA9PT0gQ0FNUC5mb3JtKSB7CiAgICBjb25zdCBwaG9uZUNvbHVtbiA9IGhlYWRlcnMuaW5kZXhPZign6IGv57Wh6Zu76KmxJykgKyAxOwogICAgc291cmNlLmdldFJhbmdlKDIsIHBob25lQ29sdW1uLCBzb3VyY2UuZ2V0TWF4Um93cygpIC0gMSwgMSkuc2V0TnVtYmVyRm9ybWF0KCdAJyk7CiAgfQogIFByb3BlcnRpZXNTZXJ2aWNlLmdldFNjcmlwdFByb3BlcnRpZXMoKS5zZXRQcm9wZXJ0eSgnQ0FNUF9TT1VSQ0UnLCBuYW1lKTsKfQovKiog5Yiw44CM6Ke455m85qKd5Lu244CN6YG45pys5Ye95byP77yb5LqL5Lu25L6G5rqQ44CM6Kmm566X6KGo44CN77yM5LqL5Lu26aGe5Z6L44CM5o+Q5Lqk6KGo5Zau5pmC44CN44CCICovCmZ1bmN0aW9uIGhhbmRsZUZvcm1TdWJtaXQoZSkgewogIGNvbnN0IGFjdGl2ZVNvdXJjZSA9IFByb3BlcnRpZXNTZXJ2aWNlLmdldFNjcmlwdFByb3BlcnRpZXMoKS5nZXRQcm9wZXJ0eSgnQ0FNUF9TT1VSQ0UnKTsKICBpZiAoIWUgfHwgIWUucmFuZ2UgfHwgYWN0aXZlU291cmNlICE9PSBDQU1QLmZvcm0gfHwgZS5yYW5nZS5nZXRTaGVldCgpLmdldE5hbWUoKSAhPT0gYWN0aXZlU291cmNlKSByZXR1cm47CiAgcnVuUHJldmlldygpOwp9CmZ1bmN0aW9uIHdvcmtzaG9wQm9va18oKSB7CiAgY29uc3QgaWQgPSBQcm9wZXJ0aWVzU2VydmljZS5nZXRTY3JpcHRQcm9wZXJ0aWVzKCkuZ2V0UHJvcGVydHkoJ0NBTVBfQk9PS19JRCcpOwogIGlmICghaWQpIHRocm93IG5ldyBFcnJvcign6KuL5YWI5Zyo5ris6Kmm6Kmm566X6KGo55qEIEFwcHMgU2NyaXB0IOe3qOi8r+WZqOWft+ihjCBzZXR1cFdvcmtzaG9w44CCJyk7CiAgcmV0dXJuIFNwcmVhZHNoZWV0QXBwLm9wZW5CeUlkKGlkKTsgIC8vIFdlYiBBcHAg5rKS5pyJ5Y+v5L6d6LO055qE5L2c55So5Lit6Kmm566X6KGo44CCCn0KZnVuY3Rpb24gcmVxdWlyZWRDb2x1bW5zXyhoZWFkZXJzKSB7CiAgcmV0dXJuIENBTVAuZmllbGRzLm1hcChmaWVsZCA9PiB7CiAgICBpZiAoaGVhZGVycy5maWx0ZXIoaCA9PiBoID09PSBmaWVsZCkubGVuZ3RoICE9PSAxKSB7CiAgICAgIHRocm93IG5ldyBFcnJvcign57y65bCR5oiW6YeN6KSH6KGo6aCt44CMJyArIGZpZWxkICsgJ+OAjeOAguiri+aguOWwjeWbnuaHieWIhumggeesrOS4gOWIl+OAgicpOwogICAgfQogICAgcmV0dXJuIGhlYWRlcnMuaW5kZXhPZihmaWVsZCk7CiAgfSk7Cn0KZnVuY3Rpb24gcnVuUHJldmlldygpIHsKICBjb25zdCBsb2NrID0gTG9ja1NlcnZpY2UuZ2V0U2NyaXB0TG9jaygpOwogIGxvY2sud2FpdExvY2soMjUwMDApOwogIHRyeSB7CiAgICBjb25zdCBib29rID0gd29ya3Nob3BCb29rXygpOwogICAgY29uc3QgbmFtZSA9IFByb3BlcnRpZXNTZXJ2aWNlLmdldFNjcmlwdFByb3BlcnRpZXMoKS5nZXRQcm9wZXJ0eSgnQ0FNUF9TT1VSQ0UnKTsKICAgIGNvbnN0IHNvdXJjZSA9IGJvb2suZ2V0U2hlZXRCeU5hbWUobmFtZSk7CiAgICBpZiAoIXNvdXJjZSkgdGhyb3cgbmV3IEVycm9yKCfmib7kuI3liLDkvobmupDliIbpoIHvvJonICsgbmFtZSk7CiAgICBjb25zdCBbaGVhZGVycywuLi52YWx1ZXNdID0gc291cmNlLmdldERhdGFSYW5nZSgpLmdldERpc3BsYXlWYWx1ZXMoKTsKICAgIGNvbnN0IGNvbHVtbnMgPSByZXF1aXJlZENvbHVtbnNfKGhlYWRlcnMpOwogICAgY29uc3QgcmVzdWx0cyA9IGV2YWx1YXRlUm93cyh2YWx1ZXMubWFwKHJvdyA9PiBjb2x1bW5zLm1hcChpbmRleCA9PiByb3dbaW5kZXhdKSkpOwogICAgbGV0IHRhcmdldCA9IGJvb2suZ2V0U2hlZXRCeU5hbWUoQ0FNUC5wcmV2aWV3KTsKICAgIGlmICghdGFyZ2V0KSB0YXJnZXQgPSBib29rLmluc2VydFNoZWV0KENBTVAucHJldmlldyk7CiAgICBpZiAodGFyZ2V0LmdldExhc3RSb3coKSAmJiB0YXJnZXQuZ2V0UmFuZ2UoMSwxLDEsQ0FNUC5vdXRwdXQubGVuZ3RoKS5nZXREaXNwbGF5VmFsdWVzKClbMF0uam9pbignfCcpICE9PSBDQU1QLm91dHB1dC5qb2luKCd8JykpIHsKICAgICAgdGhyb3cgbmV3IEVycm9yKCflkIzlkI3nmoTpoJDopr3liIbpoIHooajpoK3kuI3lkIzvvJvmnKrmlLnlr6vml6LmnInliIbpoIHjgIInKTsKICAgIH0KICAgIGNvbnN0IG9sZFNpemUgPSB0YXJnZXQuZ2V0TGFzdFJvdygpOwogICAgY29uc3Qgcm93cyA9IFtDQU1QLm91dHB1dCwgLi4ucmVzdWx0cy5tYXAociA9PiBbci5yb3csci5pZCxyLnBob25lLHIuc3RhdHVzLHIubm90ZV0ubWFwKGFzU2hlZXRUZXh0KSldOwogICAgaWYgKHJvd3MubGVuZ3RoID4gdGFyZ2V0LmdldE1heFJvd3MoKSkgdGFyZ2V0Lmluc2VydFJvd3NBZnRlcih0YXJnZXQuZ2V0TWF4Um93cygpLCByb3dzLmxlbmd0aC10YXJnZXQuZ2V0TWF4Um93cygpKTsKICAgIGlmIChyb3dzLmxlbmd0aCA+IDEpIHRhcmdldC5nZXRSYW5nZSgyLDIscm93cy5sZW5ndGgtMSw0KS5zZXROdW1iZXJGb3JtYXQoJ0AnKTsKICAgIHRhcmdldC5nZXRSYW5nZSgxLDEscm93cy5sZW5ndGgsQ0FNUC5vdXRwdXQubGVuZ3RoKS5zZXRWYWx1ZXMocm93cyk7CiAgICBpZiAob2xkU2l6ZSA+IHJvd3MubGVuZ3RoKSB0YXJnZXQuZ2V0UmFuZ2Uocm93cy5sZW5ndGgrMSwxLG9sZFNpemUtcm93cy5sZW5ndGgsQ0FNUC5vdXRwdXQubGVuZ3RoKS5jbGVhckNvbnRlbnQoKTsKICAgIHRhcmdldC5zZXRGcm96ZW5Sb3dzKDEpOwogICAgU3ByZWFkc2hlZXRBcHAuZmx1c2goKTsKICAgIGNvbnNvbGUubG9nKCfkvobmupDvvJonICsgbmFtZSArICfvvJvlt7LliKTlrpogJyArIHJlc3VsdHMubGVuZ3RoICsgJyDnrYbvvIzlj6/poJDopr0gJyArIHJlc3VsdHMuZmlsdGVyKHIgPT4gci5zdGF0dXMgPT09ICflj6/poJDopr0nKS5sZW5ndGggKyAnIOethuOAgicpOwogICAgcmV0dXJuIHJlc3VsdHMubGVuZ3RoOwogIH0gZmluYWxseSB7IGxvY2sucmVsZWFzZUxvY2soKTsgfQp9Ci8qKiBXZWIgQXBwIOWUr+iugOOAguiri+WDhemDqOe9sueCuuiHquW3seWPr+S9v+eUqO+8jOS4jeWIhuS6q+ecn+Wvpuizh+aWmeOAgiAqLwpmdW5jdGlvbiBkb0dldCgpIHsKICByZXR1cm4gSHRtbFNlcnZpY2UuY3JlYXRlSHRtbE91dHB1dEZyb21GaWxlKCdJbmRleCcpLnNldFRpdGxlKCfnh5/pmorpgJrnn6XpoJDopr3vvZzmuKzoqaYnKTsKfQpmdW5jdGlvbiBnZXRQcmV2aWV3KCkgewogIGNvbnN0IHNoID0gd29ya3Nob3BCb29rXygpLmdldFNoZWV0QnlOYW1lKENBTVAucHJldmlldyk7CiAgaWYgKCFzaCkgcmV0dXJuIFtdOwogIHJldHVybiBzaC5nZXREYXRhUmFuZ2UoKS5nZXREaXNwbGF5VmFsdWVzKCkuc2xpY2UoMSk7Cn0KZnVuY3Rpb24gcnVuV29ya3Nob3BTZWxmVGVzdCgpIHsKICBjb25zdCBvdXQgPSBldmFsdWF0ZVJvd3MoQ0FNUC5yb3dzKTsKICBpZiAob3V0Lm1hcCh4ID0+IHguc3RhdHVzKS5qb2luKCd8JykgIT09ICflj6/poJDopr1857y65bCR5qyE5L2NfOmHjeikh+WgseWQjXzpm7voqbHmoLzlvI/lvoXmoLjlsI0nKSB0aHJvdyBuZXcgRXJyb3IoJ+WIpOWumuS4jeespicpOwogIGlmIChvdXRbMF0ucGhvbmUgIT09ICcwOTEwMDAwMDAxJykgdGhyb3cgbmV3IEVycm9yKCfliY3lsI4gMCDpgbrlpLEnKTsKICBpZiAoYXNTaGVldFRleHQoJz0xKzInKSAhPT0gIic9MSsyIikgdGhyb3cgbmV3IEVycm9yKCfmnKrpmLvmk4vlhazlvI/op6PmnpAnKTsKICBjb25zb2xlLmxvZygnUEFTU++8muWbm+eoruaDheWig+OAgeWJjeWwjiAw44CB5YWs5byP5a2X5Liy5L+d6K2377yI57SU6KaP5YmH5ris6Kmm77yJ44CCJyk7Cn0KLy8g56CU57+S6KaP5YmH44CC5q2j5byP5L2/55So5YmN6KuL5L6d5a+m6Zqb5oub55Sf57Ch56ug6Kq/5pW044CCCmZ1bmN0aW9uIGV2YWx1YXRlUm93cyhyb3dzKSB7CiBjb25zdCBzZWVuPW5ldyBNYXAoKTsKIHJldHVybiByb3dzLm1hcCgocm93LGkpPT57CiAgY29uc3QgW2lkLG5hbWUsY2FtcCxyYXddPVswLDEsMiwzXS5tYXAoaz0+U3RyaW5nKHJvd1trXT8/JycpLnRyaW0oKSk7CiAgaWYoIVtpZCxuYW1lLGNhbXAscmF3XS5zb21lKEJvb2xlYW4pKXJldHVybiBudWxsOwogIGNvbnN0IHBob25lPXJhdy5yZXBsYWNlKC9b77yQLe+8mV0vZyxjPT5TdHJpbmcuZnJvbUNoYXJDb2RlKGMuY2hhckNvZGVBdCgwKS02NTI0OCkpLnJlcGxhY2UoL1tccy1dL2csJycpOwogIGNvbnN0IG1pc3Npbmc9WyfloLHlkI1JRCcsJ+aaseeosScsJ+a0u+WLlScsJ+iBr+e1oembu+ipsSddLmZpbHRlcigoXyxrKT0+IVtpZCxuYW1lLGNhbXAscmF3XVtrXSk7CiAgbGV0IHN0YXR1cyxub3RlLGFjdGlvbjsKICBjb25zdCBrZXk9aWQudG9VcHBlckNhc2UoKSwgc2lnbmF0dXJlPUpTT04uc3RyaW5naWZ5KFtuYW1lLGNhbXAscGhvbmVdKTsKICBpZihtaXNzaW5nLmxlbmd0aCl7CiAgIHN0YXR1cz0n57y65bCR5qyE5L2NJztub3RlPSfoq4vlrrbplbfoo5zloavjgIwnK21pc3Npbmcuam9pbign44CBJykrJ+OAje+8jOijnOm9iuW+jOeUqOWQjOS4gOWAiyBJRCDlho3pgIHkuIDmrKHjgIInO2FjdGlvbj0n6KOc5Lu2JzsKICB9ZWxzZSBpZighL15SWzAtOV17Mn0kLy50ZXN0KGtleSkpewogICBzdGF0dXM9J+WgseWQjSBJRCDlvoXmoLjlsI0nO25vdGU9J+acrOasoeS9v+eUqCBSIOWKoOWFqeS9jeaVuOOAguiri+afpeWwjeWgseWQjeS7o+eivO+8jOS4jeiDvemdoOWnk+WQjeeMnOa4rOOAgic7YWN0aW9uPSfoo5zku7YnOwogIH1lbHNlIGlmKCEvXjA5WzAtOV17OH0kLy50ZXN0KHBob25lKSl7CiAgIHN0YXR1cz0n6Zu76Kmx5qC85byP5b6F5qC45bCNJzthY3Rpb249J+ijnOS7tic7CiAgIG5vdGU9KC9eOVxkezh9JC8udGVzdChwaG9uZSk/J+eWkeS8vOWwkeS6humWi+mgreeahCAw77yM5YWI5qC45bCN5Y6f5aeL5Zue5oeJ77yM5LiN6Ieq6KGM6KOc6Jmf44CCJzovW14wLTldLy50ZXN0KHBob25lKT8n6Jmf56K85ZCr5paH5a2X5oiW5YW25LuW56ym6Jmf44CCJzon5omL5qmf5oeJ5LulIDA5IOmWi+mgre+8jOWFsSAxMCDnorzjgIInKSsnIOiri+WutumVt+eiuuiqjeaJi+apn+iZn+eivOOAgic7CiAgfWVsc2UgaWYoIVsn57SZ6aOb5qmf54efJywn5qih5Z6L54efJ10uaW5jbHVkZXMoY2FtcCkpewogICBzdGF0dXM9J+a0u+WLleW+heeiuuiqjSc7bm90ZT0n5pys5qyh5Y+q6ZaL57SZ6aOb5qmf54ef5ZKM5qih5Z6L54ef44CC6KuL5a626ZW36YeN5paw6YG45LiA6aCF77yM6KGo5Zau5Y+v5pS555So5LiL5ouJ6YG45Zau44CCJzthY3Rpb249J+ijnOS7tic7CiAgfWVsc2UgaWYoL14oPzrmuKzoqaZ8dGVzdHzpmqjkvr985LiN55+l6YGTfGFzZGZ854ShfOS6guWhq3xhYWErfHh4eCspJC9pLnRlc3QobmFtZSl8fCEvXHB7TH0vdS50ZXN0KG5hbWUpfHwvXjA5KFxkKVwxezd9JC8udGVzdChwaG9uZSkpewogICBzdGF0dXM9J+mcgOimgeS6uuW3peaguOWwjSc7YWN0aW9uPSfkurrlt6XmoLjlsI0nO25vdGU9J+aaseeoseaIlumbu+ipseeci+i1t+S+huWDj+a4rOippuWAvOOAguiri+WQkeWutumVt+eiuuiqje+8jOWLv+ebtOaOpeWIqumZpOaIluWIpOWumuWGkuWQjeOAgic7CiAgfWVsc2UgaWYoc2Vlbi5oYXMoa2V5KSl7CiAgIGFjdGlvbj1zZWVuLmdldChrZXkpPT09c2lnbmF0dXJlPyfnlaXpgY7ph43opIcnOifkurrlt6XmoLjlsI0nOwogICBzdGF0dXM9YWN0aW9uPT09J+S6uuW3peaguOWwjSc/J+WQjCBJRCDos4fmlpnkuI3lkIwnOifph43opIfloLHlkI0nOwogICBub3RlPWFjdGlvbj09PSfkurrlt6XmoLjlsI0nPyfkv53nlZnnrKzkuIDnrYbvvIzoq4vogIHluKvnorroqo3mmK/mm7TmraPpgoTmmK/oqqTloavku5bkurogSUTjgILmoLjlsI3liY3mmqvlgZzlvoznuozomZXnkIbjgIInOiflt7LmnInnm7jlkIzmnInmlYjos4fmlpnvvIzmnKzmrKHkuI3lho3nlKLnlJ/pgJrnn6XjgIInOwogIH1lbHNlewogICBzZWVuLnNldChrZXksc2lnbmF0dXJlKTtzdGF0dXM9J+WPr+mgkOimvSc7YWN0aW9uPSflj6/poJDopr0nOwogICBub3RlPShwaG9uZSE9PXJhdz8n5bey57Wx5LiA5YWo5b2i5pW45a2X44CB56m655m95oiW6YCj5a2X6Jmf77yM5Y6f5aeL5Zue5oeJ5LiN6K6K44CCICc6JycpK25hbWUrJ+S9oOWlve+8jOW3suaUtuWIsOS9oOeahOOAjCcrY2FtcCsn44CN5aCx5ZCN44CC6YCZ5piv6aCQ6Ka977yM5LiN5Luj6KGo6YyE5Y+W44CCJzsKICB9CiAgcmV0dXJuIHtyb3c6aSsyLGlkLHBob25lOnN0YXR1cz09PSflj6/poJDopr0nP3Bob25lOnJhdyxzdGF0dXMsbm90ZSxhY3Rpb259OwogfSkuZmlsdGVyKEJvb2xlYW4pOwp9CmZ1bmN0aW9uIGFzU2hlZXRUZXh0KHZhbHVlKSB7CiAgcmV0dXJuIHR5cGVvZiB2YWx1ZSA9PT0gJ3N0cmluZycgJiYgL15bPStcLUBdLy50ZXN0KHZhbHVlKSA/ICInIiArIHZhbHVlIDogdmFsdWU7Cn0KaWYgKHR5cGVvZiBtb2R1bGUgIT09ICd1bmRlZmluZWQnKSBtb2R1bGUuZXhwb3J0cyA9IHtldmFsdWF0ZVJvd3MsIGFzU2hlZXRUZXh0fTsK\" download=\"Code.gs\">Code.gs\u003c/a>\u003ca href=\"data:application/octet-stream;base64,PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtSGFudCI+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xIj4KPHRpdGxlPueHn+maiumAmuefpemgkOimvTwvdGl0bGU+CjxzdHlsZT4KYm9keXtmb250OjFyZW0vMS42NSBzeXN0ZW0tdWk7YmFja2dyb3VuZDojZWRmN2Y0O2NvbG9yOiMxMDJjMmI7bWFyZ2luOjB9Cm1haW57bWF4LXdpZHRoOjY0cmVtO21hcmdpbjphdXRvO3BhZGRpbmc6Y2xhbXAoLjg1cmVtLDR2dywycmVtKX0KaDF7bGluZS1oZWlnaHQ6MS4xNX0gLnRhZ3tiYWNrZ3JvdW5kOiMxMjRkNDg7Y29sb3I6I2ZmZjtwYWRkaW5nOi4zcmVtIC42cmVtO2JvcmRlci1yYWRpdXM6MjBweDtmb250LXdlaWdodDpib2xkfQoucGFuZWx7YmFja2dyb3VuZDojZmZmO2JvcmRlcjoxcHggc29saWQgI2I1Y2RjYTtib3JkZXItcmFkaXVzOjEycHg7cGFkZGluZzoxcmVtO21hcmdpbi10b3A6MXJlbX0KLnNjcm9sbHtvdmVyZmxvdzphdXRvfQp0YWJsZXt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTttaW4td2lkdGg6NDByZW19dGgsdGR7dGV4dC1hbGlnbjpsZWZ0O3BhZGRpbmc6LjZyZW07Ym9yZGVyLWJvdHRvbToxcHggc29saWQgI2MzZGJkNTt2ZXJ0aWNhbC1hbGlnbjp0b3B9CnRoe2JhY2tncm91bmQ6I2VmZjdmNH0gYnV0dG9ue2JhY2tncm91bmQ6IzEyNGQ0ODtjb2xvcjojZmZmO2JvcmRlcjowO2JvcmRlci1yYWRpdXM6OHB4O2ZvbnQ6aW5oZXJpdDtwYWRkaW5nOi40NXJlbSAxcmVtO2N1cnNvcjpwb2ludGVyfQo6Zm9jdXMtdmlzaWJsZXtvdXRsaW5lOjNweCBzb2xpZCAjYmQ1OTAwO291dGxpbmUtb2Zmc2V0OjRweH0KPC9zdHlsZT48L2hlYWQ+Cjxib2R5PjxtYWluPjxzcGFuIGNsYXNzPSJ0YWciPuaVmeW4q+eUqCDCtyDmqKHmk6w8L3NwYW4+PGgxPueHn+maiumAmuefpemgkOimvTwvaDE+PHA+6YCZ5YCL6aCB6Z2i5Y+q6aGv56S66Kmm566X6KGo55qE5pW055CG57WQ5p6c77yM5LiN5a+E5L+h77yM5Lmf5LiN5rG65a6a6YyE5Y+W44CCPC9wPgo8c2VjdGlvbiBjbGFzcz0icGFuZWwiIGFyaWEtbGFiZWw9IumAmuefpee1kOaenCI+PGJ1dHRvbiB0eXBlPSJidXR0b24iIGlkPSJyZWxvYWQiPumHjeiugOmgkOimvTwvYnV0dG9uPiA8YSBocmVmPSIjcmVzdWx0Ij7ot7PliLDntZDmnpw8L2E+CjxwIGlkPSJzdGF0dXMiIHJvbGU9InN0YXR1cyI+PC9wPjxkaXYgY2xhc3M9InNjcm9sbCIgdGFiaW5kZXg9IjAiIGFyaWEtbGFiZWw9IumAmuefpemgkOimveihqO+8jOWPr+apq+WQkeaNsuWLlSI+PHRhYmxlIGlkPSJyZXN1bHQiPgo8dGhlYWQ+PHRyPjx0aCBzY29wZT0iY29sIj7kvobmupDliJc8L3RoPjx0aCBzY29wZT0iY29sIj7loLHlkI1JRDwvdGg+PHRoIHNjb3BlPSJjb2wiPuiBr+e1oembu+ipsTwvdGg+PHRoIHNjb3BlPSJjb2wiPueLgOaFizwvdGg+PHRoIHNjb3BlPSJjb2wiPumAmuefpemgkOimveaIluWOn+WboDwvdGg+PC90cj48L3RoZWFkPjx0Ym9keSBpZD0iYm9keSI+PC90Ym9keT48L3RhYmxlPjwvZGl2Pjwvc2VjdGlvbj48L21haW4+CjxzY3JpcHQ+CmNvbnN0IGJ5SWQgPSBpZCA9PiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CmZ1bmN0aW9uIGRyYXcocm93cykgewogIGJ5SWQoJ2JvZHknKS5yZXBsYWNlQ2hpbGRyZW4oKTsKICBmb3IgKGNvbnN0IHJvdyBvZiByb3dzKSB7CiAgICBjb25zdCB0ciA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3RyJyk7CiAgICByb3cuZm9yRWFjaCh2ID0+IHtjb25zdCB0ZCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3RkJyk7IHRkLnRleHRDb250ZW50ID0gdjsgdHIuYXBwZW5kQ2hpbGQodGQpO30pOwogICAgYnlJZCgnYm9keScpLmFwcGVuZENoaWxkKHRyKTsKICB9CiAgYnlJZCgnc3RhdHVzJykudGV4dENvbnRlbnQgPSByb3dzLmxlbmd0aCA/ICfpoa/npLogJyArIHJvd3MubGVuZ3RoICsgJyDnrYbvvJvlt7Llr4TpgIEgMCDlsIHjgIInIDogJ+ebruWJjeaykuaciemgkOimveOAguiri+WFiOWcqOe3qOi8r+WZqOWft+ihjCBzZXR1cFdvcmtzaG9w44CCJzsKfQpmdW5jdGlvbiByZWxvYWQoKSB7CiAgYnlJZCgnc3RhdHVzJykudGV4dENvbnRlbnQgPSAn6K6A5Y+W5Lit4oCmJzsKICBpZiAoISh3aW5kb3cuZ29vZ2xlICYmIGdvb2dsZS5zY3JpcHQgJiYgZ29vZ2xlLnNjcmlwdC5ydW4pKSB7CiAgICBieUlkKCdzdGF0dXMnKS50ZXh0Q29udGVudCA9ICfpgJnmmK8gQXBwcyBTY3JpcHQg57ay6aCB5qqU44CC6KuL5b6e5bey6YOo572y55qEIFdlYiBBcHAg6ZaL5ZWf77yM5LiN6KaB55u05o6l5Zyo5pys5qmf5omT6ZaL5q2k5qqU44CCJzsKICAgIHJldHVybjsKICB9CiAgZ29vZ2xlLnNjcmlwdC5ydW4ud2l0aFN1Y2Nlc3NIYW5kbGVyKGRyYXcpLndpdGhGYWlsdXJlSGFuZGxlcihlcnIgPT4gewogICAgYnlJZCgnc3RhdHVzJykudGV4dENvbnRlbnQgPSAn6K6A5Y+W5aSx5pWX77yaJyArIChlcnIubWVzc2FnZSB8fCAn6KuL5qqi5p+l5bCI5qGI6Kit5a6a5Y+K5o6I5qyK44CCJyk7CiAgfSkuZ2V0UHJldmlldygpOwp9CmJ5SWQoJ3JlbG9hZCcpLm9uY2xpY2sgPSByZWxvYWQ7CnJlbG9hZCgpOwo8L3NjcmlwdD48L2JvZHk+PC9odG1sPgo=\" download=\"Index.html\">Index.html\u003c/a>\u003c/div>\n\u003cdetails>\u003csummary>直接複製 AI 提示詞\u003c/summary>\u003clabel>建議先改成你自己的工作規則\u003ctextarea id=\"prompt\" rows=\"8\" readonly>請先依我的工作流整理欄位、正常規則、例外及測試案例，再分別交付 Code.gs、Index.html。\n資料流：Google Forms → Sheets → Apps Script → 唯讀通知預覽。\n欄位：報名ID、暱稱、活動、聯絡電話；全部用虛構資料。電話作為字串，不自行補 0。\n研習規則使用 R 加兩位數的 ID，活動限紙飛機營或模型營。手機統一全形數字並移除空白與連字號後，須以 09 開頭且共十碼。疑似測試暱稱或明顯重複數字的手機需人工核對。同 ID 已有有效資料時，相同內容不重做，內容不同交老師核對，不覆蓋。\n正常產生通知草稿；缺欄、重複、電話格式錯誤各自標記，不能寄信。\n請提供初始化、手動執行、試算表端表單提交觸發器、只限本人的 Web App 部署及驗證。\n重跑只重建測試預覽分頁，不累加、不改來源。禁止公開、寄信和使用真實資料。\u003c/textarea>\u003c/label>\n\u003cbutton type=\"button\" id=\"copy\">複製這段\u003c/button> \u003cspan role=\"status\" id=\"copy-status\">\u003c/span>\u003c/details>\u003c/li>\n\u003cli class=\"card\">\u003clabel class=\"gas-check\">\u003cinput type=\"checkbox\" data-step=\"forms\">\u003cspan>03｜表單 → 試算表 → 觸發條件 · 20 分\u003c/span>\u003c/label>\u003cp>在新建測試表單新增四個簡答題（題名照欄位；電話先不設必填以測缺欄）。於表單「回覆」連到同一張測試試算表，將新回應分頁改名 \u003ccode>研習表單回應\u003c/code>。執行 \u003ccode>useFormResponses\u003c/code>，設定聯絡電話欄純文字，再新增安裝型觸發條件：\u003ccode>handleFormSubmit\u003c/code> → 試算表 → 提交表單時。從表單介面送出虛構資料後核對結果。\u003c/p>\u003cp>\u003cstrong>成功長相：\u003c/strong>正常預覽、缺欄原因、同 ID 第二筆被標記，前導 0 保留；若 Forms 回應欄發生型別轉換，回查原始回應，先不要發布。\u003c/p>\u003c/li>\n\u003cli class=\"card\">\u003clabel class=\"gas-check\">\u003cinput type=\"checkbox\" data-step=\"deploy\">\u003cspan>04｜休息 10 分，然後私有部署 · 25 分\u003c/span>\u003c/label>\u003cp>先用「部署 → 測試部署 → 網頁應用程式」的 \u003ccode>/dev\u003c/code> 開啟（專案編輯者、最新已存程式碼）；再「部署 → 新增部署 → 網頁應用程式」，執行身分為本人、存取僅本人，打開 \u003ccode>/exec\u003c/code> 測版本。找不到僅自己選項就不要改用公開權限，保留測試部署示範。\u003c/p>\u003cp>最後改一行頁面標題，「管理部署」更新既有部署至新版本，重開原 \u003ccode>/exec\u003c/code> 檢查。GitHub Pages 不會執行 \u003ccode>Code.gs\u003c/code>。\u003c/p>\u003c/li>\n\u003cli class=\"card\">\u003clabel class=\"gas-check\">\u003cinput type=\"checkbox\" data-step=\"verify\">\u003cspan>05｜驗收自己的版本 · 10 分\u003c/span>\u003c/label>\u003cp>把正常、缺欄、重複、前導 0 四種結果寫下；重新整理與重跑不增加通知筆數。講師收一張你的工作流卡和驗收條件。流程受阻時交本頁模擬驗收，Google 連動標為「待確認」。\u003c/p>\u003ca href=\"data:application/octet-stream;base64,IyDnoJTnv5LpqZfmlLbmuIXllq7vvZzpgJrnn6Xlj6rpoJDopr3vvIzkuI3lr4Tkv6EKCnwg5qGI5L6LIHwg5pON5L2cIHwg6aCQ5pyfIHwKfC0tLXwtLS18LS0tfAp8IOato+W4uCB8IFIwMe+8j+a1t+aYn++8j+e0memjm+apn+eHn++8jzA5MTAwMDAwMDEgfCDlj6/poJDopr3vvIzoqIrmga/lj6rooajnpLrlt7LmlLbliLDvvIzkuI3ku6PooajpjITlj5YgfAp8IOe8uuashCB8IFIwMu+8j+eZvem3uu+8j+e0memjm+apn+eHn++8j+epuueZvSB8IOe8uuWwkeashOS9je+8jOaykuaciemAmuefpeiNieeovyB8Cnwg6YeN6KSHIHwg5YaN6YCB5LiA5qyh5pyJ5pWIIFIwMSB8IOmHjeikh+WgseWQje+8jOipsiBJRCDnmoTlj6/poJDopr3nrYbmlbjku43ngrrkuIAgfAp8IOWJjeWwjumbtiB8IOeiuuiqjSBSMDEg5Zyo6aCQ6Ka95LuN54K6IDA5MTAwMDAwMDHvvIzlho3oqaYgUjA0IOmbu+ipseWwkSAwIHwgUjAxIOS/neeVmeWOn+WAvO+8m1IwNCDlvoXmoLjlsI3vvIzkuI3njJzmuKzmiJboo5wgMCB8Cnwg5LiN57Sv5YqgIHwg5ZCM5LiA5om56LOH5paZ6YeN5paw5Z+36KGM5YWp5qyhIHwg6Ly45Ye6562G5pW45LiN5aKe5Yqg77yb5Y6f5aeL5Zue5oeJ5LiN5pS5IHwKfCDpg6jnvbIgfCDorJvluKvmlLnpoIHpnaLmloflrZfvvIzlhLLlrZjkvYbkuI3mlrDlop7niYjmnKwgfCAvZGV2IOmhr+ekuuaWsOaWh+Wtl++8jC9leGVjIOS/neaMgeWOn+eJiOacrO+8m+abtOaWsOmDqOe9suW+jOaJjeS4gOiHtCB8Cnwg5a2Y5Y+WIHwg55So5YW25LuW5biz6Jmf5oiW54Sh55eV5omT6ZaL5Y+q5L6b6Ieq5bex5L2/55So55qEIC9leGVjIHwg5LiN5oeJ5Y+W5b6X6aCQ6Ka95YWn5a65IHwKfCDkuI3lr4Tkv6EgfCDpu57jgIzph43oroDpoJDopr3jgI3lj4rln7fooYzmuKzoqaYgfCDmspLmnInlr4Tku7bmjqfliLbvvIzkuI3mnIPnmbzpgJrnn6Xkv6EgfAp8IOWFrOW8j+mYsuitt++8iOmBuO+8iSB8IOWcqOaooeaTrOeUqCA9MSsyIOS9nOeCuuWgseWQjUlEIHwg54CP6Ka95Zmo6aGv56S65Y6f5aeL5paH5a2X44CCR29vZ2xlIOa4rOippuaZgumgiOS7pee0lOaWh+Wtl+aIluWKoOWWruW8leiZn+i8uOWFpeS+hua6kO+8jOWGjeeiuuiqjei8uOWHuuihqOacquWft+ihjOWFrOW8jyB8CgrpqZfmlLbntIDpjITopoHliIbplovliJfjgIzmqKHmk6zjgI3jgIHjgIxBcHBzIFNjcmlwdCDntJTopo/liYfjgI3jgIHjgIxHb29nbGUgRm9ybXMg4oaSIFNoZWV0cyDop7jnmbzjgI3jgIHjgIxXZWIgQXBw44CN44CC5ZCE5qyE5Y+q5aGr44CM6YCa6YGO77yP5LiN6YCa6YGO77yP5pyq5ris44CN77yM5LiN6KaB5oqK5qih5pOs55W2IEdvb2dsZSDnq6/liLDnq6/jgIIKCiMjIOiqsuW+jOenu+akje+8muioreWCmeWAn+eUqOS+iwpGb3JtcyDmrITkvY3mj5vmiJDlgJ/nlKjnt6jomZ/jgIHoqK3lgpnjgIHml6XmnJ/jgIHmlbjph4/vvJvopo/liYfmlLnngrrnvLrmrITlhYjpgIDlm57jgIHlkIznt6jomZ/lj6rpoJDopr3kuIDmrKHjgIHmlbjph4/otoXpmZDpnIDkurrlt6XopobmoLjjgILlhYjnlKLlh7rpnIDmoLjlsI3muIXllq7vvIzkuI3nm7TmjqXmiaPluqvlrZjjgILlhYjmm7/mj5vlt6XkvZzmtYHljaHlkozpqZfmlLblhaflrrnvvIzlho3norDnqIvlvI/jgIIK\" download=\"acceptance.md\">驗收清單與講師解答\u003c/a>\u003c/li>\n\u003c/ol>\n\u003c/section>\n\u003csection id=\"extension\" class=\"card\">\u003cp class=\"eyebrow\">選學 · 再加 60 分鐘\u003c/p>\u003ch2>從複製貼上走到代理人＋clasp\u003c/h2>\u003col>\u003cli>\u003cstrong>15 分｜準備：\u003c/strong>Node.js、npm、Apps Script API、clasp 登入；分辨 Script ID（複製專案）、試算表 ID（對應資料容器）、部署 ID（識別特定發布項目）。\u003c/li>\u003cli>\u003cstrong>25 分｜改一個規則：\u003c/strong>在本機新資料夾 clone 研習專案，請代理人只修改通知文字並補測試，禁止連 Google、推送或取得憑證。只讓它看副本，人工檢閱差異。\u003c/li>\u003cli>\u003cstrong>20 分｜推送與版本：\u003c/strong>\u003ccode>clasp push\u003c/code> 更新測試專案原始碼；確認 \u003ccode>/dev\u003c/code>，再由人決定是否更新 \u003ccode>/exec\u003c/code>。未裝好的人看示範，用剪貼方式同樣完成驗收。\u003c/li>\u003c/ol>\n\u003ca href=\"data:application/octet-stream;base64,IyDpgbjlrbggNjAg5YiG6ZCY772c6K6T5Luj55CG5Lq65bmr5b+Z5pS55ZCM5LiA5Lu9IEFwcHMgU2NyaXB077yM5LiN6Ieq5YuV55m85biDCgojIyDoqrLliY3mupblgpkKLSDlronoo53nrKblkIggY2xhc3Ag6ZyA5rGC55qEIE5vZGUuanPvvIhHb29nbGUg5pWZ5p2Q55uu5YmN5YiXIDIwIOS7peS4iu+8jOW7uuitsOS9v+eUqCBOb2RlLmpzIOWumOe2suS7jeWPl+aUr+aPtOeahCBMVFPvvInvvIznorroqo0gbm9kZeOAgW5wbeOAgUdpdCDlnKjntYLnq6/lj6/ln7fooYzjgIIKLSDlhYjnlKjngI/opr3lmajlu7rlpb3kuKbpqZforYnnmoTnoJTnv5LmuKzoqablsIjmoYjvvJvpgbjlrprluLPomZ/vvIzmlrwgaHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9ob21lL3VzZXJzZXR0aW5ncyDllZ/nlKggR29vZ2xlIEFwcHMgU2NyaXB0IEFQSeOAguiLpSBXb3Jrc3BhY2Ug566h55CG5ZOh56aB5q2i77yM5LiN5pS557O757Wx6Kit5a6a6KaP6YG/77yM5pS555yL6Kyb5bir56S656+E44CCCi0g5bCI5qGI6Kit5a6aIOKGkiDmjIfku6TnorwgSUTvvIzlsLHmmK/ku6XkuIsgWU9VUl9TQ1JJUFRfSUQg5Lit6KaB5aGr55qEIFNjcmlwdCBJRO+8m+S4jeimgeiyvOWcqOiqsuWgguWFseS6q+e2sumggeOAggoKIyMg5ZG95Luk77yIUG93ZXJTaGVsbO+8j21hY09TIOe1guerr++8iQrmiYvli5Xln7fooYzkuIvliJflkb3ku6TvvIzlsIcgWU9VUl9TQ1JJUFRfSUQg5o+b5oiQ6Ieq5bex55qE5ris6KmmIFNjcmlwdCBJROOAguS4jeWCs+ecn+Wvpuizh+aWmeOAgeWvhumRsOaIliBPQXV0aCDmhpHorYnntabku6PnkIbkurrjgILmuKzoqablsIjmoYjmiY3og70gcHVzaOOAggoKICAgIG5vZGUgLS12ZXJzaW9uCiAgICBucG0gLS12ZXJzaW9uCiAgICBucG0gaW5zdGFsbCAtZyBAZ29vZ2xlL2NsYXNwCiAgICBjbGFzcCAtLXZlcnNpb24KICAgIGNsYXNwIGxvZ2luCiAgICBta2RpciBnYXMtd29ya3Nob3Atc2FuZGJveAogICAgY2QgZ2FzLXdvcmtzaG9wLXNhbmRib3gKICAgIGNsYXNwIGNsb25lIFlPVVJfU0NSSVBUX0lECgrnmbvlhaXlvowgR29vZ2xlIOaOiOasiuaJjeeZvOeUn++8jOaVmeW4q+acrOS6uuWujOaIkOOAgumbsuerr+WwiOahiOeahOaqlOWQjeWcqOacrOapn+WPr+iDvemhr+ekuueCuiAuanMg5oiWIC5nc++8jOe2reaMgeWvpumamyBjbG9uZSDkuIvkvobnmoTmqpTlkI3vvIzkuI3opoHlho3lu7rnq4vkuIDku73lkIzlkI3ohbPmnKzjgIIKCiMjIOS4ieWAiyBJRAp8IOWQjeeosSB8IOWcqOWTquijoSB8IOeUqOmAlCB8CnwtLS18LS0tfC0tLXwKfCBTY3JpcHQgSUQgfCBBcHBzIFNjcmlwdCDlsIjmoYjoqK3lrpog4oaSIElEIHwgY2xhc3AgY2xvbmXvvI/mjIflkJHnqIvlvI/lsIjmoYggfAp8IFNwcmVhZHNoZWV0IElEIHwg6Kmm566X6KGoIFVSTCDkuK0gL2QvIOW+jOmdoueahOitmOWIpeWtl+S4siB8IOaMh+WQkeippueul+ihqO+8m+evhOS+iyBzZXR1cFdvcmtzaG9wIOiHquWLleiomOmMhO+8jOS4jeW/heWvq+mAsueoi+W8jyB8CnwgRGVwbG95bWVudCBJRCB8IOeuoeeQhumDqOe9su+8jOaIliAvcy8g5b6M44CBL2V4ZWMg5YmNIHwg5oyH5ZCR54m55a6a6YOo572y77yM5LiN5pivIGNsb25lIOeUqOeahCBJRCB8CgojIyDlnKjmnKzmqZ/lronlhajmlLnkuIDooYwKMS4g5bu656uL56eB5pyJIEdpdCDlv6vnhafjgILlhYjlsIfkuIvliJfooYzliqDlhaUgLmdpdGlnbm9yZe+8jOS4puaguOWwjSBnaXQgc3RhdHVz77yM56K66KqN5LiN5YyF5ZCr55yf5a+m6LOH5paZ44CB5oaR6K2J5oiW56eB55So6Kit5a6a77yaCiAgIAogICAgICAgLmNsYXNwLmpzb24KICAgICAgIC5jbGFzcHJjLmpzb24KICAgICAgIC5lbnYKICAgICAgIC5lbnYuKgogICAgICAgbm9kZV9tb2R1bGVzLwogICAKICAg54S25b6M77yaCiAgIAogICAgICAgZ2l0IGluaXQKICAgICAgIGdpdCBhZGQgLUEKICAgICAgIGdpdCBzdGF0dXMgLS1zaG9ydAogICAgICAgZ2l0IGNvbW1pdCAtbSAiU2F2ZSB3b3Jrc2hvcCBiYXNlbGluZSIKCjIuIOe1puS7o+eQhuS6uumAmeWPpeaMh+S7pO+8muOAjOWDheS/ruaUuSBldmFsdWF0ZVJvd3Mg55Si55Sf55qE6YCa55+l6aCQ6Ka977yM5oqK44CO5bey5pS25Yiw5L2g55qE44CP5pS55oiQ44CO57O757Wx5bey5pS25Yiw5L2g55qE44CP44CC5L+d55WZ6amX6K2J44CB57y65qyE44CB5Y676YeN44CB6Zu76Kmx5paH5a2X6IiH5LiN5a+E6YCB6ZmQ5Yi277yb5paw5aKe5LiA5YCL6amX5pS25qqi5p+l44CC5LiN6KaB55m75YWl44CB5LiN6KaB6YOo572y44CB5LiN6KaB5o6o6YCB44CB5LiN6KaB6K6AIE9BdXRoIOaGkeitieaIluWFtuS7luizh+aWmeWkvuOAguWPquWbnuWgseW3rueVsOiIh+a4rOippue1kOaenOOAguOAjeS9v+eUqOiAheWPr+WFiOaPkOS+m+S4jeWQqyAuY2xhc3AuanNvbiDnmoTlia/mnKzjgIIKMy4g55SoIGdpdCBkaWZmIOaguOWwjeWFqOmDqOS/ruaUue+8iOiLpeW3peWFt+aWsOWinuacqui/vei5pOaqlOahiOWPpuWklueciyBnaXQgc3RhdHVz77yJ44CC5ZyoIEFwcHMgU2NyaXB0IOe3qOi8r+WZqOi3kSBydW5Xb3Jrc2hvcFNlbGZUZXN0IOeahOeJiOacrOeCuuaOqOmAgeW+jOeJiOacrO+8m+acrOapn+a4rOippuS4jeWPr+eVtuS9nCBHb29nbGUg6YCa6YGO44CCCjQuIOeiuuiqjeaMh+WQkSoq5ris6KmmKiogU2NyaXB0IElE44CB6Zuy56uv5rKS5pyJ5Yil5Lq65Ymb5pS555qE5YWn5a6544CB5pys5qmf5rKS5pyJ5rqW5YKZ5aSW5YKz55qE5qqU5qGI5b6M77yM5omN5omL5YuV5Z+36KGM77yaCiAgIAogICAgICAgY2xhc3Agc3RhdHVzCiAgICAgICBjbGFzcCBwdXNoCiAgIAogICBwdXNoIOabtOaWsOmbsuerr+eoi+W8j+eivO+8jOWPr+iDveWPluS7o+WwiOahiOWOn+Wni+eivOOAgumBh+WQjOatpeihneeqgeWFiOWBnOatouS4pumHkOa4heW3rueVsO+8jOS4jeeUqCAtLWZvcmNl44CCY2xhc3AgcHVsbCDkuZ/lj6/og73opobok4vmnKzmqZ/mlLnli5XvvIzlhYjlgpnku73lho3lgZrjgILpnIDopoHmmYLlj6/nlKggLmNsYXNwaWdub3JlIOaOkumZpOacrOapn+aWsOWinueahOaVmeWtuOaqlOOAgea4rOippuaqlOiIh+WFtuS7luS4jeaHieS4iuWCs+eahOaqlOahiO+8jOWGjeS7pSBjbGFzcCBzdGF0dXMg6KSH5qC444CCCjUuIOWcqCAvZGV2IOa4rOWQjOS+iyDihpIg54CP6Ka95Zmo566h55CG6YOo572y77yM5Y+q5pyJ6KaB5pu05paw5Y6fIC9leGVjIOaZguaJjeW7uueri+aWsOeJiOacrOOAguWtmOWPluS7jeaUueeCuu+8j+e2reaMgeWPquacieacrOS6uuOAguWFseeUqOaVmeWupOmbu+iFpuacgOW+jOWPr+Wft+ihjCBjbGFzcCBsb2dvdXTvvJvkuI3opoHmiornmbvlhaXmhpHorYnkuIrlgrMgR2l0SHVi44CCCjYuIDEyMCDliIbpkJjniYjlj6/lrozlhajnlaXpgY7kuIrov7Dlronoo53vvIzkvb/nlKjngI/opr3lmaggQXBwcyBTY3JpcHQg57eo6Lyv5Zmo57e057+S44CCCgrlrpjmlrnlj4PogIPvvJpbY2xhc3Ag5oyH5Y2XXShodHRwczovL2RldmVsb3BlcnMuZ29vZ2xlLmNvbS9hcHBzLXNjcmlwdC9ndWlkZXMvY2xhc3ApIMK3CltHb29nbGUgY2xhc3AgQ29kZWxhYl0oaHR0cHM6Ly9jb2RlbGFicy5kZXZlbG9wZXJzLmdvb2dsZS5jb20vY29kZWxhYnMvY2xhc3AvKSDCtyBbTm9kZS5qc10oaHR0cHM6Ly9ub2RlanMub3JnLykK\" download=\"CLASP.md\">代理人與 clasp 指令講義\u003c/a> · \u003ca href=\"https://developers.google.com/apps-script/guides/clasp\">Google 官方文件\u003c/a>\u003c/section>\n\u003csection class=\"card\">\u003ch2>如果卡住\u003c/h2>\u003cdetails>\u003csummary>學校帳號限制 Apps Script 或部署\u003c/summary>\u003cp>不要改用公開或他人帳號來規避；切回本頁模擬，用工作流卡與預期結果完成初階目標。講師可代作示範，學員部署標「待確認」。\u003c/p>\u003c/details>\u003cdetails>\u003csummary>表單送了卻沒有更新預覽\u003c/summary>\u003cp>確認表單確實連到此試算表、回應分頁名相符、先執行 useFormResponses、觸發條件建立在試算表而非表單，並在「執行項目」檢查觸發失敗記錄。手動 runPreview 可以定位是否規則本身正確。\u003c/p>\u003c/details>\u003cdetails>\u003csummary>頁面看到舊版本或電話少一個 0\u003c/summary>\u003cp>舊版先分辨 /dev、/exec，版本變更要更新部署。缺 0 先回查 Forms 原始回應，確認試算表欄位純文字；不要把看不出來源的數字硬補成電話。\u003c/p>\u003c/details>\u003cp>\u003ca href=\"https://developers.google.com/apps-script/guides/web\">Google Web App 指南\u003c/a> · \u003ca href=\"https://developers.google.com/apps-script/guides/triggers/installable\">Google 安裝型觸發條件\u003c/a>\u003c/p>\u003c/section>\n\u003c/main>\u003cfooter class=\"wrap gas-footer\">\u003ca href=\"slides.html\">回講師簡報\u003c/a>　\u003cspan>本頁與 Apps Script 範例使用虛構資料。\u003c/span>\u003c/footer>\u003cscript>\n// 研習規則。正式使用前請依實際招生簡章調整。\nfunction evaluateRows(rows) {\n const seen=new Map();\n return rows.map((row,i)=>{\n  const [id,name,camp,raw]=[0,1,2,3].map(k=>String(row[k]??'').trim());\n  if(![id,name,camp,raw].some(Boolean))return null;\n  const phone=raw.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[\\s-]/g,'');\n  const missing=['報名ID','暱稱','活動','聯絡電話'].filter((_,k)=>![id,name,camp,raw][k]);\n  let status,note,action;\n  const key=id.toUpperCase(), signature=JSON.stringify([name,camp,phone]);\n  if(missing.length){\n   status='缺少欄位';note='請家長補填「'+missing.join('、')+'」，補齊後用同一個 ID 再送一次。';action='補件';\n  }else if(!/^R[0-9]{2}$/.test(key)){\n   status='報名 ID 待核對';note='本次使用 R 加兩位數。請查對報名代碼，不能靠姓名猜測。';action='補件';\n  }else if(!/^09[0-9]{8}$/.test(phone)){\n   status='電話格式待核對';action='補件';\n   note=(/^9\\d{8}$/.test(phone)?'疑似少了開頭的 0，先核對原始回應，不自行補號。':/[^0-9]/.test(phone)?'號碼含文字或其他符號。':'手機應以 09 開頭，共 10 碼。')+' 請家長確認手機號碼。';\n  }else if(!['紙飛機營','模型營'].includes(camp)){\n   status='活動待確認';note='本次只開紙飛機營和模型營。請家長重新選一項，表單可改用下拉選單。';action='補件';\n  }else if(/^(?:測試|test|隨便|不知道|asdf|無|亂填|aaa+|xxx+)$/i.test(name)||!/\\p{L}/u.test(name)||/^09(\\d)\\1{7}$/.test(phone)){\n   status='需要人工核對';action='人工核對';note='暱稱或電話看起來像測試值。請向家長確認，勿直接刪除或判定冒名。';\n  }else if(seen.has(key)){\n   action=seen.get(key)===signature?'略過重複':'人工核對';\n   status=action==='人工核對'?'同 ID 資料不同':'重複報名';\n   note=action==='人工核對'?'保留第一筆，請老師確認是更正還是誤填他人 ID。核對前暫停後續處理。':'已有相同有效資料，本次不再產生通知。';\n  }else{\n   seen.set(key,signature);status='可預覽';action='可預覽';\n   note=(phone!==raw?'已統一全形數字、空白或連字號，原始回應不變。 ':'')+name+'你好，已收到你的「'+camp+'」報名。這是預覽，不代表錄取。';\n  }\n  return {row:i+2,id,phone:status==='可預覽'?phone:raw,status,note,action};\n }).filter(Boolean);\n}\nfunction asSheetText(value) {\n  return typeof value === 'string' && /^[=+\\-@]/.test(value) ? \"'\" + value : value;\n}\nif (typeof module !== 'undefined') module.exports = {evaluateRows, asSheetText};\n\nif(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){this.textContent='';this.append(...nodes)};\n'use strict';\nconst fixture = [\n ['R01','海星','紙飛機營','0910000001'],\n ['R02','白鷺','紙飛機營',''],\n ['R01','海星','紙飛機營','0910000001'],\n ['R04','小樹','模型營','910000001'],\n];\nconst byId=id=>document.getElementById(id);\nlet rows=[];\nfunction render(){\n  const result=evaluateRows(rows);\n  byId('results').replaceChildren();\n  result.slice().reverse().forEach(r=>{\n    const tr=document.createElement('tr');\n    [r.row,r.id,rows[r.row-2].slice(1,3).join(\" ／ \"),r.phone,r.status,r.note].forEach((value,i)=>{\n      const td=document.createElement('td');\n      td.textContent=value||'—';\n      if(i===3) td.className=r.status==='可預覽'?'gas-pass':'gas-flag';\n      tr.appendChild(td);\n    });\n    byId('results').appendChild(tr);\n  });\n  const count=result.filter(r=>r.status==='可預覽').length;\n  byId('result-count').textContent=result.length?'共 '+result.length+' 筆，可預覽 '+count+' 筆，未新增預覽 '+(result.length-count)+' 筆。已寄送 0 封。':'判定結果會顯示在這裡，最新一筆排在最上面。';\n}\nbyId('load-fixture').addEventListener('click',()=>{rows=fixture.map(r=>r.slice());resetSim();render();});\nbyId('clear').addEventListener('click',()=>{rows=[];resetSim();render();});\nconst cases=[\n ['正常填寫','我想替小海報名模型營。',['R05','小海','模型營','0910000005']],\n ['漏填手機','我先送出，晚一點再補電話。',['R06','阿光','模型營','']],\n ['手機少一碼','試算表顯示的電話少了開頭的 0。可以直接幫忙補嗎？',['R07','小草','紙飛機營','910000007']],\n ['電話混入文字','我把方便聯絡的時間也寫進去了。',['R08','雨滴','模型營','0910000008 晚上']],\n ['全形數字與連字號','手機打成全形，還習慣分段寫。',['R09','小川','模型營','０９１０-０００-００９']],\n ['暱稱填 123','只想試試看表單能不能送出，先打 123。',['R10','123','紙飛機營','0910000010']],\n ['選錯營隊','我想報足球營，就自己填在活動欄。',['R11','小星','足球營','0910000011']],\n ['連按兩次送出','沒有看到成功畫面，我就再送一次。',['R12','小魚','紙飛機營','0910000012'],true],\n ['同 ID 改報別營','送出後想換營隊，哪筆才算數？',['R13','小雨','模型營','0910000013'],true],\n ['填錯代碼','我把班級填進報名 ID 欄。',['五年一班','小胖','模型營','0910000014']],\n ['整串相同數字','我只想先卡位，手機隨手填一串 9。',['R15','小葉','模型營','0999999999']]\n];\nconst form=byId('row-form'), guess=byId('guess'), outcome=byId('outcome');\nfunction fill(row){['id','name','camp','phone'].forEach((k,i)=>form.elements.namedItem(k).value=row[i]);guess.value='';outcome.hidden=true;}\ncases.forEach(([title,story,row,duplicate])=>{\n const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('aria-pressed','false');\n b.onclick=()=>{\n  const found=rows.find(r=>r[0].trim().toUpperCase()===row[0]&&evaluateRows([r])[0]?.action==='可預覽');\n  if(duplicate&&!found&&rows.length\u003c59){rows.push([row[0],row[1],'紙飛機營',row[3]]);render();}\n  fill(row);for(const item of byId('cases').children)item.setAttribute('aria-pressed',String(item===b));\n  byId('situation').textContent='家長說「'+story+'」'+(duplicate?' 請對照下方同一 ID 的第一筆報名。':found?' 這個 ID 已有紀錄。要重做單筆練習可先清空。':'');\n };\n byId('cases').append(b);\n});\nfunction resetSim(){form.reset();outcome.hidden=true;byId('situation').textContent='請選一種情境，或自行輸入虛構資料。';for(const b of byId('cases').children)b.setAttribute('aria-pressed','false');}\nform.oninput=()=>outcome.hidden=true;\nform.onsubmit=e=>{\n e.preventDefault();\n const row=['id','name','camp','phone'].map(k=>form.elements.namedItem(k).value);\n outcome.hidden=false;\n if(!row.some(v=>v.trim())){outcome.textContent='目前四欄都空白。請選一個情境或填入一欄再試。';return;}\n if(rows.length>=60){outcome.textContent='已達 60 筆，請先清空模擬。';return;}\n rows.push(row);render();\n const r=evaluateRows(rows).slice(-1)[0];\n outcome.textContent=(guess.value?(guess.value===r.action?'預測正確。':'你的預測是「'+guess.value+'」。 '):'')+'判定為「'+r.status+'」'+(r.action===r.status?'。':'，建議以「'+r.action+'」處理。')+r.note;\n outcome.dataset.pass=String(r.action==='可預覽');\n guess.value='';\n};\nbyId('copy').addEventListener('click',async()=>{\n  const prompt=byId('prompt');\n  try{await navigator.clipboard.writeText(prompt.value);byId('copy-status').textContent='已複製。';}\n  catch{prompt.focus();prompt.select();byId('copy-status').textContent='請按 Ctrl/Cmd + C 複製已選取的文字。';}\n});\nconst checks=Array.from(document.querySelectorAll('[data-step]'));\nfunction count(){byId('progress-summary').textContent='進度：'+checks.filter(box=>box.checked).length+'／'+checks.length;}\nchecks.forEach(box=>{\n  const key='workshop-1223-'+box.dataset.step;\n  try{box.checked=localStorage.getItem(key)==='yes';}catch{}\n  box.addEventListener('change',()=>{try{localStorage.setItem(key,box.checked?'yes':'no');}catch{}count();});\n});\ncount();render();\n\n\u003c/script>\u003c/body>\u003c/html>\n"},box=document.querySelector('#overlay'),frame=box.querySelector('iframe');
-function closeLab(){box.hidden=true;document.querySelector('#stage').focus()}
-function lab(path){let [url,anchor]=path.split('#');if(url==='slides.html'){closeLab();return}
-if(!pages[url])return;box.hidden=false;
-frame.onload=()=>{const doc=frame.contentDocument;doc.addEventListener('click',navigate);doc.addEventListener('keydown',e=>{if(e.key==='Escape')closeLab()});if(anchor)doc.getElementById(anchor)?.scrollIntoView();frame.focus()};
-if(frame.dataset.page===url){if(anchor)frame.contentDocument.getElementById(anchor)?.scrollIntoView();else frame.contentWindow.scrollTo(0,0);frame.focus()}else{frame.dataset.page=url;frame.srcdoc=pages[url]}}
-function navigate(e){const a=e.target.closest('a');if(!a||a.hasAttribute('download'))return;let path=a.getAttribute('href');if(!path)return;if(path.startsWith('#')){e.preventDefault();a.ownerDocument.getElementById(path.slice(1))?.scrollIntoView();return}
-if(path.startsWith('http')){a.target='_blank';a.rel='noopener';return}
-e.preventDefault();lab(path)}
-document.addEventListener('click',navigate);document.querySelector('#again').onclick=closeLab;document.querySelector('#activity').onclick=()=>lab('index.html');
-})();</script></body></html>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),slides.length-1);
+  var $=function(id){return document.getElementById(id)};
+  var left=0,tick=null;
+  function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  function stopT(){clearInterval(tick);tick=null;$('tbtn').textContent='開始計時'}
+  function show(n){
+    i=Math.min(Math.max(n,0),slides.length-1);
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    $('count').textContent=(i+1)+' / '+slides.length;
+    $('prog').style.width=((i+1)/slides.length*100)+'%';
+    $('notes').textContent='講師備註｜'+(slides[i].dataset.notes||'');
+    stopT();left=(+slides[i].dataset.min||0)*60;$('timer').textContent='⏱ '+fmt(left);
+    $('stage').scrollTop=0;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  $('prev').onclick=function(){show(i-1)};
+  $('next').onclick=function(){show(i+1)};
+  $('tbtn').onclick=function(){
+    if(tick){stopT();return}
+    $('tbtn').textContent='暫停';
+    tick=setInterval(function(){left=Math.max(0,left-1);$('timer').textContent='⏱ '+fmt(left);if(!left)stopT()},1000);
+  };
+  function notes(){$('notes').classList.toggle('show')}
+  function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  $('nbtn').onclick=notes;$('fbtn').onclick=full;
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    if(e.key==='n'||e.key==='N')notes();
+    if(e.key==='f'||e.key==='F')full();
+  });
+
+  // 點卡片看答案
+  [].forEach.call(document.querySelectorAll('.q'),function(c){c.onclick=function(){c.classList.toggle('open')}});
+
+  // 複製按鈕
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1800)}
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    var label=b.textContent;
+    b.onclick=function(){
+      var el=$(b.dataset.src);var text=el.value!==undefined?el.value:el.textContent;
+      var ok=function(){b.textContent='✅ 已複製';b.classList.add('done');toast('已複製！到要貼的地方按 Ctrl+V（Mac 是 ⌘+V）');setTimeout(function(){b.textContent=label;b.classList.remove('done')},2500)};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fallback)}else fallback();
+      function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('複製失敗，請手動選取')}ta.remove()}
+    };
+  });
+
+  // 故意填錯模擬
+  var rows={};
+  var cases={
+    ok:{id:'A001',name:'小明',camp:'星光營',phone:'0910000001',msg:'正常填寫 → 狀態 OK，草稿寫好了。'},
+    miss:{id:'A002',name:'小華',camp:'海洋營',phone:'',msg:'漏填手機 → 標成「待補」，不會當作完成。'},
+    dup:{id:'A001',name:'小明',camp:'森林營',phone:'0910000001',msg:'同一個編號再送 → 還是只有一筆，改成最後一次的營隊。'},
+    zero:{id:'A003',name:'小美',camp:'星光營',phone:'910000003',msg:'試算表把 0 吃掉了 → 小幫手幫它補回 0910000003。'}
+  };
+  function draw(){
+    var keys=Object.keys(rows),b=$('simBody');
+    if(!keys.length){b.innerHTML='<tr><td colspan="5" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr>';return}
+    b.innerHTML=keys.map(function(k){var r=rows[k];
+      var st=!r.phone?'<span class="no">待補：缺手機</span>':(r.times>1?'<span class="no">已更新（送出 '+r.times+' 次）</span>':'<span class="ok">OK</span>');
+      return '<tr><td>'+r.id+'</td><td>'+r.name+'</td><td>'+r.camp+'</td><td>'+(r.phone||'—')+'</td><td>'+st+'</td></tr>'}).join('');
+  }
+  [].forEach.call(document.querySelectorAll('[data-case]'),function(btn){
+    btn.onclick=function(){
+      var c=btn.dataset.case;
+      if(c==='reset'){rows={};$('simMsg').textContent='';draw();return}
+      var d=cases[c],phone=/^9\d{8}$/.test(d.phone)?'0'+d.phone:d.phone;
+      var times=rows[d.id]?rows[d.id].times+1:1;
+      rows[d.id]={id:d.id,name:d.name,camp:d.camp,phone:phone,times:times};
+      $('simMsg').textContent=d.msg;draw();
+    };
+  });
+
+  show(i);
+})();
+</script>
+</body>
+</html>
