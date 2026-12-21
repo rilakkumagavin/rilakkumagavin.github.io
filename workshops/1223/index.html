@@ -86,7 +86,7 @@ textarea.src{position:absolute;left:-9999px}
 <section class="slide" data-min="5" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
   <span class="tag">12 / 23　開場</span>
   <h1>讓 Google 表單<br>自己幫你整理報名</h1>
-  <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：報名表單 → 補資料 → 錄取公告 → 寄通知<br>範例 2：作業上傳自動命名</p>
+  <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：報名表單 → 補資料 → 錄取公告 → 寄通知<br>範例 2：公開課自動排進 Google 行事曆</p>
   <div class="row">
     <div class="card"><div class="ico">🎯</div><b>今天做出來</b>家長一填表，系統就自動檢查、寫好通知草稿</div>
     <div class="card"><div class="ico">🛡️</div><b>安全規則</b>只用假資料，<br>不會寄信給任何人</div>
@@ -318,84 +318,71 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 13 範例2 介紹 -->
-<section class="slide" data-min="5" data-notes="範例 2 是 180 分鐘版的後 60 分鐘。情境：學生交作業，檔名亂七八糟（IMG_1234.jpg、新增文件(3).pdf），老師每次都要自己改名。這次我們讓 Apps Script 做一個上傳網頁，存檔的同時自動改好名字。">
+<section class="slide" data-min="5" data-notes="範例 2 是教務處公開課的縮小版。情境：老師填公開課時間，承辦人要一筆一筆抄進行事曆；老師改時間，又要找到舊的刪掉。今天讓 Apps Script 全部自動做，而且「修改」不會變成兩筆。">
   <span class="tag adv">範例專案 2</span>
-  <h1>作業上傳，<br>檔名自動取好</h1>
-  <div class="split">
-    <div class="card"><div class="ico">😵</div><b>以前收到的檔名</b>IMG_1234.jpg<br>新增文件 (3).pdf<br>未命名.png<br><small>每一個都要自己點開、改名</small></div>
-    <div class="card" style="border-color:var(--teal)"><div class="ico">✨</div><b>今天之後</b>國語學習單_05_小明_20261223-1030.jpg<br>國語學習單_06_小華_20261223-1032.pdf<br><small>上傳就排好，還自動記錄誰交了</small></div>
-  </div>
+  <h1>公開課填報，<br>自動排進 Google 行事曆</h1>
+  <ol class="flow">
+    <li><span>👩‍🏫</span>老師填表單</li>
+    <li><span>📊</span>總表：一位老師一列</li>
+    <li><span>🔍</span>檢查日期、節次、觀課人員</li>
+    <li><span>📅</span>自動排進公開課日曆</li>
+  </ol>
+  <div class="callout">✏️ 要改時間？<b>用同一個 Email 再填一次</b>：日曆上原本那一筆直接搬過去，不會多一筆。</div>
 </section>
 
-<!-- 14 範例2 開專案貼兩檔 -->
-<section class="slide" data-min="10" data-notes="跟範例 1 一樣到 script.google.com 開新專案，名稱改成「作業上傳小幫手」。這次有兩個檔案：Code.gs 和 Index（HTML）。Index 檔名大寫 I，不用打 .html。">
-  <span class="tag adv">範例專案 2・動手 1／3</span>
-  <h2>開新專案，貼上兩個檔案</h2>
-  <div class="split" style="grid-template-columns:1.3fr 1fr">
-    <ol class="steps" style="margin-top:0">
-      <li>打開 Apps Script → <span class="menu">＋ 新專案</span>，改名 <b>作業上傳小幫手</b></li>
-      <li>Code.gs：全選刪掉，貼上 ⬇️ <b>①</b></li>
-      <li>點「檔案」旁的 <span class="menu">＋</span> → <span class="menu">HTML</span>，名字打 <b>Index</b></li>
-      <li>Index.html：全選刪掉，貼上 ⬇️ <b>②</b>，按 <span class="menu">💾</span></li>
-    </ol>
-    <div class="mock" style="font-family:ui-monospace,Consolas,monospace">
-      <div class="bar" style="background:#1a73e8">作業上傳小幫手</div>
-      <b>檔案</b>　<span class="pick">＋</span><br>
-      📄 Code.gs<br>📄 <span class="pick">Index.html</span>
-    </div>
-  </div>
+<!-- 14 範例2 開專案貼程式 -->
+<section class="slide" data-min="10" data-notes="跟範例 1 一樣到 script.google.com 開新專案，名稱改成「公開課小幫手」。這次一樣只有一個檔案。一定要開「新專案」，不要貼進範例 1 的專案。">
+  <span class="tag adv">範例專案 2・動手 1／4</span>
+  <h2>開新專案，貼上程式</h2>
+  <ol class="steps">
+    <li>打開 Apps Script → <span class="menu">＋ 新專案</span>，改名 <b>公開課小幫手</b></li>
+    <li>按下面的按鈕 <b>複製程式</b></li>
+    <li>Code.gs：<span class="menu">Ctrl+A</span> 全選刪掉，<span class="menu">Ctrl+V</span> 貼上，<span class="menu">💾</span> 儲存</li>
+  </ol>
   <div class="actions">
     <a class="btn light" href="https://script.google.com/home?hl=zh-tw" target="_blank" rel="noopener">🚀 打開 Apps Script</a>
-    <button class="btn copy" data-src="src-up-gs">📋 ① 複製 Code.gs</button>
-    <button class="btn copy" data-src="src-up-html">📋 ② 複製 Index.html</button>
+    <button class="btn copy" data-src="src-cal-gs">📋 複製公開課程式</button>
   </div>
+  <div class="callout warn">一定要開<b>新的專案</b>，不要貼進範例 1 的專案裡。</div>
 </section>
 
-<!-- 15 範例2 執行與部署 -->
-<section class="slide" data-min="10" data-notes="這次授權會出現「查看、編輯、建立及刪除雲端硬碟檔案」，因為它要幫你存檔、建資料夾。這是自己的程式、自己的帳號，所以沒問題；但要提醒：別人寫的程式看到這種權限要小心。部署存取權先選「只有我自己」練習；真的給學生用時，改成「任何擁有 Google 帳戶的使用者」，檔案會存在老師自己的雲端硬碟。">
-  <span class="tag adv">範例專案 2・動手 2／3</span>
-  <h2>執行一次，再部署成上傳網頁</h2>
+<!-- 15 範例2 執行 -->
+<section class="slide" data-min="10" data-notes="授權會多一項「管理您的日曆」，因為它要幫你建一個專用日曆並放活動。執行完打開 Google 日曆，左邊「我的日曆」會多一個「公開課練習日曆」，要打勾才看得到。這是專用日曆，不會混進老師自己的行程。">
+  <span class="tag adv">範例專案 2・動手 2／4</span>
+  <h2>按一次，表單、總表、日曆都有了</h2>
   <ol class="steps">
-    <li>上方選 <span class="menu">setupUpload</span> → <span class="menu">▶ 執行</span> → 照範例 1 的方法授權</li>
-    <li>執行記錄出現 ① 收件資料夾、② 繳交紀錄 兩個網址</li>
-    <li>右上角 <span class="menu">部署</span> → <span class="menu">新增部署作業</span> → <span class="menu">⚙️</span> 選 <span class="menu">網頁應用程式</span></li>
-    <li>誰可以存取：先選 <span class="menu">只有我自己</span> → <span class="menu">部署</span> → 複製網址</li>
+    <li>上方選 <span class="menu">setupClass</span> → <span class="menu">▶ 執行</span> → 授權（會多問「日曆」權限）</li>
+    <li>執行記錄出現：① 填報表單 ② 公開課總表 ③ Google 日曆</li>
+    <li>打開 Google 日曆，左邊勾選 <span class="menu">公開課練習日曆</span></li>
   </ol>
-  <div class="callout warn">授權時會說要「管理雲端硬碟檔案」：因為它要幫你<b>存檔、建資料夾</b>。自己的程式沒問題；別人給的程式看到這種權限，要先問清楚。</div>
+  <div class="callout">📅 程式幫你<b>另外建一個專用日曆</b>，公開課都放這裡，不會跟你自己的行程混在一起。</div>
 </section>
 
-<!-- 16 範例2 上傳看命名 -->
-<section class="slide" data-min="10" data-notes="請老師用手機拍一張照片，或拿桌面上任一個檔案上傳。上傳完打開收件資料夾，看檔名；再打開繳交紀錄，看原本的檔名和新檔名。也可以故意不填座號，看它會不會擋下來。">
-  <span class="tag adv">範例專案 2・動手 3／3　見證威力</span>
-  <h2>上傳一個檔案，看它自己改名</h2>
-  <div class="split" style="grid-template-columns:1.2fr 1fr">
-    <ol class="steps" style="margin-top:0">
-      <li>打開剛剛複製的網址</li>
-      <li>選作業、填座號和姓名，選一個檔案 → <span class="menu">上傳</span></li>
-      <li>打開 <b>① 收件資料夾</b>：檔名已經改好了 🎉</li>
-      <li>打開 <b>② 繳交紀錄</b>：誰、什麼時候、原本叫什麼，全部記下來</li>
-    </ol>
-    <div class="mock">
-      <div class="bar" style="background:#12574e">📤 作業上傳</div>
-      作業　<span style="border:1px solid #ccc;border-radius:6px;padding:0 .6em">國語學習單 ▾</span><br>
-      座號　<span style="border:1px solid #ccc;border-radius:6px;padding:0 .6em">5</span>　姓名　<span style="border:1px solid #ccc;border-radius:6px;padding:0 .6em">小明</span><br>
-      檔案　IMG_1234.jpg<br>
-      <div style="background:#d7efe4;border-radius:8px;margin-top:8px;padding:6px 10px">✅ 新檔名：<b>國語學習單_05_小明_20261223-1030.jpg</b></div>
-    </div>
+<!-- 16 範例2 模擬資料看日曆 -->
+<section class="slide" data-min="10" data-notes="執行 addTestData 後：10/15 第2節有王老師、林老師兩筆（同一天同一節也分開）；王老師最後一筆改到 10/22 第5節，所以 10/15 只剩林老師；3/10 吳老師。陳老師（觀課人員寫 2）、張老師（日期 2026/5/1 不在學年度）、黃老師（只有一位觀課人員）是待補正，不會出現在日曆。">
+  <span class="tag adv">範例專案 2・動手 3／4　見證威力</span>
+  <h2>7 筆填報，日曆自己排好</h2>
+  <ol class="steps">
+    <li>選 <span class="menu">addTestData</span> → <span class="menu">▶ 執行</span>，送出 7 筆模擬填報</li>
+    <li>打開 <b>公開課總表</b>：看「狀態」和「要補正的地方」</li>
+    <li>打開 <b>Google 日曆</b>，跳到 2026 年 10 月，找找看</li>
+  </ol>
+  <div class="row">
+    <div class="card q"><b>🔎 10/15 有幾筆？</b><span class="hint">點我看答案</span><div class="reveal">只有林老師 1 筆：王老師改到 10/22 了，舊的那筆跟著搬走</div></div>
+    <div class="card q"><b>🔎 誰沒進日曆？</b><span class="hint">點我看答案</span><div class="reveal">陳老師（觀課人員寫「2」）、張老師（日期不在學年度）、黃老師（只有一位觀課人員）</div></div>
   </div>
 </section>
 
-<!-- 17 範例2 改命名規則 -->
-<section class="slide" data-min="10" data-notes="讓老師用 AI 改成自己的規則。改完要「部署 → 管理部署作業 → ✏️ → 版本選新版本 → 部署」，網頁才會變成新的（存檔不等於交作業）。">
-  <span class="tag adv">範例專案 2・換成你的</span>
-  <h2>請 AI 改成你要的檔名</h2>
-  <p class="big">把 Code.gs 貼給 AI，再加上這段話（底線換成你的規則）：</p>
-  <pre class="prompt" id="p3">這是我的 Google Apps Script 程式。請只改「自動命名規則」：
-檔名改成：＿＿＿（例如：班級_座號_姓名_作業名稱）
-作業選項改成：＿＿＿、＿＿＿、＿＿＿
-其他功能不要動。請給我完整程式，並用中文說明改了哪裡。</pre>
-  <div class="actions"><button class="btn copy" data-src="p3">📋 複製這段話</button></div>
-  <div class="callout">改完記得：<span class="menu">部署</span> → <span class="menu">管理部署作業</span> → <span class="menu">✏️</span> → 版本選 <span class="menu">新版本</span>。<b>存檔不等於交作業</b>，發布新版本網頁才會更新！</div>
+<!-- 17 範例2 自己修改一次 -->
+<section class="slide" data-min="10" data-notes="讓老師自己演一次「修改」。改完看日曆：舊日期沒有了、新日期出現、同一天其他老師不受影響。再提醒：總表寫「已同步」之後，還是要到日曆核對；換學年度要記得改程式最上面的 YEAR_START、YEAR_END。">
+  <span class="tag adv">範例專案 2・動手 4／4　驗收</span>
+  <h2>換你：當一次要改時間的老師</h2>
+  <ol class="steps">
+    <li>打開填報表單，用 <b>wang@example.com</b>（王老師）再填一次，換一個日期</li>
+    <li>回到總表：王老師還是<b>同一列</b>，填報次數 +1</li>
+    <li>到日曆核對：<b>舊日期沒有了、新日期出現</b>，同一天其他老師還在</li>
+  </ol>
+  <div class="callout warn">✅ 驗收三問：修改有沒有變兩筆？同一天別的老師有沒有被影響？待補正的有沒有被硬排進日曆？</div>
 </section>
 
 <!-- 18 結尾 -->
@@ -404,7 +391,7 @@ textarea.src{position:absolute;left:-9999px}
   <h1>三件事帶回去</h1>
   <div class="row">
     <div class="card"><div class="ico">🗺️</div><b>先想流程</b>先說清楚怎麼做，<br>再請 AI 寫</div>
-    <div class="card"><div class="ico">📋</div><b>一段程式做出整套</b>表單、上傳網頁、自動整理<br>按一次執行就好</div>
+    <div class="card"><div class="ico">📋</div><b>一段程式做出整套</b>表單、總表、行事曆<br>按一次執行就好</div>
     <div class="card"><div class="ico">🧪</div><b>故意填錯來驗收</b>填錯也處理對，<br>才算真的完成</div>
   </div>
 </section>
@@ -807,140 +794,253 @@ function fixPhone_(v) {
   return p;
 }
 </textarea>
-<textarea class="src" id="src-up-gs" readonly>/**
- * 範例專案 2：作業上傳＋自動命名（工作坊練習用）
- * 第一次：上方選 setupUpload，按「▶ 執行」。
- * 再來：「部署」→「新增部署作業」→「網頁應用程式」，就有上傳網頁。
- * 上傳的檔案會自動改名，例如：國語學習單_05_小明_20261223-1030.jpg
+<textarea class="src" id="src-cal-gs" readonly>/**
+ * 範例專案 2：公開課填報 → 自動排進 Google 行事曆（工作坊練習用）
+ *
+ * 依序執行（上方選函式 → 按「▶ 執行」）：
+ *   1. setupClass   自動做出：填報表單、總表試算表、公開課日曆、門鈴
+ *   2. addTestData  送出 7 筆模擬填報（藏了錯誤和一筆修改）
+ *   3. syncAll      重新整理總表、同步日曆（門鈴也會自動跑）
+ *
+ * 規則：
+ *  - 一位老師一列，用「教師 Email」辨識
+ *  - 同一個 Email 再填一次＝修改：日曆上「同一筆活動」搬到新時間，不會重複
+ *  - 同一天、同一節可以有好幾位老師，各自一筆活動
+ *  - 日期不在 115 學年度、節次不對、觀課人員不到兩位 → 待補正，不排進日曆
  */
 
-const FOLDER_NAME = '作業收件匣（練習）';
-const ASSIGNMENTS = ['國語學習單', '數學習作', '自然觀察紀錄'];
+const YEAR_START = new Date(2026, 7, 1);   // 115 學年度：2026/08/01
+const YEAR_END = new Date(2027, 6, 31);    // 到 2027/07/31
+const CAL_NAME = '公開課練習日曆';
+const TOTAL_NAME = '公開課總表';
+const PERIODS = {
+  '第1節': ['08:50', '09:30'], '第2節': ['09:40', '10:20'], '第3節': ['10:30', '11:10'],
+  '第4節': ['11:20', '12:00'], '第5節': ['13:10', '13:50'], '第6節': ['14:00', '14:40'],
+  '第7節': ['14:50', '15:30']
+};
 
-/** 按一次就好：建立收件資料夾和繳交紀錄 */
-function setupUpload() {
+/* ───────────── 1. 一鍵建立 ───────────── */
+
+function setupClass() {
   const props = PropertiesService.getScriptProperties();
-
-  let folder = null;
-  try { folder = DriveApp.getFolderById(props.getProperty('FOLDER_ID')); } catch (err) { folder = null; }
-  if (!folder) {
-    folder = DriveApp.createFolder(FOLDER_NAME);
-    props.setProperty('FOLDER_ID', folder.getId());
-  }
 
   let ss = null;
-  try { ss = SpreadsheetApp.openById(props.getProperty('LOG_ID')); } catch (err) { ss = null; }
+  try { ss = SpreadsheetApp.openById(props.getProperty('CLASS_SHEET_ID')); } catch (err) { ss = null; }
   if (!ss) {
-    ss = SpreadsheetApp.create('作業繳交紀錄（練習）');
-    ss.getSheets()[0].appendRow(['繳交時間', '作業', '座號', '姓名', '原本檔名', '新檔名', '檔案連結']);
-    ss.getSheets()[0].setFrozenRows(1);
-    props.setProperty('LOG_ID', ss.getId());
+    ss = SpreadsheetApp.create('公開課練習（總表）');
+    props.setProperty('CLASS_SHEET_ID', ss.getId());
   }
 
-  Logger.log('🎉 完成！');
-  Logger.log('① 收件資料夾：' + folder.getUrl());
-  Logger.log('② 繳交紀錄：' + ss.getUrl());
-  Logger.log('下一步：右上角「部署」→「新增部署作業」→「網頁應用程式」');
+  let form = null;
+  try { form = FormApp.openById(props.getProperty('CLASS_FORM_ID')); } catch (err) { form = null; }
+  if (!form) {
+    form = FormApp.create('📅 115 學年度公開課填報（練習）');
+    form.setDescription('要修改時間？用「同一個 Email」再填一次就好。');
+    form.addTextItem().setTitle('教師姓名');
+    form.addTextItem().setTitle('教師 Email').setHelpText('請填學校信箱；修改時要用同一個')
+      .setValidation(FormApp.createTextValidation().requireTextIsEmail().setHelpText('請填寫正確的電子信箱').build());
+    form.addDateItem().setTitle('公開課日期');
+    form.addListItem().setTitle('節次').setChoiceValues(Object.keys(PERIODS));
+    form.addTextItem().setTitle('授課班級').setHelpText('例如 三年甲班');
+    form.addTextItem().setTitle('地點').setHelpText('例如 三甲教室');
+    form.addTextItem().setTitle('觀課人員').setHelpText('至少兩位，用「、」分隔，例如 李老師、陳老師');
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+    props.setProperty('CLASS_FORM_ID', form.getId());
+  }
+  SpreadsheetApp.flush();
+
+  // 指定日曆：專門放公開課，不會混進你自己的行程
+  let cal = null;
+  try { cal = CalendarApp.getCalendarById(props.getProperty('CLASS_CAL_ID')); } catch (err) { cal = null; }
+  if (!cal) {
+    cal = CalendarApp.createCalendar(CAL_NAME, { color: CalendarApp.Color.TEAL });
+    props.setProperty('CLASS_CAL_ID', cal.getId());
+  }
+
+  // 總表
+  let total = ss.getSheetByName(TOTAL_NAME);
+  if (!total) {
+    total = ss.insertSheet(TOTAL_NAME, 0);
+    total.appendRow(['教師 Email', '教師姓名', '公開課日期', '節次', '時間', '授課班級', '地點', '觀課人員', '狀態', '要補正的地方', '日曆同步', '日曆活動 ID', '填報次數']);
+    total.setFrozenRows(1);
+    total.getRange(1, 1, 1, 13).setFontWeight('bold').setBackground('#d7efe4');
+  }
+
+  // 刪掉沒用到的空白分頁
+  ss.getSheets().forEach(s =&gt; {
+    if (!s.getFormUrl() &amp;&amp; s.getLastRow() === 0 &amp;&amp; ss.getSheets().length &gt; 1) ss.deleteSheet(s);
+  });
+
+  // 門鈴：表單一送出，就整理總表、同步日曆
+  ScriptApp.getProjectTriggers()
+    .filter(t =&gt; t.getHandlerFunction() === 'syncAll')
+    .forEach(t =&gt; ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('syncAll').forForm(form).onFormSubmit().create();
+
+  syncAll();
+
+  Logger.log('🎉 完成！複製下面的網址，貼到新分頁打開：');
+  Logger.log('① 公開課填報表單：' + form.getPublishedUrl());
+  Logger.log('② 公開課總表：' + ss.getUrl());
+  Logger.log('③ Google 日曆：https://calendar.google.com/ （左邊勾選「' + CAL_NAME + '」）');
 }
 
-/** 上傳網頁 */
-function doGet() {
-  const t = HtmlService.createTemplateFromFile('Index');
-  t.assignments = ASSIGNMENTS;
-  return t.evaluate()
-    .setTitle('作業上傳')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
-}
+/* ───────────── 2. 模擬資料 ───────────── */
 
-/** 網頁按下「上傳」就會跑這裡：存檔＋自動命名＋記錄 */
-function uploadFile(info) {
-  const props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('FOLDER_ID')) setupUpload();
-  const folder = DriveApp.getFolderById(props.getProperty('FOLDER_ID'));
+function addTestData() {
+  const formId = PropertiesService.getScriptProperties().getProperty('CLASS_FORM_ID');
+  if (!formId) throw new Error('請先執行一次 setupClass');
+  const form = FormApp.openById(formId);
+  const items = {};
+  form.getItems().forEach(it =&gt; { items[it.getTitle()] = it; });
 
-  const clean = v =&gt; String(v || '').trim().replace(/[\\/:*?"&lt;&gt;|]/g, '');
-  const seat = clean(info.seat).replace(/\D/g, '');
-  const name = clean(info.name);
-  const work = clean(info.work);
-  if (!seat || !name || !work || !info.data) throw new Error('座號、姓名、作業、檔案都要填喔！');
+  const d = (m, day, y) =&gt; new Date(y || (m &gt;= 8 ? 2026 : 2027), m - 1, day);
+  const fake = [
+    // 姓名, Email, 日期, 節次, 班級, 地點, 觀課人員
+    ['王老師', 'wang@example.com', d(10, 15), '第2節', '三年甲班', '三甲教室', '李老師、陳老師'],   // 正常
+    ['林老師', 'lin@example.com', d(10, 15), '第2節', '四年乙班', '四乙教室', '張老師、黃老師'],    // 同一天同一節，另一位老師
+    ['陳老師', 'chen@example.com', d(11, 5), '第3節', '五年丙班', '自然教室', '2'],               // 觀課人員只寫了「2」
+    ['張老師', 'zhang@example.com', d(5, 1, 2026), '第1節', '六年甲班', '六甲教室', '吳老師、周老師'], // 日期不在 115 學年度
+    ['黃老師', 'huang@example.com', d(12, 3), '第4節', '二年乙班', '二乙教室', '吳老師'],          // 觀課人員只有一位
+    ['吳老師', 'wu@example.com', d(3, 10), '第6節', '一年甲班', '一甲教室', '王老師、林老師'],     // 正常
+    ['王老師', 'wang@example.com', d(10, 22), '第5節', '三年甲班', '三甲教室', '李老師、陳老師']    // 王老師修改：改到 10/22 第5節
+  ];
+  const titles = ['教師姓名', '教師 Email', '公開課日期', '節次', '授課班級', '地點', '觀課人員'];
 
-  // ★ 自動命名規則：作業_座號(兩位數)_姓名_日期時間.副檔名
-  const ext = (String(info.fileName).match(/\.[^.]+$/) || [''])[0].toLowerCase();
-  const stamp = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMdd-HHmm');
-  const newName = work + '_' + seat.padStart(2, '0') + '_' + name + '_' + stamp + ext;
-
-  const blob = Utilities.newBlob(Utilities.base64Decode(info.data), info.mimeType || 'application/octet-stream', newName);
-  const file = folder.createFile(blob);
-
-  const ss = SpreadsheetApp.openById(props.getProperty('LOG_ID'));
-  ss.getSheets()[0].appendRow([new Date(), work, "'" + seat, name, info.fileName, newName, file.getUrl()]);
-
-  return { newName: newName };
-}
-</textarea>
-<textarea class="src" id="src-up-html" readonly>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-&lt;base target="_top"&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;style&gt;
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; margin: 0; background: #f8f5eb; color: #17262d; }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 24px 18px 40px; }
-  h1 { font-size: 28px; margin: 8px 0; }
-  .sub { color: #55656a; margin: 0 0 20px; }
-  .card { background: #fffdf7; border: 1px solid #d5d9cf; border-radius: 18px; padding: 22px; }
-  label { display: block; font-weight: 700; margin: 14px 0 6px; }
-  input, select { width: 100%; font: inherit; font-size: 18px; padding: 12px; border: 1px solid #9fb2ad; border-radius: 10px; background: #fff; }
-  button { width: 100%; margin-top: 20px; font: inherit; font-size: 20px; font-weight: 800; padding: 14px; border: 0; border-radius: 12px; background: #12574e; color: #fff; cursor: pointer; }
-  button:disabled { opacity: .5; }
-  .result { margin-top: 18px; padding: 16px; border-radius: 12px; display: none; line-height: 1.6; word-break: break-all; }
-  .result.ok { display: block; background: #d7efe4; }
-  .result.warn { display: block; background: #fff0da; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;div class="wrap"&gt;
-    &lt;h1&gt;📤 作業上傳&lt;/h1&gt;
-    &lt;p class="sub"&gt;選好檔案按上傳，檔名會自動幫你取好。&lt;/p&gt;
-    &lt;form class="card" id="f"&gt;
-      &lt;label for="work"&gt;哪一份作業？&lt;/label&gt;
-      &lt;select id="work"&gt;
-        &lt;option value=""&gt;請選擇&lt;/option&gt;
-        &lt;? for (var i = 0; i &lt; assignments.length; i++) { ?&gt;&lt;option&gt;&lt;?= assignments[i] ?&gt;&lt;/option&gt;&lt;? } ?&gt;
-      &lt;/select&gt;
-      &lt;label for="seat"&gt;座號&lt;/label&gt;
-      &lt;input id="seat" inputmode="numeric" placeholder="例如 5"&gt;
-      &lt;label for="name"&gt;姓名&lt;/label&gt;
-      &lt;input id="name" placeholder="例如 小明"&gt;
-      &lt;label for="file"&gt;選擇檔案（照片、PDF 都可以，10 MB 以內）&lt;/label&gt;
-      &lt;input id="file" type="file"&gt;
-      &lt;button id="send" type="submit"&gt;上傳&lt;/button&gt;
-      &lt;div id="result" class="result" role="status"&gt;&lt;/div&gt;
-    &lt;/form&gt;
-  &lt;/div&gt;
-  &lt;script&gt;
-    function v(x) { return document.getElementById(x).value; }
-    var btn = document.getElementById('send'), box = document.getElementById('result');
-    function show(ok, msg) { box.className = 'result ' + (ok ? 'ok' : 'warn'); box.textContent = msg; btn.disabled = false; btn.textContent = '上傳'; }
-    document.getElementById('f').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var file = document.getElementById('file').files[0];
-      if (!v('work') || !v('seat') || !v('name') || !file) { show(false, '座號、姓名、作業、檔案都要填喔！'); return; }
-      if (file.size &gt; 10 * 1024 * 1024) { show(false, '檔案太大了，請小於 10 MB。'); return; }
-      btn.disabled = true; btn.textContent = '上傳中…';
-      var reader = new FileReader();
-      reader.onload = function () {
-        google.script.run
-          .withSuccessHandler(function (r) { show(true, '✅ 上傳成功！\n新檔名：' + r.newName); box.style.whiteSpace = 'pre-line'; document.getElementById('file').value = ''; })
-          .withFailureHandler(function (err) { show(false, '上傳失敗：' + err.message); })
-          .uploadFile({ work: v('work'), seat: v('seat'), name: v('name'), fileName: file.name, mimeType: file.type, data: String(reader.result).split(',')[1] });
-      };
-      reader.readAsDataURL(file);
+  Logger.log('開始送出模擬填報…');
+  fake.forEach((row, n) =&gt; {
+    const res = form.createResponse();
+    titles.forEach((t, i) =&gt; {
+      if (!row[i]) return;
+      const it = items[t];
+      if (!it) throw new Error('表單裡找不到「' + t + '」這一題，請確認題目名稱沒有改過');
+      if (t === '公開課日期') res.withItemResponse(it.asDateItem().createResponse(row[i]));
+      else if (t === '節次') res.withItemResponse(it.asListItem().createResponse(row[i]));
+      else res.withItemResponse(it.asTextItem().createResponse(row[i]));
     });
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+    res.submit();
+    Logger.log('第 ' + (n + 1) + ' 筆送出：' + row[0]);
+    Utilities.sleep(300);
+  });
+
+  Utilities.sleep(3000);
+  syncAll();
+  Logger.log('✅ 完成！打開「公開課總表」和 Google 日曆看看。');
+}
+
+/* ───────────── 3. 整理總表＋同步日曆 ───────────── */
+
+function syncAll() {
+  // 排隊鎖：好幾筆同時送出時，一次只讓一個人整理，避免日曆出現重複活動
+  const lock = LockService.getScriptLock();
+  lock.waitLock(60000);
+  try { syncAll_(); } finally { lock.releaseLock(); }
+}
+
+function syncAll_() {
+  const props = PropertiesService.getScriptProperties();
+  const ss = SpreadsheetApp.openById(props.getProperty('CLASS_SHEET_ID'));
+  const cal = CalendarApp.getCalendarById(props.getProperty('CLASS_CAL_ID'));
+  const total = ss.getSheetByName(TOTAL_NAME);
+  const raw = ss.getSheets().filter(s =&gt; s.getFormUrl()).pop();
+  if (!raw || !total || !cal) return;
+
+  // 先記住每位老師已經有的日曆活動 ID（修改時要用同一筆）
+  const oldIds = {};
+  if (total.getLastRow() &gt; 1) {
+    total.getRange(2, 1, total.getLastRow() - 1, 12).getValues().forEach(r =&gt; { if (r[11]) oldIds[r[0]] = r[11]; });
+  }
+
+  // 讀表單回應：同一個 Email 只留一列，後填的蓋過先填的
+  const rows = raw.getDataRange().getValues();
+  const head = rows.shift().map(String);
+  const col = name =&gt; head.indexOf(name);
+  const c = {
+    name: col('教師姓名'), mail: col('教師 Email'), date: col('公開課日期'), period: col('節次'),
+    cls: col('授課班級'), place: col('地點'), obs: col('觀課人員')
+  };
+  const teachers = {};
+  const order = [];
+  rows.forEach(r =&gt; {
+    const mail = String(r[c.mail] || '').trim().toLowerCase();
+    if (!mail) return;
+    if (!teachers[mail]) { teachers[mail] = { mail: mail, times: 0 }; order.push(mail); }
+    const t = teachers[mail];
+    t.times += 1;
+    ['name', 'date', 'period', 'cls', 'place', 'obs'].forEach(k =&gt; {
+      const v = r[c[k]];
+      if (v !== '' &amp;&amp; v !== null) t[k] = v;
+    });
+  });
+
+  const out = order.map(mail =&gt; {
+    const t = teachers[mail];
+    const problems = check_(t);
+    const date = toDate_(t.date);
+    const time = PERIODS[t.period] ? PERIODS[t.period].join('–') : '';
+    const obs = splitObs_(t.obs).join('、');
+    let eventId = oldIds[mail] || '';
+    let sync = '';
+
+    if (!problems.length) {
+      const start = at_(date, PERIODS[t.period][0]);
+      const end = at_(date, PERIODS[t.period][1]);
+      const title = '公開課｜' + t.name + '｜' + t.cls;
+      const desc = '授課教師：' + t.name + '\n授課班級：' + t.cls + '\n節次：' + t.period + '（' + time + '）\n觀課人員：' + obs;
+      let ev = eventId ? cal.getEventById(eventId) : null;
+      if (ev) {
+        ev.setTime(start, end);   // 修改：同一筆活動搬到新時間
+        ev.setTitle(title);
+        ev.setLocation(t.place || '');
+        ev.setDescription(desc);
+      } else {
+        ev = cal.createEvent(title, start, end, { location: t.place || '', description: desc });
+        eventId = ev.getId();
+      }
+      // 真的去日曆確認一次，不是只看有沒有存 ID
+      sync = cal.getEventById(eventId) ? '✅ 已同步' : '⚠️ 日曆找不到，請重新執行 syncAll';
+    } else {
+      sync = eventId ? '⏸ 保留上次正確的時間' : '— 未排入';
+    }
+
+    return [mail, t.name || '', date ? Utilities.formatDate(date, 'Asia/Taipei', 'yyyy/MM/dd') : String(t.date || ''),
+      t.period || '', time, t.cls || '', t.place || '', obs,
+      problems.length ? '待補正' : '已排定', problems.join('；'), sync, eventId, t.times];
+  });
+
+  if (total.getLastRow() &gt; 1) total.getRange(2, 1, total.getLastRow() - 1, 13).clearContent();
+  if (out.length) total.getRange(2, 1, out.length, 13).setValues(out);
+  Logger.log('總表整理完成：' + out.length + ' 位老師，已排定 ' + out.filter(r =&gt; r[8] === '已排定').length + ' 位。');
+}
+
+/** 檢查要補正的地方 */
+function check_(t) {
+  const p = [];
+  if (!t.name) p.push('缺教師姓名');
+  const date = toDate_(t.date);
+  if (!date) p.push('缺日期');
+  else if (date &lt; YEAR_START || date &gt; YEAR_END) p.push('日期不在 115 學年度（2026/08～2027/07）');
+  if (!PERIODS[t.period]) p.push('節次不對');
+  const obs = splitObs_(t.obs);
+  if (obs.length &lt; 2) p.push('觀課人員至少兩位，用「、」分隔');
+  if (obs.some(o =&gt; /^\d+$/.test(o))) p.push('觀課人員不能只寫數字');
+  return p;
+}
+
+function splitObs_(v) {
+  return String(v || '').split(/[、,，;；\s]+/).map(s =&gt; s.trim()).filter(Boolean);
+}
+
+function toDate_(v) {
+  if (v instanceof Date &amp;&amp; !isNaN(v)) return v;
+  const d = new Date(String(v || '').replace(/-/g, '/'));
+  return isNaN(d) ? null : d;
+}
+
+function at_(date, hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate(), h, m);
+}
 </textarea>
 
 <script>
