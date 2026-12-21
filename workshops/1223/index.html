@@ -79,13 +79,17 @@ textarea.src{position:absolute;left:-9999px}
 #race{display:none;position:relative;height:64px;background:linear-gradient(#fff8e6,#f3ead0);border-top:2px dashed #e2cf9c;overflow:hidden}
 #race.show{display:block}
 #race .lane{position:absolute;left:0;right:0;bottom:4px;height:4px;background:repeating-linear-gradient(90deg,#d8c48f 0 14px,transparent 14px 26px)}
-#race .runner{position:absolute;left:0;font-size:30px;line-height:1;transition:left 1s linear;animation:hop var(--spd,.9s) ease-in-out var(--d) infinite;display:inline-block}
+#race .runner{position:absolute;left:0;font-size:30px;line-height:1;transition:left 1s linear;animation:var(--move,hop) var(--spd,.9s) ease-in-out var(--d) infinite;display:inline-block}
 #race .home{position:absolute;right:12px;bottom:6px;font-size:40px;line-height:1}
 #race .done{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:900;color:#b64924;display:none}
 #race.finish .done{display:block}
 #race.finish .runner{animation:party .45s ease-in-out var(--d) infinite}
 #race.paused .runner{animation-play-state:paused}
-@keyframes hop{0%,100%{transform:scaleX(-1) translateY(0) rotate(0)}50%{transform:scaleX(-1) translateY(-12px) rotate(-10deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-10deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg) translateY(-4px)}}
+@keyframes sway{0%,100%{transform:translateX(-5px) skewX(-12deg)}50%{transform:translateX(5px) skewX(12deg) translateY(-6px)}}
+@keyframes twirl{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-10px)}100%{transform:rotate(360deg) translateY(0)}}
+@keyframes squash{0%,100%{transform:scale(1,1)}30%{transform:scale(1.25,.8)}60%{transform:scale(.85,1.2) translateY(-12px)}}
 @keyframes party{0%,100%{transform:translateY(0) rotate(-14deg) scale(1)}50%{transform:translateY(-16px) rotate(14deg) scale(1.15)}}
 .foot .tmin{display:inline-flex;align-items:center;gap:4px}
 .foot .tmin input{width:3.6em;border-radius:6px;border:1px solid #ffffff60;background:#ffffff1a;color:#fff;padding:4px 6px;font:inherit}
@@ -102,7 +106,7 @@ textarea.src{position:absolute;left:-9999px}
 <section class="slide" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
   <span class="tag">12 / 23　開場</span>
   <h1>讓 Google 表單<br>自己幫你整理報名</h1>
-  <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：報名表單 → 補資料 → 錄取公告 → 寄通知<br>範例 2：公開課自動排進 Google 行事曆</p>
+  <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：報名表單 → 補資料 → 錄取公告 → 寄通知<br>範例 2：公開課自動排進 Google 行事曆<br>實作 3～4：完整版公開課系統，和 AI 一起改它</p>
   <div class="row">
     <div class="card"><div class="ico">🎯</div><b>今天做出來</b>家長一填表，系統就自動檢查、寫好通知草稿</div>
     <div class="card"><div class="ico">🛡️</div><b>安全規則</b>只用假資料，<br>不會寄信給任何人</div>
@@ -658,6 +662,202 @@ function <b>onOpen</b>() {
     <button class="btn copy" data-src="src-full-gs">📋 複製完整 Code.gs</button>
     <button class="btn copy" data-src="src-full-html">📋 複製 Dashboard.html</button>
   </div>
+</section>
+
+<!-- AI1 封面 -->
+<section class="slide" data-notes="實作 4 用的是大家剛剛親手建好的公開課系統。目標不是學會寫程式，而是學會「把需求說清楚、讓 AI 改一小處、自己驗收、能上線也能復原」。可以用 ChatGPT 或 Gemini。">
+  <span class="tag">實作 4　AI 協作開發</span>
+  <h1>從使用者到協作者：<br>和 AI 一起改你的系統</h1>
+  <p class="big">不必從零學程式，用剛建好的<b>公開課系統</b>，完成一次<b>可驗收</b>的修改。</p>
+  <div class="row">
+    <div class="card"><div class="ico">🗣️</div><b>說清楚需求</b>情境、結果、保留條件</div>
+    <div class="card"><div class="ico">✂️</div><b>只改一小處</b>找到原文，精確替換</div>
+    <div class="card"><div class="ico">✅</div><b>自己驗收</b>新功能對，舊功能也還在</div>
+    <div class="card"><div class="ico">↩️</div><b>能上線也能復原</b>原網址更新，改壞能回來</div>
+  </div>
+</section>
+
+<!-- AI2 概念對照 -->
+<section class="slide" data-notes="把今天聽過的名詞，對到公開課系統的實際位置。之後跟 AI 說需求時，用這些名詞會更精準。">
+  <span class="tag">實作 4　概念對照</span>
+  <h2>八個名詞，對到你的系統</h2>
+  <table>
+    <tr><th>名詞</th><th>白話</th><th>在公開課系統裡</th></tr>
+    <tr><td><b>需求</b></td><td>誰、何時、遇到什麼問題</td><td>承辦人想讓老師少問一次</td></tr>
+    <tr><td><b>前端</b></td><td>看得到、點得到的畫面</td><td>Dashboard.html（一覽表）</td></tr>
+    <tr><td><b>API</b></td><td>前端請後端辦事的約定</td><td>google.script.run.dashboardData()</td></tr>
+    <tr><td><b>後端</b></td><td>檢查身分、執行規則</td><td>Code.gs</td></tr>
+    <tr><td><b>資料儲存</b></td><td>保存、能再讀回來</td><td>公開課總表、教師名冊</td></tr>
+    <tr><td><b>資安</b></td><td>確認身分與資料界線</td><td>只有學校信箱能看</td></tr>
+    <tr><td><b>測試與部署</b></td><td>證明結果、發布版本</td><td>驗收表、管理部署作業</td></tr>
+    <tr><td><b>版本管理</b></td><td>比較修改、能回頭</td><td>Apps Script 版本、Git</td></tr>
+  </table>
+</section>
+
+<!-- AI3 網頁背後的分工 -->
+<section class="slide" data-notes="一個按鈕背後經過四個位置。AI 修改時要知道改的是哪一個位置，才不會改到不該改的地方。">
+  <span class="tag">實作 4　網頁背後的分工</span>
+  <h2>按一下「重新整理」，經過四個位置</h2>
+  <ol class="flow">
+    <li><span>🖥️</span>Dashboard.html<br><small>老師按重新整理</small></li>
+    <li><span>📨</span>google.script.run<br><small>送出請求</small></li>
+    <li><span>🛡️</span>Code.gs<br><small>dashboardData() 先檢查學校信箱</small></li>
+    <li><span>📊</span>Google 試算表<br><small>讀公開課總表、教師名冊</small></li>
+  </ol>
+  <div class="callout">畫面要改，通常只動 <b>Dashboard.html</b>；規則要改，才動 <b>Code.gs</b>。<b>先分清楚，再請 AI 動手。</b></div>
+</section>
+
+<!-- AI4 老師是需求設計者 -->
+<section class="slide" data-notes="把教室或辦公室的困擾，說成能檢查的結果。範例：老師常來問「要怎麼改時間」，承辦人希望一覽表上直接寫清楚。請學員說說看自己的版本。">
+  <span class="tag">實作 4　需求</span>
+  <h2>老師是需求設計者</h2>
+  <div class="row">
+    <div class="card"><div class="ico">😕</div><b>情境</b>老師常來問：<br>「公開課時間要怎麼改？」</div>
+    <div class="card"><div class="ico">🎯</div><b>想要的結果</b>一覽表上直接寫：<br>按哪個按鈕、用哪個信箱</div>
+    <div class="card"><div class="ico">🔒</div><b>保留條件</b>按鈕、資料、學校信箱檢查<br>通通不能動</div>
+    <div class="card"><div class="ico">🧪</div><b>怎麼驗收</b>打開一覽表看得到新文字，<br>其他功能照常</div>
+  </div>
+  <div class="callout">說不清楚「怎麼驗收」的需求，AI 也做不好。</div>
+</section>
+
+<!-- AI5 第一次和 AI 說需求 -->
+<section class="slide" data-notes="第一句話很重要：先讓 AI 讀程式、指出位置，不要一開始就叫它改。把 Code.gs 和 Dashboard.html 全文貼給 AI（或上傳），再貼這段。AI 回答後，到 Apps Script 用 Ctrl+F 驗證它說的函式真的存在。">
+  <span class="tag">實作 4　AI 指令①　理解既有專案</span>
+  <h2>第一次和 AI 說需求：先讀，不要先改</h2>
+  <pre class="prompt" id="ai1">請閱讀我附上的最新原始碼。這是 Google Apps Script 公開課系統：前端 Dashboard.html（公開課一覽表），後端 Code.gs，資料存在 Google 試算表的「公開課總表」「教師名冊」「通知佇列」，另有新增與修改兩份 Google 表單。我會自己手動套用、測試與部署。
+請先指出這次需求會用到的實際檔案、函式、google.script.run 呼叫、資料表與身分檢查，附上可以搜尋的程式片段。先確認現有功能，不要猜函式名稱；資料不夠時列出需要我提供的完整函式，先不要修改。
+需求：〔填寫〕</pre>
+  <div class="actions"><button class="btn copy" data-src="ai1">📋 複製指令①</button></div>
+  <div class="callout">✅ AI 說的函式名稱，到 Apps Script 按 <span class="menu">Ctrl+F</span> 找得到，才算數。</div>
+</section>
+
+<!-- AI6 動手做小修改 -->
+<section class="slide" data-notes="只改一句說明文字。重點：先確認原文只出現一次（Ctrl+F），用「含上下文的片段」替換，不要整份覆蓋。改完儲存，還要到「管理部署作業」更新版本，原網址才看得到（下兩頁）。">
+  <span class="tag">實作 4　AI 指令②　小幅修改</span>
+  <h2>動手做一個小修改</h2>
+  <div class="split">
+    <div class="card"><b>修改前</b>查看公開課日期、時間、地點及觀課人員。此頁須使用學校信箱登入。</div>
+    <div class="card" style="border-color:var(--teal)"><b>修改後</b>查看公開課日期、時間、地點及觀課人員。要改時間請按「修改公開課時間」，並使用原填報的學校信箱。</div>
+  </div>
+  <pre class="prompt" id="ai2" style="font-size:clamp(14px,1.45vw,18px)">請只修改 Dashboard.html 這一處說明文字原文：「查看公開課日期、時間、地點及觀課人員。此頁須使用學校信箱登入。」
+改為：「查看公開課日期、時間、地點及觀課人員。要改時間請按「修改公開課時間」，並使用原填報的學校信箱。」
+保留所有按鈕、函式、google.script.run 呼叫與學校信箱檢查。先確認原文是否只出現一次，提供含上下文的原片段和完整替換片段，不要要求我整份覆蓋。最後列出人工驗收與還原方法。</pre>
+  <div class="actions"><button class="btn copy" data-src="ai2">📋 複製指令②</button></div>
+</section>
+
+<!-- AI7 修改前後對照 -->
+<section class="slide" data-notes="AI 有時會「順便」改別的地方。看差異時，本次需求的那句話以外的變動都要追問。特別注意：學校信箱檢查、函式名稱、工作表名稱。">
+  <span class="tag">實作 4　看懂差異</span>
+  <h2>AI 改了什麼？逐行對照</h2>
+  <div class="split">
+    <div class="card"><div class="ico">🟢</div><b>允許的差異</b>只有那一句說明文字</div>
+    <div class="card" style="border-color:var(--orange)"><div class="ico">🟠</div><b>要追問的差異</b>函式名稱、google.script.run 呼叫<br>學校信箱檢查（CFG.domain）<br>工作表名稱、欄位順序</div>
+  </div>
+  <div class="callout warn">看到需求以外的變動，先問 AI「為什麼要改這裡？」；說不出理由就不要套用。</div>
+</section>
+
+<!-- AI8 改完不等於成功 -->
+<section class="slide" data-notes="新功能對，舊功能也要還在。用同一張清單逐項打勾，沒測的就寫「待驗證」。">
+  <span class="tag">實作 4　驗收</span>
+  <h2>改完不等於成功</h2>
+  <div class="row">
+    <div class="card"><b>☐ 新文字出現</b>沒有破版</div>
+    <div class="card"><b>☐ 一覽表能載入</b>重新整理、搜尋都正常</div>
+    <div class="card"><b>☐ 未填寫名單</b>人數和名冊對得起來</div>
+    <div class="card"><b>☐ 新增表單</b>送出後仍會同步日曆</div>
+    <div class="card"><b>☐ 修改表單</b>仍更新同一筆活動</div>
+    <div class="card"><b>☐ 權限</b>個人帳號打開仍被擋</div>
+  </div>
+  <pre class="prompt" id="ai6" style="font-size:clamp(13px,1.35vw,17px)">請依這次修改提出人工驗收表，列前置條件、步驟、預期結果、實際結果與證據。至少涵蓋：新功能、重新整理、搜尋、未填寫名單、新增表單仍會同步日曆、修改表單仍更新同一筆活動、非學校帳號仍被擋。沒有實際執行的標成「待驗證」，不可以寫成已通過。只用測試副本與假資料。</pre>
+  <div class="actions"><button class="btn copy" data-src="ai6">📋 複製指令③　請 AI 列驗收表</button></div>
+</section>
+
+<!-- AI9 更新程式不換網址 -->
+<section class="slide" data-notes="最常見的誤會：改了程式、按了儲存，網址打開還是舊的。要更新「既有部署」選新版本，網址才不會變；如果按成「新增部署作業」，會多一個新網址，舊網址還是舊版。">
+  <span class="tag">實作 4　上線</span>
+  <h2>更新程式，不換網址</h2>
+  <ol class="steps">
+    <li>先在測試副本驗收過</li>
+    <li><span class="menu">部署</span> → <span class="menu">管理部署作業</span> → 選原本那一個 → <span class="menu">✏️ 編輯</span></li>
+    <li>版本選 <span class="menu">新版本</span>，寫一句說明（例如：一覽表加修改提示）→ <span class="menu">部署</span></li>
+    <li>用<b>原本的網址</b>打開、重新整理，確認看得到新文字</li>
+  </ol>
+  <div class="callout warn">按成「新增部署作業」會產生<b>新網址</b>，老師手上的舊網址還是舊版。</div>
+</section>
+
+<!-- AI10 改壞還能回來 -->
+<section class="slide" data-notes="程式和資料是兩件事。程式改壞：管理部署作業把版本指回上一版，馬上恢復；原始碼可以從版本記錄找回。資料改壞：試算表「檔案 → 版本記錄」選擇性還原，不要整份蓋掉，以免新填報不見。">
+  <span class="tag">實作 4　復原</span>
+  <h2>改壞還能回來</h2>
+  <div class="split">
+    <div class="card"><div class="ico">🧩</div><b>程式復原</b>管理部署作業 → 版本選<b>上一個可用版本</b><br>原始碼另外保留一份（或 Git）<small><br>網址不變，老師馬上恢復</small></div>
+    <div class="card"><div class="ico">🗂️</div><b>資料復原</b>試算表 <span class="menu">檔案</span> → <span class="menu">版本記錄</span><br>選擇性還原需要的部分<small><br>不要整份蓋掉，新填報會不見</small></div>
+  </div>
+  <div class="callout">改之前先記下：<b>現在是第幾版、網址是什麼</b>。這就是你的退路。</div>
+</section>
+
+<!-- AI11 權限不能被 AI 改掉 -->
+<section class="slide" data-notes="AI 為了「讓它能跑」，有時會建議拿掉檢查，例如把學校信箱檢查刪掉、把存取改成任何人。這些一律不接受。前端藏按鈕不等於安全，後端 doGet、dashboardData 的檢查才是真的門鎖。">
+  <span class="tag">實作 4　資安</span>
+  <h2>權限不能被 AI 改掉</h2>
+  <div class="row">
+    <div class="card"><div class="ico">🪪</div><b>身分</b>後端確認是學校信箱<small><br>doGet()、dashboardData()</small></div>
+    <div class="card"><div class="ico">✉️</div><b>修改</b>只能用原填報信箱<small><br>onLessonChange()</small></div>
+    <div class="card"><div class="ico">🧪</div><b>資料</b>練習只用假名單<small><br>不貼真實個資給 AI</small></div>
+  </div>
+  <div class="callout warn">AI 建議「把檢查拿掉就好了」「存取改成任何人」→ <b>一律不接受</b>。前端藏起來不等於安全，後端的檢查才是門鎖。</div>
+</section>
+
+<!-- AI12 功能擴充 -->
+<section class="slide" data-notes="功能擴充比改文字大，一定要「先畫修改地圖、再給程式」。這個範例只需要改前端篩選，不用動後端、不用動試算表；如果 AI 要改 Code.gs 或權限，要追問為什麼。">
+  <span class="tag">實作 4　AI 指令④　功能擴充</span>
+  <h2>加一個功能：只看還沒上的課</h2>
+  <pre class="prompt" id="ai4" style="font-size:clamp(14px,1.45vw,18px)">我要在公開課一覽表新增「只看還沒上的公開課」勾選框，勾選後只顯示今天以後的課程。
+請先檢查是否已有類似功能，以及目前資料怎麼從 dashboardData() 傳到 Dashboard.html。若需要新增，請提出最小方案：只改前端篩選，不改後端資料、不改學校信箱檢查、不動試算表。
+先列修改地圖（哪個檔案、哪個函式、大約哪幾行）與測試案例，等我確認後再給精確替換片段。</pre>
+  <div class="actions"><button class="btn copy" data-src="ai4">📋 複製指令④</button></div>
+  <div class="callout">兩步走：<b>先要修改地圖</b>，你看過、同意了，<b>再要程式</b>。</div>
+</section>
+
+<!-- AI13 除錯 -->
+<section class="slide" data-notes="給 AI 證據，它才不會亂猜。錯誤原文到 Apps Script「執行項目」複製。提醒：不要讓 AI 一開始就叫你清資料、重建專案或拿掉權限檢查。">
+  <span class="tag">實作 4　AI 指令⑤　除錯</span>
+  <h2>找不到錯誤？先收集證據</h2>
+  <pre class="prompt" id="ai5" style="font-size:clamp(14px,1.45vw,18px)">操作頁面與步驟：〔填寫〕
+預期：〔填寫〕
+實際：〔填寫〕
+完整錯誤原文（Apps Script「執行項目」）：〔填寫〕
+發生時間：〔填寫〕　部署版本：〔填寫〕
+我附上相關的完整函式與假資料。請區分是前端、API、後端、資料、權限還是部署的問題，先提出可以驗證原因的步驟，再給最小修正。不要先清除資料、重建專案或移除權限檢查。</pre>
+  <div class="actions"><button class="btn copy" data-src="ai5">📋 複製指令⑤</button></div>
+</section>
+
+<!-- AI14 交接 -->
+<section class="slide" data-notes="做完一定要留紀錄，下一位承辦人（或三個月後的自己）才接得起來。也可以把這份紀錄放進 Git 的 commit 說明。">
+  <span class="tag">實作 4　AI 指令⑥　交接</span>
+  <h2>改完留下交接紀錄</h2>
+  <pre class="prompt" id="ai7" style="font-size:clamp(14px,1.45vw,18px)">請依實際完成內容整理交接紀錄：需求、修改的檔案與位置、修改理由、對資料或權限的影響、已執行與待驗證的測試、Apps Script 既有部署更新步驟、原網址、前一個可用版本與復原方法。
+分開寫「原始碼回退」「部署版本回退」「資料還原」。不要包含個資、密碼或金鑰，也不要把建議方案寫成已上線。</pre>
+  <div class="actions"><button class="btn copy" data-src="ai7">📋 複製指令⑥</button></div>
+  <div class="row">
+    <div class="card"><div class="ico">🧾</div><b>Git 原始碼</b>改了什麼、為什麼</div>
+    <div class="card"><div class="ico">🚀</div><b>Apps Script 部署</b>哪一版正在用</div>
+    <div class="card"><div class="ico">🗂️</div><b>試算表版本記錄</b>資料能回到哪裡</div>
+  </div>
+</section>
+
+<!-- AI15 學習地圖 -->
+<section class="slide" data-notes="收束：遇到問題時，沿著這張地圖回查是哪一層出問題。下一段講師示範會用 clasp 和 Claude，把這套方法再往前推一步。">
+  <span class="tag">實作 4　學習地圖</span>
+  <h2>從使用者到協作者</h2>
+  <ol class="flow">
+    <li><span>🗣️</span>需求規劃<br><small>情境、結果、驗收</small></li>
+    <li><span>🖥️</span>前端<br><small>畫面與互動</small></li>
+    <li><span>🛡️</span>API／後端<br><small>請求、身分、規則</small></li>
+    <li><span>📊</span>資料<br><small>試算表、備份</small></li>
+    <li><span>🚀</span>測試與部署<br><small>驗收、原網址、復原</small></li>
+  </ol>
+  <div class="callout">遇到問題，<b>沿著地圖一層一層查</b>；請 AI 幫忙時，<b>告訴它是哪一層</b>。</div>
 </section>
 
 <!-- 18 講師示範 介紹 -->
@@ -1964,6 +2164,14 @@ function at_(date, hhmm) {
   $('next').onclick=function(){show(i+1)};
   // 倒數計時＋小動物賽跑：越接近時間到，跑跳越快；時間到跑回家
   var race=$('race'),runners=[].slice.call(race.querySelectorAll('.runner'));
+  var ZOO=['🦖','🦕','🐰','🐥','🐻','🐼','🐨','🐸','🐧','🐱','🐶','🐷','🦊','🐹','🐵','🦄','🐢','🐙','🦔','🐯'],MOVES=['hop','wiggle','sway','twirl','squash'];
+  function shuffleZoo(){
+    var pool=ZOO.slice();
+    runners.forEach(function(r){
+      r.textContent=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+      r.style.setProperty('--move',MOVES[Math.floor(Math.random()*MOVES.length)]);
+    });
+  }
   function readMin(){var m=Math.max(1,Math.min(180,parseInt($('tmin').value)||1));$('tmin').value=m;return m*60}
   function drawRace(){
     var p=total?1-left/total:0,w=race.clientWidth-90;
@@ -1977,7 +2185,7 @@ function at_(date, hhmm) {
   function finish(){stopT();left=0;drawRace();runners.forEach(function(r,k){r.style.left=(race.clientWidth-90-k*14)+'px'});race.classList.add('finish');$('tbtn').textContent='開始計時';chime()}
   $('tbtn').onclick=function(){
     if(tick){stopT();race.classList.add('paused');$('tbtn').textContent='繼續';return}
-    if(!raceOn||left<=0){total=readMin();left=total;raceOn=true;race.classList.remove('finish')}
+    if(!raceOn||left<=0){total=readMin();left=total;raceOn=true;race.classList.remove('finish');shuffleZoo()}
     race.classList.add('show');race.classList.remove('paused');$('tbtn').textContent='暫停';drawRace();
     tick=setInterval(function(){left-=1;if(left<=0){finish();return}drawRace()},1000);
   };
