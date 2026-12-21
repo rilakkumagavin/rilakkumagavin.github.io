@@ -1,0 +1,227 @@
+/**
+ * 公開課教學版：請在「測試用」Google 試算表的擴充功能 > Apps Script 貼上。
+ * 這份程式不讀取或修改正式 115 學年度資料。
+ * 時區：appsscript.json 已設為 Asia/Taipei。
+ *
+ * 【修正紀錄（工作坊版）】
+ *  1. 開始／結束時間以文字寫入總表，避免試算表自動轉成時間值，導致同步時「時間請填 HH:mm」錯誤。
+ *  2. time_() 也接受試算表的時間值，舊資料一樣能同步。
+ *  3. calendarId 未設定時，自動建立／沿用「公開課練習日曆」，講師不用先手動複製日曆 ID。
+ */
+const CFG = {
+  year: 115,
+  domain: 'csps.tyc.edu.tw',
+  calendarId: '',   // 留白＝自動建立「公開課練習日曆」；要用指定日曆再填日曆 ID
+  master: '公開課總表', roster: '教師名冊', notices: '通知佇列',
+  tz: 'Asia/Taipei'
+};
+const HEAD = ['學年度','姓名','電子郵件','職稱','日期','開始時間','結束時間','授課班級','地點','觀課人員','狀態','日曆活動ID','更新時間'];
+const NOTICE_HEAD = ['勾選寄送','類型','姓名','電子郵件','主旨','內容','寄送時間','結果'];
+const Q = {name:'姓名', role:'職稱', date:'公開課日期', start:'開始時間（HH:mm）', end:'結束時間（HH:mm）',
+  klass:'授課班級', place:'地點', observers:'觀課人員（以、分隔）'};
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('公開課教學系統')
+    .addItem('1. 建立資料表與兩份表單', 'setupDemo')
+    .addItem('2. 安裝表單觸發器', 'installDemoTriggers')
+    .addItem('3. 同步全部課程到日曆', 'syncAllLessons')
+    .addItem('4. 建立三類通知佇列', 'buildNoticeQueue')
+    .addItem('5. 勾選全部通知', 'selectAllNotices')
+    .addItem('6. 寄送已勾選通知', 'sendSelectedNotices')
+    .addItem('查看兩份表單及網頁網址', 'showDemoLinks')
+    .addToUi();
+}
+function showDemoLinks(){
+  const p=PropertiesService.getDocumentProperties();
+  SpreadsheetApp.getUi().alert('新增表單：'+(p.getProperty('NEW_FORM_URL')||'尚未建立')+
+    '\n修改表單：'+(p.getProperty('CHANGE_FORM_URL')||'尚未建立')+
+    '\n儀表板：'+(ScriptApp.getService().getUrl()||'尚未部署'));
+}
+
+function sheet_(name, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let s = ss.getSheetByName(name);
+  if (!s) s = ss.insertSheet(name);
+  if (s.getLastRow() === 0) s.appendRow(headers);
+  return s;
+}
+function setupDemo() {
+  sheet_(CFG.master, HEAD); sheet_(CFG.roster, ['姓名','電子郵件','職稱']);
+  sheet_(CFG.notices, NOTICE_HEAD);
+  const props = PropertiesService.getDocumentProperties();
+  ['新增／補填公開課','修改公開課時間'].forEach((title, i) => {
+    const key = i ? 'CHANGE_FORM_ID' : 'NEW_FORM_ID';
+    if (props.getProperty(key)) return; // 重跑不會重建表單
+    const f = FormApp.create(CFG.year + '學年度' + title);
+    f.setDescription('請使用學校信箱登入；修改申請必須使用原填報信箱。');
+    f.setCollectEmail(true);
+    if (!i) {
+      f.addTextItem().setTitle(Q.name).setRequired(true);
+      f.addTextItem().setTitle(Q.role).setRequired(true);
+    }
+    f.addDateItem().setTitle(Q.date).setRequired(true);
+    [Q.start,Q.end,Q.klass,Q.place,Q.observers].forEach(x => f.addTextItem().setTitle(x).setRequired(true));
+    props.setProperty(key, f.getId());
+    props.setProperty(i ? 'CHANGE_FORM_URL' : 'NEW_FORM_URL', f.getPublishedUrl());
+  });
+  targetCalendar_(); // 順便建立／確認測試日曆
+  SpreadsheetApp.getUi().alert('資料表、兩份表單、測試日曆都已建立。\n下一步：先在「教師名冊」填入測試教師，再選「2. 安裝表單觸發器」。');
+}
+
+function installDemoTriggers() {
+  const props = PropertiesService.getDocumentProperties();
+  const ids = [props.getProperty('NEW_FORM_ID'), props.getProperty('CHANGE_FORM_ID')];
+  if (ids.some(x => !x)) throw Error('請先執行 setupDemo');
+  const handlers = ['onNewLesson','onLessonChange'];
+  ScriptApp.getProjectTriggers().filter(t => handlers.includes(t.getHandlerFunction())).forEach(ScriptApp.deleteTrigger);
+  ids.forEach((id,i) => ScriptApp.newTrigger(handlers[i]).forForm(FormApp.openById(id)).onFormSubmit().create());
+}
+
+function answers_(e) {
+  if (!e || !e.response) throw Error('只能由表單提交觸發');
+  const a = {};
+  e.response.getItemResponses().forEach(x => a[x.getItem().getTitle()] = x.getResponse());
+  const email = String(e.response.getRespondentEmail() || '').trim().toLowerCase();
+  if (!email.endsWith('@' + CFG.domain)) throw Error('須使用學校信箱');
+  const date = a[Q.date] instanceof Date ? a[Q.date] : new Date(a[Q.date]);
+  const day = Utilities.formatDate(date, CFG.tz, 'yyyy-MM-dd');
+  const start = time_(a[Q.start]), end = time_(a[Q.end]);
+  const begin = new Date(day+'T'+start+':00+08:00'), finish = new Date(day+'T'+end+':00+08:00');
+  const year = Number(day.slice(0,4)), month = Number(day.slice(5,7)), first = CFG.year+1911;
+  if (year < first || year > first+1 || (year === first && month < 8) || (year === first+1 && month > 7))
+    throw Error('日期不在 '+CFG.year+' 學年度');
+  if (finish <= begin) throw Error('結束時間必須晚於開始時間');
+  const observers = String(a[Q.observers] || '').split(/[、,，;；]/).map(x=>x.trim()).filter(Boolean);
+  if (observers.length < 2) throw Error('觀課人員至少兩位，請用「、」分隔');
+  return {email, day, start, end, begin, finish, klass:String(a[Q.klass]||''),
+    place:String(a[Q.place]||''), observers:observers.join('、'), name:String(a[Q.name]||''), role:String(a[Q.role]||'')};
+}
+function time_(v) {
+  if (v instanceof Date) v = Utilities.formatDate(v, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'HH:mm');
+  const m = String(v||'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+  if (!m) throw Error('時間請填 HH:mm，例如 09:40');
+  return m[1].padStart(2,'0')+':'+m[2];
+}
+function findByEmail_(s,email) {
+  if (s.getLastRow()<2) return 0;
+  const data=s.getRange(2,1,s.getLastRow()-1,HEAD.length).getValues();
+  const i=data.findIndex(r=>Number(r[0])===CFG.year && String(r[2]).toLowerCase()===email);
+  return i<0?0:i+2;
+}
+function rosterPerson_(email) {
+  const s=sheet_(CFG.roster,['姓名','電子郵件','職稱']);
+  if(s.getLastRow()<2)return null;
+  const row=s.getRange(2,1,s.getLastRow()-1,3).getValues()
+    .find(r=>String(r[1]).trim().toLowerCase()===email);
+  return row ? {name:String(row[0]),role:String(row[2])} : null;
+}
+
+function onNewLesson(e) { saveSubmission_(e,false); }
+function onLessonChange(e) { saveSubmission_(e,true); }
+function saveSubmission_(e,isChange) {
+  const lock=LockService.getDocumentLock(); lock.waitLock(30000);
+  try {
+    const v=answers_(e), s=sheet_(CFG.master,HEAD), old=findByEmail_(s,v.email);
+    const person=rosterPerson_(v.email);
+    if (!person) throw Error('教師名冊找不到此 Email，交由承辦人核對');
+    if (isChange && !old) throw Error('修改信箱與原填報信箱不符，未更動總表');
+    if (!isChange && v.name.trim()!==person.name.trim()) throw Error('姓名與教師名冊不符');
+    const id=old?String(s.getRange(old,12).getValue()||''):'';
+    const row=[CFG.year,person.name,v.email,person.role,v.day,v.start,v.end,v.klass,v.place,v.observers,'待同步',id,new Date()];
+    const n=old||s.getLastRow()+1;
+    s.getRange(n,6,1,2).setNumberFormat('@'); // 時間當文字存，不讓試算表自動轉換
+    s.getRange(n,1,1,HEAD.length).setValues([row]);
+    syncRow_(s,n);
+  } finally { lock.releaseLock(); }
+}
+
+function targetCalendar_() {
+  let id=CFG.calendarId;
+  if(!id){
+    const p=PropertiesService.getDocumentProperties();
+    id=p.getProperty('DEMO_CALENDAR_ID');
+    if(!id||!CalendarApp.getCalendarById(id)){
+      id=CalendarApp.createCalendar('公開課練習日曆',{color:CalendarApp.Color.TEAL}).getId();
+      p.setProperty('DEMO_CALENDAR_ID',id);
+    }
+  }
+  const c=CalendarApp.getCalendarById(id);
+  if(!c)throw Error('無法存取指定日曆');
+  return c;
+}
+function owned_(cal,event) {
+  if(!event)return false;
+  const a=new Date(event.getStartTime().getTime()-60000), b=new Date(event.getEndTime().getTime()+60000);
+  return cal.getEvents(a,b).some(x=>x.getId()===event.getId());
+}
+function syncRow_(s,n) {
+  const r=s.getRange(n,1,1,HEAD.length).getValues()[0];
+  const day=r[4] instanceof Date?Utilities.formatDate(r[4],CFG.tz,'yyyy-MM-dd'):String(r[4]).replaceAll('/','-');
+  const cal=targetCalendar_(), start=new Date(day+'T'+time_(r[5])+':00+08:00');
+  const end=new Date(day+'T'+time_(r[6])+':00+08:00');
+  const name=String(r[1]), id=String(r[11]||'');
+  let ev=id?cal.getEventById(id):null;
+  if(ev && (!owned_(cal,ev)||ev.getTitle()!==name))ev=null;
+  // 只在同時段搜尋「同一教師」；同一天別的教師不會被覆寫。
+  if(!ev)ev=cal.getEvents(new Date(start.getTime()-60000),new Date(end.getTime()+60000))
+    .find(x=>x.getTitle()===name && x.getStartTime().getTime()===start.getTime())||null;
+  const description='授課班級：'+r[7]+'\n觀課人員：'+r[9];
+  if(ev){ev.setTime(start,end);ev.setLocation(String(r[8]));ev.setDescription(description);}
+  else ev=cal.createEvent(name,start,end,{location:String(r[8]),description});
+  s.getRange(n,11,1,3).setValues([['已同步',ev.getId(),new Date()]]);
+}
+function syncAllLessons() {
+  const s=sheet_(CFG.master,HEAD), failures=[];
+  for(let n=2;n<=s.getLastRow();n++){
+    try{syncRow_(s,n);}catch(err){s.getRange(n,11).setValue('待確認：'+err.message);failures.push(n);}
+  }
+  SpreadsheetApp.getUi().alert('同步完成；待確認資料列：'+(failures.join('、')||'無'));
+}
+
+function doGet() {
+  const email=Session.getActiveUser().getEmail().toLowerCase();
+  if(!email.endsWith('@'+CFG.domain))return HtmlService.createHtmlOutput('請以學校信箱登入查看。');
+  return HtmlService.createTemplateFromFile('Dashboard').evaluate().setTitle(CFG.year+'學年度公開課一覽');
+}
+function dashboardData() {
+  const viewer=Session.getActiveUser().getEmail().toLowerCase();
+  if(!viewer.endsWith('@'+CFG.domain))throw Error('請使用學校信箱登入');
+  const s=sheet_(CFG.master,HEAD), roster=sheet_(CFG.roster,['姓名','電子郵件','職稱']);
+  const rows=s.getLastRow()<2?[]:s.getRange(2,1,s.getLastRow()-1,HEAD.length).getValues()
+    .filter(r=>Number(r[0])===CFG.year).map(r=>({name:r[1],role:r[3],day:dateText_(r[4]),
+      time:timeText_(r[5])+'–'+timeText_(r[6]),klass:r[7],place:r[8],observers:r[9],status:r[10]}));
+  const filled=new Set(s.getLastRow()<2?[]:s.getRange(2,3,s.getLastRow()-1,1).getValues().map(r=>String(r[0]).toLowerCase()));
+  const missing=roster.getLastRow()<2?[]:roster.getRange(2,1,roster.getLastRow()-1,3).getValues()
+    .filter(r=>r[1]&&!filled.has(String(r[1]).toLowerCase())).map(r=>({name:r[0],role:r[2]}));
+  const p=PropertiesService.getDocumentProperties();
+  return {year:CFG.year,rows,missing,newUrl:p.getProperty('NEW_FORM_URL')||'',changeUrl:p.getProperty('CHANGE_FORM_URL')||''};
+}
+function timeText_(v){try{return time_(v);}catch(err){return String(v||'');}}
+function dateText_(v){return v instanceof Date?Utilities.formatDate(v,CFG.tz,'yyyy/MM/dd'):String(v).replaceAll('-','/');}
+
+function buildNoticeQueue() {
+  const data=dashboardData(), s=sheet_(CFG.notices,NOTICE_HEAD);
+  if(s.getLastRow()>1)s.getRange(2,1,s.getLastRow()-1,NOTICE_HEAD.length).clearContent();
+  const p=PropertiesService.getDocumentProperties();
+  const newUrl=p.getProperty('NEW_FORM_URL')||'',changeUrl=p.getProperty('CHANGE_FORM_URL')||'';
+  const dashboard=ScriptApp.getService().getUrl()||'請填儀表板網址';
+  const out=[];
+  data.missing.forEach(x=>{const person=rosterName_(x.name);if(person)out.push([false,'未填寫',x.name,person,'【公開課】請填報公開課資料',x.name+'老師您好：請填報公開課時間：'+newUrl+'\n公開課一覽：'+dashboard+'\n請使用學校信箱查看。','','']);});
+  data.rows.forEach(x=>{const person=rosterName_(x.name);if(!person)return;
+    const correction=String(x.status).includes('待確認')||String(x.status).includes('待補');
+    const kind=correction?'資料修正':'資料確認';
+    const body=x.name+'老師您好：您的公開課資料為 '+x.day+' '+x.time+'，地點 '+x.place+'，觀課人員 '+x.observers+'。\n請以學校信箱查看：'+dashboard+'\n如需修改：'+changeUrl;
+    out.push([false,kind,x.name,person,'【公開課】'+kind,body,'','']);
+  });
+  if(out.length){s.getRange(2,1,out.length,NOTICE_HEAD.length).setValues(out);s.getRange(2,1,out.length,1).insertCheckboxes();}
+}
+function rosterName_(name){const s=sheet_(CFG.roster,['姓名','電子郵件','職稱']);if(s.getLastRow()<2)return '';
+  const found=s.getRange(2,1,s.getLastRow()-1,3).getValues().filter(r=>String(r[0])===String(name));
+  return found.length===1?String(found[0][1]):'';}
+function selectAllNotices(){const s=sheet_(CFG.notices,NOTICE_HEAD);if(s.getLastRow()>1)s.getRange(2,1,s.getLastRow()-1,1).setValue(true);}
+function sendSelectedNotices(){const s=sheet_(CFG.notices,NOTICE_HEAD), lock=LockService.getDocumentLock();lock.waitLock(30000);
+  try{for(let n=2;n<=s.getLastRow();n++){const r=s.getRange(n,1,1,NOTICE_HEAD.length).getValues()[0];
+    if(r[0]!==true||r[6])continue; // 已寄送者不重寄
+    try{MailApp.sendEmail(String(r[3]),String(r[4]),String(r[5]));s.getRange(n,7,1,2).setValues([[new Date(),'已寄送']]);}
+    catch(err){s.getRange(n,8).setValue('失敗：'+err.message);}
+  }}finally{lock.releaseLock();}}

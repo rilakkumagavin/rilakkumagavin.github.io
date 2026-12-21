@@ -1,0 +1,19 @@
+{
+  "name": "open-class-clasp-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "12/23 工作坊講師示範：用 clasp 佈建公開課系統（Apps Script + HTML）",
+  "scripts": {
+    "login": "clasp login",
+    "create": "clasp create-script --type sheets --title \"公開課系統實作練習\" --rootDir src",
+    "push": "node sync-src.js && clasp push -f",
+    "watch": "node sync-src.js && clasp push -w",
+    "open": "clasp open-script",
+    "deploy": "clasp create-deployment -d \"公開課一覽表\"",
+    "deployments": "clasp list-deployments",
+    "logs": "clasp tail-logs"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  }
+}

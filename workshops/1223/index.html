@@ -385,7 +385,69 @@ textarea.src{position:absolute;left:-9999px}
   <div class="callout warn">✅ 驗收三問：修改有沒有變兩筆？同一天別的老師有沒有被影響？待補正的有沒有被硬排進日曆？</div>
 </section>
 
-<!-- 18 結尾 -->
+<!-- 18 講師示範 介紹 -->
+<section class="slide" data-min="10" data-notes="這一段學員不用操作，只看。重點是讓老師知道：今天手動複製貼上的東西，進階之後可以放在自己電腦，用一個指令推上去；也可以請 AI 直接操作瀏覽器幫忙測。示範的是更完整的公開課系統：兩份表單（新增、修改）、教師名冊、HTML 一覽表、三類通知。">
+  <span class="tag adv">講師示範（學員看就好）</span>
+  <h1>從複製貼上，<br>到一鍵佈建</h1>
+  <div class="split">
+    <div class="card"><div class="ico">📋</div><b>今天學員的做法</b>打開 Apps Script → 複製 → 貼上 → 執行<small><br>一個檔案、一個專案，剛剛好</small></div>
+    <div class="card" style="border-color:var(--teal)"><div class="ico">🚀</div><b>講師示範：clasp ＋ Claude</b>程式放在自己電腦，一個指令推上 Google<br>再請 Claude 操作瀏覽器幫忙新增、驗收<small><br>適合檔案多、要反覆修改的完整系統</small></div>
+  </div>
+  <div class="callout">示範的完整版公開課系統：<b>新增表單＋修改表單＋教師名冊＋指定日曆＋HTML 一覽表＋三類通知</b>。</div>
+</section>
+
+<!-- 19 講師示範 clasp -->
+<section class="slide" data-min="15" data-notes="課前先裝好 Node.js、開好 Apps Script API（script.google.com/home/usersettings），並先完整跑過一次。現場示範：雙擊 setup 檔 → 登入 → 自動建試算表＋推程式 → 試算表出現「公開課教學系統」選單 → 選單 1 建立資料表與兩份表單（自動建立練習日曆）→ 名冊填講師自己 → 選單 2 安裝觸發器 → npm run deploy 部署一覽表。之後改程式只要 npm run push。">
+  <span class="tag adv">講師示範①　clasp 一鍵佈建</span>
+  <h2>一個指令，把整套系統推上 Google</h2>
+  <div class="split" style="grid-template-columns:1.25fr 1fr">
+    <ol class="steps" style="margin-top:0">
+      <li>下載環境包、解壓縮（課前已裝好 Node.js）</li>
+      <li>雙擊 <span class="menu">setup-windows.bat</span>（Mac：setup-mac.command）</li>
+      <li>登入學校帳號 → 自動建立試算表、推送程式</li>
+      <li>試算表出現 <span class="menu">公開課教學系統</span> 選單 → 1 建表單 → 名冊 → 2 裝觸發器</li>
+      <li>終端機打 <span class="menu">npm run deploy</span>，HTML 一覽表上線</li>
+    </ol>
+    <div class="mock" style="font-family:ui-monospace,Consolas,monospace;font-size:clamp(13px,1.35vw,17px);background:#142e35;color:#d7efe4">
+      &gt; npx clasp login<br>✔ 已登入<br>
+      &gt; npx clasp create-script --type sheets<br>✔ Created new Google Sheet<br>
+      &gt; npx clasp push -f<br>└─ src/Code.gs<br>└─ src/Dashboard.html<br>└─ src/appsscript.json<br>✔ Pushed 3 files.
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn" href="clasp-demo.zip" download>⬇️ 下載 clasp 環境包（講師用）</a>
+    <a class="btn light" href="https://codelabs.developers.google.com/codelabs/clasp" target="_blank" rel="noopener">📘 clasp 官方教學</a>
+  </div>
+</section>
+
+<!-- 20 講師示範 Claude 操作瀏覽器 -->
+<section class="slide" data-min="15" data-notes="在 Chrome 開 Claude 側邊欄，依序貼上提示詞（把底線換成實際網址）。Claude 在講師自己的瀏覽器操作，送出表單前會先詢問。表單收集的是登入者 Email，所以填報用的姓名要和名冊裡講師那一列一樣，否則程式會擋下（姓名與教師名冊不符）——這也可以當成故障演練。">
+  <span class="tag adv">講師示範②　Claude 幫你操作瀏覽器</span>
+  <h2>請 Claude 幫你新增、填表、驗收</h2>
+  <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="card"><b>① 新增名冊</b><small>在「教師名冊」加三位測試教師</small><pre class="prompt" id="pc1" style="font-size:14px;max-height:7.5em;overflow:auto">請在我目前開著的「公開課系統實作練習」試算表，切到「教師名冊」分頁，從第一個空白列開始新增三位測試教師：測試教師乙／test-b@csps.tyc.edu.tw／導師；測試教師丙／test-c@csps.tyc.edu.tw／科任；測試教師丁／test-d@csps.tyc.edu.tw／導師。只新增這三列，不要改其他分頁或其他列。</pre><button class="btn copy" data-src="pc1" style="font-size:16px;padding:8px 14px">📋 複製</button></div>
+    <div class="card"><b>② 填一筆公開課</b><small>用新增表單送出</small><pre class="prompt" id="pc2" style="font-size:14px;max-height:7.5em;overflow:auto">打開這個新增表單：＿＿＿。用下面資料填寫，送出前先給我看：姓名＝（名冊中我的姓名）、職稱＝導師、公開課日期＝2026/10/15、開始時間＝09:40、結束時間＝10:20、授課班級＝三年甲班、地點＝三甲教室、觀課人員＝李老師、陳老師。</pre><button class="btn copy" data-src="pc2" style="font-size:16px;padding:8px 14px">📋 複製</button></div>
+    <div class="card"><b>③ 修改時間</b><small>用修改表單改到 10/22</small><pre class="prompt" id="pc3" style="font-size:14px;max-height:7.5em;overflow:auto">打開這個修改表單：＿＿＿。日期改成 2026/10/22、開始 13:10、結束 13:50，其他照原本的填，送出前先給我看。</pre><button class="btn copy" data-src="pc3" style="font-size:16px;padding:8px 14px">📋 複製</button></div>
+    <div class="card"><b>④ 驗收</b><small>日曆和一覽表對得起來嗎？</small><pre class="prompt" id="pc4" style="font-size:14px;max-height:7.5em;overflow:auto">打開 Google 日曆，只看「公開課練習日曆」，告訴我 2026/10/15 和 2026/10/22 各有哪些活動；再打開 HTML 一覽表：＿＿＿，按「重新整理」，比對兩邊的日期、時間、地點是否一致。</pre><button class="btn copy" data-src="pc4" style="font-size:16px;padding:8px 14px">📋 複製</button></div>
+  </div>
+</section>
+
+<!-- 21 講師示範 故障演練 -->
+<section class="slide" data-min="10" data-notes="挑兩三個情境現場演：例如用不同 Email 送修改表單（會被擋、原資料不動）、姓名和名冊不符、總表顯示已同步但日曆沒勾選。強調：看到問題先找證據（執行項目、日曆勾選、部署版本），不要直接放寬檢查。">
+  <span class="tag adv">講師示範③　故障演練</span>
+  <h2>出問題時，先找證據</h2>
+  <table>
+    <tr><th>狀況</th><th>先看哪裡</th></tr>
+    <tr><td>表單有資料，總表沒有</td><td>Apps Script 左邊「執行項目」的紅字</td></tr>
+    <tr><td>總表寫已同步，日曆看不到</td><td>日曆左邊有沒有勾「公開課練習日曆」</td></tr>
+    <tr><td>修改申請沒生效</td><td>修改的 Email 和原填報 Email 一樣嗎？</td></tr>
+    <tr><td>同一則通知寄了兩封</td><td>觸發器是不是裝了兩組、佇列寄送時間</td></tr>
+    <tr><td>HTML 一覽表沒更新</td><td>改完有沒有部署新版本（npm run deploy）</td></tr>
+  </table>
+  <div class="callout warn">原則：<b>不要為了讓它動，就把檢查拿掉</b>。先找到原因，再修。</div>
+</section>
+
+<!-- 22 結尾 -->
 <section class="slide" data-min="0" data-notes="收尾：請老師說一個回去想自動化的工作。">
   <span class="tag">今天學到</span>
   <h1>三件事帶回去</h1>

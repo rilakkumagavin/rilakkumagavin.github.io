@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#123b43;background:#f3f7f6}
+    *{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#113e49,#0a686a);color:white;padding:32px max(20px,4vw)}
+    h1{margin:0 0 10px;font-size:clamp(24px,4vw,38px)}p{line-height:1.6}main{max-width:1300px;margin:auto;padding:24px 18px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}a.button,button{display:inline-block;border:0;border-radius:10px;padding:11px 16px;background:#fff;color:#064b56;font-weight:700;text-decoration:none;cursor:pointer}
+    button{background:#d7eeee}.card{background:white;border:1px solid #dce7e6;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 6px 18px #123b4310}
+    .missing{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff2e0;border:1px solid #eed7a5;border-radius:20px;padding:5px 10px}
+    input{width:100%;padding:12px;border:1px solid #bdcfce;border-radius:9px;font:inherit;margin-bottom:16px}
+    .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{text-align:left;border-bottom:1px solid #e3eeee;padding:12px 10px;vertical-align:top}th{background:#e7f2f0;position:sticky;top:0}td{overflow-wrap:anywhere}
+    .ok{color:#157444}.pending{color:#a94336;font-weight:700}.empty{color:#647b7d}
+    @media(max-width:700px){header{padding:24px 18px}main{padding:16px 10px}.card{padding:14px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">公開課狀態一覽</h1>
+    <p>查看公開課日期、時間、地點及觀課人員。此頁須使用學校信箱登入。</p>
+    <div class="actions"><a id="newLink" class="button" hidden>＋ 新增／補填</a><a id="changeLink" class="button" hidden>修改公開課時間</a><button type="button" onclick="load()">重新整理</button></div>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="missingTitle"><h2 id="missingTitle">尚未填寫的教師</h2><p id="missingCount"></p><div id="missing" class="missing"></div></section>
+    <section class="card" aria-labelledby="listTitle"><h2 id="listTitle">教師公開課一覽</h2><label for="search">搜尋教師、日期、地點或觀課人員</label><input id="search" oninput="render()" autocomplete="off">
+      <div class="scroll"><table><thead><tr><th>教師</th><th>日期</th><th>時間</th><th>授課班級</th><th>地點</th><th>觀課人員</th><th>狀態</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <p class="empty" id="message" role="status">載入中…</p>
+  </main>
+  <script>
+    let data={rows:[],missing:[]};
+    function el(tag,text,cls){const x=document.createElement(tag);x.textContent=String(text??'');if(cls)x.className=cls;return x;}
+    function load(){document.getElementById('message').textContent='載入中…';
+      google.script.run.withSuccessHandler(d=>{data=d;document.getElementById('title').textContent=d.year+'學年度公開課狀態一覽';
+        [['newLink',d.newUrl],['changeLink',d.changeUrl]].forEach(([id,url])=>{const a=document.getElementById(id);if(url){a.href=url;a.hidden=false;}});
+        document.getElementById('missingCount').textContent=d.missing.length+' 位';
+        const box=document.getElementById('missing');box.replaceChildren(...d.missing.map(x=>el('span',x.name+'・'+x.role,'chip')));
+        render();document.getElementById('message').textContent='更新時間：'+new Date().toLocaleString('zh-TW');
+      }).withFailureHandler(e=>document.getElementById('message').textContent='載入失敗：'+e.message).dashboardData();}
+    function render(){const q=document.getElementById('search').value.trim().toLowerCase();const body=document.getElementById('rows');
+      const rows=data.rows.filter(r=>[r.name,r.day,r.time,r.place,r.observers].join(' ').toLowerCase().includes(q));
+      body.replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');
+        [r.name+'\n'+r.role,r.day,r.time,r.klass,r.place,r.observers,r.status].forEach((v,i)=>{const td=el('td',v,i===6?(String(v).includes('已同步')?'ok':'pending'):'');td.style.whiteSpace='pre-line';tr.append(td);});return tr;}));
+      if(!rows.length){const tr=document.createElement('tr'),td=el('td','沒有符合的資料','empty');td.colSpan=7;tr.append(td);body.append(tr);}
+    }
+    load();
+  </script>
+</body>
+</html>
