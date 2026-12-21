@@ -241,7 +241,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 10 故意填錯 -->
-<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
+<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。也可以執行 addTestData 一次送出 8 筆模擬資料：藏了漏填手機、改報營隊、手機開頭 0 不見、沒選營隊、漏填信箱，請老師在通知預覽找出來。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
   <span class="tag">驗收</span>
   <h2>故意填錯，看它會不會出包</h2>
   <p class="big">按按鈕模擬家長填表，<b>先猜結果，再看表格</b>。</p>
@@ -254,7 +254,7 @@ textarea.src{position:absolute;left:-9999px}
   </div>
   <div id="simMsg"></div>
   <table><thead><tr><th>報名編號</th><th>報名時間</th><th>學生姓名</th><th>營隊名稱</th><th>家長手機</th><th>家長信箱</th><th>狀態</th></tr></thead><tbody id="simBody"><tr><td colspan="7" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr></tbody></table>
-  <div class="callout">換你：在自己的表單<b>真的漏填一次</b>，再看「通知預覽」怎麼寫。</div>
+  <div class="callout">換你：在自己的表單<b>真的漏填一次</b>，再看「通知預覽」怎麼寫。<br>🧪 想一次來很多筆？回 Apps Script，上方選 <span class="menu">addTestData</span> → <span class="menu">▶ 執行</span>，自動送出 8 筆模擬報名（裡面藏了錯誤，找找看！）</div>
 </section>
 
 <!-- 11 門鈴 -->
@@ -388,6 +388,7 @@ textarea.src{position:absolute;left:-9999px}
 <textarea class="src" id="src-gs" readonly>/**
  * 營隊報名小幫手（工作坊測試用）
  * 用法：上方選 setupWorkshop，按「▶ 執行」。
+ * 想要模擬資料：再選 addTestData，按「▶ 執行」。
  * 它會自動幫你做出：① Google 報名表單 ② 回應試算表 ③ 自動檢查＋通知草稿
  * 安全：只用假資料，不寄信、不刪資料。
  */
@@ -422,6 +423,11 @@ function setupWorkshop() {
   }
   SpreadsheetApp.flush();
 
+  // 刪掉沒用到的空白分頁（工作表1）
+  ss.getSheets().forEach(s =&gt; {
+    if (!s.getFormUrl() &amp;&amp; s.getName() !== OUT_NAME &amp;&amp; s.getLastRow() === 0 &amp;&amp; ss.getSheets().length &gt; 1) ss.deleteSheet(s);
+  });
+
   // 3. 預覽分頁
   const out = ss.getSheetByName(OUT_NAME) || ss.insertSheet(OUT_NAME);
   out.clear();
@@ -441,6 +447,48 @@ function setupWorkshop() {
   Logger.log('① 報名表單（給家長填）：' + form.getPublishedUrl());
   Logger.log('② 回應試算表（你看結果）：' + ss.getUrl());
   Logger.log('③ 修改表單題目：' + form.getEditUrl());
+}
+
+/**
+ * 一鍵加入模擬資料：上方選 addTestData，按「▶ 執行」。
+ * 會透過表單送出 8 筆假報名，裡面故意藏了幾個錯誤，讓你練習驗收。
+ */
+function addTestData() {
+  const formId = PropertiesService.getScriptProperties().getProperty('FORM_ID_V3');
+  if (!formId) throw new Error('請先執行一次 setupWorkshop');
+  const form = FormApp.openById(formId);
+
+  const titles = ['學生姓名', '營隊名稱', '家長手機', '家長電子信箱'];
+  const items = {};
+  form.getItems().forEach(it =&gt; { items[it.getTitle()] = it; });
+
+  const fake = [
+    ['王小明', '星光營', '0910000001', 'ming@example.com'],   // 正常
+    ['李小華', '海洋營', '', 'hua@example.com'],              // 漏填手機
+    ['陳小美', '森林營', '0910000003', 'mei@example.com'],    // 正常
+    ['王小明', '森林營', '0910000001', 'ming@example.com'],   // 同一人改報別營
+    ['林小傑', '星光營', '910000005', 'jie@example.com'],     // 手機開頭的 0 不見了
+    ['張小安', '', '0910000006', 'an@example.com'],           // 沒選營隊
+    ['黃小芸', '海洋營', '0910000007', ''],                   // 漏填信箱
+    ['吳小宇', '森林營', '0910000008', 'yu@example.com']      // 正常
+  ];
+
+  fake.forEach(row =&gt; {
+    const res = form.createResponse();
+    titles.forEach((t, i) =&gt; {
+      if (!row[i] || !items[t]) return;
+      const it = items[t];
+      res.withItemResponse(t === '營隊名稱'
+        ? it.asMultipleChoiceItem().createResponse(row[i])
+        : it.asTextItem().createResponse(row[i]));
+    });
+    res.submit();
+    Utilities.sleep(300);
+  });
+
+  Utilities.sleep(3000); // 等資料寫進試算表
+  rebuildPreview();
+  Logger.log('✅ 已加入 ' + fake.length + ' 筆模擬資料！打開試算表看「通知預覽」。');
 }
 
 /** 門鈴響了（有人送出表單）就會跑這裡 */
