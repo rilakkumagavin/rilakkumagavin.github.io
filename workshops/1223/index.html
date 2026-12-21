@@ -6,7 +6,7 @@
 <title>12/23｜讓 Google 表單自己幫你整理報名</title>
 <!--
   ★ 要改內容：直接改下面每個 <section class="slide"> 裡的文字就好。
-  data-min = 這頁建議幾分鐘；data-notes = 講師備註（按 N 顯示）。
+  data-notes = 講師備註（按 N 顯示）。
   想刪掉一頁：整段 <section>…</section> 刪掉即可。
 -->
 <style>
@@ -75,6 +75,22 @@ pre.prompt{white-space:pre-wrap;background:var(--paper);border:2px dashed var(--
 textarea.src{position:absolute;left:-9999px}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 22px;border-radius:12px;font-size:20px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
+
+#race{display:none;position:relative;height:64px;background:linear-gradient(#fff8e6,#f3ead0);border-top:2px dashed #e2cf9c;overflow:hidden}
+#race.show{display:block}
+#race .lane{position:absolute;left:0;right:0;bottom:4px;height:4px;background:repeating-linear-gradient(90deg,#d8c48f 0 14px,transparent 14px 26px)}
+#race .runner{position:absolute;left:0;font-size:30px;line-height:1;transition:left 1s linear;animation:hop var(--spd,.9s) ease-in-out var(--d) infinite;display:inline-block}
+#race .home{position:absolute;right:12px;bottom:6px;font-size:40px;line-height:1}
+#race .done{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:900;color:#b64924;display:none}
+#race.finish .done{display:block}
+#race.finish .runner{animation:party .45s ease-in-out var(--d) infinite}
+#race.paused .runner{animation-play-state:paused}
+@keyframes hop{0%,100%{transform:scaleX(-1) translateY(0) rotate(0)}50%{transform:scaleX(-1) translateY(-12px) rotate(-10deg)}}
+@keyframes party{0%,100%{transform:translateY(0) rotate(-14deg) scale(1)}50%{transform:translateY(-16px) rotate(14deg) scale(1.15)}}
+.foot .tmin{display:inline-flex;align-items:center;gap:4px}
+.foot .tmin input{width:3.6em;border-radius:6px;border:1px solid #ffffff60;background:#ffffff1a;color:#fff;padding:4px 6px;font:inherit}
+#timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;min-width:3.6em}
+@media(prefers-reduced-motion:reduce){#race .runner{animation:none}}
 </style>
 </head>
 <body>
@@ -83,7 +99,7 @@ textarea.src{position:absolute;left:-9999px}
 <main class="stage" id="stage">
 
 <!-- 1 開場 -->
-<section class="slide" data-min="5" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
+<section class="slide" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
   <span class="tag">12 / 23　開場</span>
   <h1>讓 Google 表單<br>自己幫你整理報名</h1>
   <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：報名表單 → 補資料 → 錄取公告 → 寄通知<br>範例 2：公開課自動排進 Google 行事曆</p>
@@ -95,7 +111,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 2 先看成果 -->
-<section class="slide" data-min="5" data-notes="先讓老師看到終點：貼一段程式、按一次執行，Google 表單和試算表就自己長出來，還會自動檢查。">
+<section class="slide" data-notes="先讓老師看到終點：貼一段程式、按一次執行，Google 表單和試算表就自己長出來，還會自動檢查。">
   <span class="tag">做完長這樣</span>
   <h2>以前 vs 今天之後</h2>
   <div class="split">
@@ -111,7 +127,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 3 名詞小卡 -->
-<section class="slide" data-min="5" data-notes="只講比喻，不講技術。之後聽到這些詞，請老師翻回這一頁。">
+<section class="slide" data-notes="只講比喻，不講技術。之後聽到這些詞，請老師翻回這一頁。">
   <span class="tag">先認識 4 個名詞</span>
   <h2>聽不懂的時候，回來看這頁</h2>
   <div class="row">
@@ -123,7 +139,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 4 流程 -->
-<section class="slide" data-min="10" data-notes="先讓老師猜，再點卡片揭曉。重點：電腦負責檢查和寫草稿，最後一定是人來確認。">
+<section class="slide" data-notes="先讓老師猜，再點卡片揭曉。重點：電腦負責檢查和寫草稿，最後一定是人來確認。">
   <span class="tag">先想清楚流程</span>
   <h2>報名資料會走這 5 步</h2>
   <ol class="flow">
@@ -142,7 +158,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 5 動手 1 開新專案 -->
-<section class="slide" data-min="10" data-notes="全班一起做，講師投影示範。先確認大家右上角都是自己的 Google 帳號（建議用個人帳號，學校帳號可能被管理員擋）。開好專案後，把名稱改掉，之後在 script.google.com 比較好找。">
+<section class="slide" data-notes="全班一起做，講師投影示範。先確認大家右上角都是自己的 Google 帳號（建議用個人帳號，學校帳號可能被管理員擋）。開好專案後，把名稱改掉，之後在 script.google.com 比較好找。">
   <span class="tag">動手 1／4</span>
   <h2>新增一個 Apps Script 專案</h2>
   <div class="split" style="grid-template-columns:1.2fr 1fr">
@@ -166,7 +182,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 6 動手 2 貼上程式 -->
-<section class="slide" data-min="10" data-notes="最常卡：沒把原本的 function myFunction 刪乾淨，或只貼了一半。貼完按 Ctrl+S 存檔，左邊檔名旁的橘色點點會消失。">
+<section class="slide" data-notes="最常卡：沒把原本的 function myFunction 刪乾淨，或只貼了一半。貼完按 Ctrl+S 存檔，左邊檔名旁的橘色點點會消失。">
   <span class="tag">動手 2／4</span>
   <h2>貼上程式（只有一個檔案）</h2>
   <div class="split" style="grid-template-columns:1.3fr 1fr">
@@ -190,7 +206,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 7 動手 3 執行與授權 -->
-<section class="slide" data-min="15" data-notes="授權畫面是老師最害怕的地方。說明：這是你自己寫的程式，所以 Google 會跳出「未驗證」，用自己的帳號就沒問題。它要的權限是「建立表單和試算表」，因為等一下它就要幫你做。學校帳號若被擋，改用個人帳號或看講師示範。">
+<section class="slide" data-notes="授權畫面是老師最害怕的地方。說明：這是你自己寫的程式，所以 Google 會跳出「未驗證」，用自己的帳號就沒問題。它要的權限是「建立表單和試算表」，因為等一下它就要幫你做。學校帳號若被擋，改用個人帳號或看講師示範。">
   <span class="tag">動手 3／4</span>
   <h2>按執行，跳出警告不要怕</h2>
   <div class="split" style="grid-template-columns:1.5fr 1fr">
@@ -208,7 +224,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 8 動手 4 見證威力 -->
-<section class="slide" data-min="15" data-notes="今天的高潮。表單有四題：學生姓名、營隊名稱、家長手機、家長電子信箱（信箱格式不對，表單會自己擋）。報名編號和報名時間由系統自動帶入。請老師打開自己的 Google 雲端硬碟，會多出一個表單和一個試算表——都是剛剛那段程式做的。填一筆表單，再切回試算表的「通知預覽」分頁。">
+<section class="slide" data-notes="今天的高潮。表單有四題：學生姓名、營隊名稱、家長手機、家長電子信箱（信箱格式不對，表單會自己擋）。報名編號和報名時間由系統自動帶入。請老師打開自己的 Google 雲端硬碟，會多出一個表單和一個試算表——都是剛剛那段程式做的。填一筆表單，再切回試算表的「通知預覽」分頁。">
   <span class="tag">動手 4／4　見證威力的時刻</span>
   <h2>表單和試算表，自己長出來了！</h2>
   <div class="split" style="grid-template-columns:1.25fr 1fr">
@@ -230,7 +246,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 9 休息 -->
-<section class="slide" data-min="10" data-notes="休息時巡堂，幫卡住的老師處理授權、貼錯程式，或找不到執行記錄（在程式區下方，或左邊「執行作業」）。">
+<section class="slide" data-notes="休息時巡堂，幫卡住的老師處理授權、貼錯程式，或找不到執行記錄（在程式區下方，或左邊「執行作業」）。">
   <span class="tag">休息</span>
   <h1>休息 10 分鐘 ☕</h1>
   <p class="big">卡住了沒關係：<b>把錯誤畫面截圖</b>，休息時拿來給我看。</p>
@@ -241,7 +257,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 10 故意填錯 -->
-<section class="slide" data-min="10" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。也可以執行 addTestData 一次送出 8 筆模擬資料：藏了漏填手機、改報營隊、手機開頭 0 不見、沒選營隊、漏填信箱、手機位數不對，請老師在通知預覽找出來。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
+<section class="slide" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。也可以執行 addTestData 一次送出 8 筆模擬資料：藏了漏填手機、改報營隊、手機開頭 0 不見、沒選營隊、漏填信箱、手機位數不對，請老師在通知預覽找出來。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
   <span class="tag">驗收</span>
   <h2>故意填錯，看它會不會出包</h2>
   <p class="big">按按鈕模擬家長填表，<b>先猜結果，再看表格</b>。</p>
@@ -258,7 +274,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 11 門鈴 -->
-<section class="slide" data-min="5" data-notes="帶老師回到 Apps Script，點左邊鬧鐘圖示「觸發條件」，會看到一條 handleFormSubmit／提交表單時。這就是程式裝好的門鈴。">
+<section class="slide" data-notes="帶老師回到 Apps Script，點左邊鬧鐘圖示「觸發條件」，會看到一條 handleFormSubmit／提交表單時。這就是程式裝好的門鈴。">
   <span class="tag">為什麼它會自己跑？</span>
   <h2>去看看那個「門鈴」</h2>
   <ol class="steps">
@@ -270,7 +286,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 11a 延伸：整理資料、補電話 -->
-<section class="slide" data-min="10" data-notes="先貼上新版程式，執行一次 setupWorkshop（會多要「寄信」的權限，照樣允許），它會補建「設定」「資料補正」等分頁。重點：李小華第一次漏填手機，家長重填後系統自動合併、補上電話；還補不到的，老師在「資料補正」的橘色欄位填上，名單就會自己更新。原始表單回應完全不動。">
+<section class="slide" data-notes="先貼上新版程式，執行一次 setupWorkshop（會多要「寄信」的權限，照樣允許），它會補建「設定」「資料補正」等分頁。重點：李小華第一次漏填手機，家長重填後系統自動合併、補上電話；還補不到的，老師在「資料補正」的橘色欄位填上，名單就會自己更新。原始表單回應完全不動。">
   <span class="tag">範例 1 延伸①　整理資料</span>
   <h2>缺電話？讓小幫手幫你補</h2>
   <div class="split">
@@ -281,7 +297,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 11b 延伸：錄取、公告 -->
-<section class="slide" data-min="10" data-notes="名額在「設定」分頁改。規則很單純：資料齊全的人，照報名編號（先報先錄）排，名額內正取，超過的排備取順位；資料還缺的人先暫緩、寄補件通知。公告用遮蔽姓名，可以直接貼到學校網站。">
+<section class="slide" data-notes="名額在「設定」分頁改。規則很單純：資料齊全的人，照報名編號（先報先錄）排，名額內正取，超過的排備取順位；資料還缺的人先暫緩、寄補件通知。公告用遮蔽姓名，可以直接貼到學校網站。">
   <span class="tag">範例 1 延伸②　錄取與公告</span>
   <h2>一鍵排出正取、備取、公告</h2>
   <ol class="steps">
@@ -297,7 +313,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 11c 延伸：寄通知 -->
-<section class="slide" data-min="10" data-notes="一定先看「通知佇列」再寄。測試模式預設打勾，所有信只寄到承辦人信箱，主旨會有 [測試]，內文第一行寫原本要寄給誰。正式使用才把「設定」的測試模式取消勾選。一次最多寄 20 封，避免超過 Gmail 每日額度。">
+<section class="slide" data-notes="一定先看「通知佇列」再寄。測試模式預設打勾，所有信只寄到承辦人信箱，主旨會有 [測試]，內文第一行寫原本要寄給誰。正式使用才把「設定」的測試模式取消勾選。一次最多寄 20 封，避免超過 Gmail 每日額度。">
   <span class="tag">範例 1 延伸③　發送通知</span>
   <h2>先看信，再寄出</h2>
   <ol class="steps">
@@ -309,7 +325,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 12 帶回家 -->
-<section class="slide" data-min="5" data-notes="每位老師寫一句自己的版本，貼到 Padlet 或念出來。這句話就是之後給 AI 的需求。">
+<section class="slide" data-notes="每位老師寫一句自己的版本，貼到 Padlet 或念出來。這句話就是之後給 AI 的需求。">
   <span class="tag">帶回家</span>
   <h2>換成你自己的工作</h2>
   <p class="big">把這句話填完，就是一份給 AI 的需求：</p>
@@ -318,7 +334,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 13 範例2 介紹 -->
-<section class="slide" data-min="5" data-notes="範例 2 是教務處公開課的縮小版。情境：老師填公開課時間，承辦人要一筆一筆抄進行事曆；老師改時間，又要找到舊的刪掉。今天讓 Apps Script 全部自動做，而且「修改」不會變成兩筆。">
+<section class="slide" data-notes="範例 2 是教務處公開課的縮小版。情境：老師填公開課時間，承辦人要一筆一筆抄進行事曆；老師改時間，又要找到舊的刪掉。今天讓 Apps Script 全部自動做，而且「修改」不會變成兩筆。">
   <span class="tag adv">範例專案 2</span>
   <h1>公開課填報，<br>自動排進 Google 行事曆</h1>
   <ol class="flow">
@@ -331,7 +347,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 14 範例2 開專案貼程式 -->
-<section class="slide" data-min="10" data-notes="跟範例 1 一樣到 script.google.com 開新專案，名稱改成「公開課小幫手」。這次一樣只有一個檔案。一定要開「新專案」，不要貼進範例 1 的專案。">
+<section class="slide" data-notes="跟範例 1 一樣到 script.google.com 開新專案，名稱改成「公開課小幫手」。這次一樣只有一個檔案。一定要開「新專案」，不要貼進範例 1 的專案。">
   <span class="tag adv">範例專案 2・動手 1／4</span>
   <h2>開新專案，貼上程式</h2>
   <ol class="steps">
@@ -347,7 +363,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 15 範例2 執行 -->
-<section class="slide" data-min="10" data-notes="授權會多一項「管理您的日曆」，因為它要幫你建一個專用日曆並放活動。執行完打開 Google 日曆，左邊「我的日曆」會多一個「公開課練習日曆」，要打勾才看得到。這是專用日曆，不會混進老師自己的行程。">
+<section class="slide" data-notes="授權會多一項「管理您的日曆」，因為它要幫你建一個專用日曆並放活動。執行完打開 Google 日曆，左邊「我的日曆」會多一個「公開課練習日曆」，要打勾才看得到。這是專用日曆，不會混進老師自己的行程。">
   <span class="tag adv">範例專案 2・動手 2／4</span>
   <h2>按一次，表單、總表、日曆都有了</h2>
   <ol class="steps">
@@ -359,7 +375,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 16 範例2 模擬資料看日曆 -->
-<section class="slide" data-min="10" data-notes="執行 addTestData 後：10/15 第2節有王老師、林老師兩筆（同一天同一節也分開）；王老師最後一筆改到 10/22 第5節，所以 10/15 只剩林老師；3/10 吳老師。陳老師（觀課人員寫 2）、張老師（日期 2026/5/1 不在學年度）、黃老師（只有一位觀課人員）是待補正，不會出現在日曆。">
+<section class="slide" data-notes="執行 addTestData 後：10/15 第2節有王老師、林老師兩筆（同一天同一節也分開）；王老師最後一筆改到 10/22 第5節，所以 10/15 只剩林老師；3/10 吳老師。陳老師（觀課人員寫 2）、張老師（日期 2026/5/1 不在學年度）、黃老師（只有一位觀課人員）是待補正，不會出現在日曆。">
   <span class="tag adv">範例專案 2・動手 3／4　見證威力</span>
   <h2>7 筆填報，日曆自己排好</h2>
   <ol class="steps">
@@ -374,7 +390,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 17 範例2 自己修改一次 -->
-<section class="slide" data-min="10" data-notes="讓老師自己演一次「修改」。改完看日曆：舊日期沒有了、新日期出現、同一天其他老師不受影響。再提醒：總表寫「已同步」之後，還是要到日曆核對；換學年度要記得改程式最上面的 YEAR_START、YEAR_END。">
+<section class="slide" data-notes="讓老師自己演一次「修改」。改完看日曆：舊日期沒有了、新日期出現、同一天其他老師不受影響。再提醒：總表寫「已同步」之後，還是要到日曆核對；換學年度要記得改程式最上面的 YEAR_START、YEAR_END。">
   <span class="tag adv">範例專案 2・動手 4／4　驗收</span>
   <h2>換你：當一次要改時間的老師</h2>
   <ol class="steps">
@@ -386,7 +402,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- F1 實作3 介紹 -->
-<section class="slide" data-min="5" data-notes="範例 2 是精簡版；實作 3 是學校真正在用的完整版縮小教學版：兩份表單（新增、修改）、教師名冊核對身分、指定日曆、HTML 一覽表、三類通知。這段要用學校帳號（csps.tyc.edu.tw），因為程式會檢查學校信箱。全部在測試用的新試算表操作，不會動到正式系統。">
+<section class="slide" data-notes="範例 2 是精簡版；實作 3 是學校真正在用的完整版縮小教學版：兩份表單（新增、修改）、教師名冊核對身分、指定日曆、HTML 一覽表、三類通知。這段要用學校帳號（csps.tyc.edu.tw），因為程式會檢查學校信箱。全部在測試用的新試算表操作，不會動到正式系統。">
   <span class="tag adv">實作 3　完整版公開課系統</span>
   <h1>一步一步，<br>建立完整版公開課系統</h1>
   <div class="row">
@@ -398,60 +414,182 @@ textarea.src{position:absolute;left:-9999px}
   <div class="callout warn">這一段請用<b>學校帳號</b>登入 Google（程式會檢查 @csps.tyc.edu.tw）。全部在新的測試試算表做，不會動到正式系統。</div>
 </section>
 
-<!-- F2 步驟1 建專案貼檔 -->
-<section class="slide" data-min="15" data-notes="跟範例 1、2 不同：這次要從「試算表裡面」打開 Apps Script，因為程式要在試算表加選單。HTML 檔名要打 Dashboard（大寫 D）。時區：左邊齒輪「專案設定」→ 時區選 (GMT+08:00) 台北。">
-  <span class="tag adv">實作 3・步驟 1／6</span>
-  <h2>開試算表，貼上兩個檔案</h2>
-  <div class="split" style="grid-template-columns:1.3fr 1fr">
-    <ol class="steps" style="margin-top:0">
-      <li>開新試算表，命名 <b>公開課系統實作練習</b></li>
-      <li>這次從試算表開：<span class="menu">擴充功能</span> → <span class="menu">Apps Script</span></li>
-      <li>Code.gs 全選刪掉，貼上 ⬇️ <b>①</b></li>
-      <li><span class="menu">＋</span> → <span class="menu">HTML</span>，檔名 <b>Dashboard</b>，貼上 ⬇️ <b>②</b></li>
-      <li>左邊 <span class="menu">⚙️ 專案設定</span>：時區選 <b>台北</b>，再按 <span class="menu">💾</span></li>
-    </ol>
-    <div class="mock" style="font-family:ui-monospace,Consolas,monospace">
-      <div class="bar" style="background:#1a73e8">公開課系統實作練習</div>
-      <b>檔案</b>　<span class="pick">＋</span><br>📄 Code.gs<br>📄 <span class="pick">Dashboard.html</span><br>
-      <span style="color:#888">──────────</span><br>⚙️ 專案設定 → 時區：台北
+<!-- F2 開試算表、打開 Apps Script -->
+<section class="slide" data-notes="這次要從「試算表裡面」打開 Apps Script，程式才能在試算表上加選單。先不要貼任何東西，下一頁從暖身開始。時區：左邊齒輪「專案設定」→ 時區選 (GMT+08:00) 台北，日曆時間才會對。">
+  <span class="tag adv">實作 3・準備</span>
+  <h2>開試算表，從裡面打開 Apps Script</h2>
+  <ol class="steps">
+    <li>開新試算表，命名 <b>公開課系統實作練習</b></li>
+    <li>這次從試算表開：<span class="menu">擴充功能</span> → <span class="menu">Apps Script</span></li>
+    <li>左上角專案名稱改成 <b>公開課系統</b></li>
+    <li>左邊 <span class="menu">⚙️ 專案設定</span> → 時區選 <b>(GMT+08:00) 台北</b></li>
+  </ol>
+  <div class="actions"><a class="btn light" href="https://sheets.new" target="_blank" rel="noopener">➕ 開新試算表</a></div>
+  <div class="callout">為什麼這次要從試算表開？因為程式要在<b>這份試算表上面加選單</b>，必須「住在」試算表裡。</div>
+</section>
+
+<!-- W1 暖身：第一個選單 -->
+<section class="slide" data-notes="先用最短的程式讓老師體會「選單是自己做的」。onOpen 是特別的名字：試算表一打開就會自動執行。貼上、儲存後，回試算表按 F5，等幾秒上方會出現「我的第一個選單」。第一次點會要授權。">
+  <span class="tag adv">實作 3・暖身①</span>
+  <h2>做出你的第一個選單</h2>
+  <div class="split" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>Code.gs 全選刪掉，貼上 ⬇️ 暖身程式，按 <span class="menu">💾</span></li>
+        <li>回試算表按 <span class="menu">F5</span> 重新整理，等幾秒</li>
+        <li>上方出現 <span class="menu">我的第一個選單</span> → 點 <span class="menu">打招呼</span></li>
+      </ol>
+      <div class="actions"><button class="btn copy" data-src="src-p0">📋 複製暖身程式</button></div>
+    </div>
+    <pre class="prompt" style="font-family:ui-monospace,Consolas,monospace;font-size:clamp(13px,1.4vw,18px)">function <b>onOpen</b>() {
+  SpreadsheetApp.getUi()
+    .createMenu('我的第一個選單')
+    .addItem('打招呼', '<b>sayHello</b>')
+    .addToUi();
+}
+function <b>sayHello</b>() {
+  SpreadsheetApp.getUi().alert('哈囉！');
+}</pre>
+  </div>
+  <div class="callout">🔑 <b>onOpen</b> 是特別的名字：試算表一打開，它就會自動跑。<br>選項和函式靠<b>名字</b>連在一起：<code>addItem('打招呼', 'sayHello')</code> → 執行 <code>sayHello()</code>。</div>
+</section>
+
+<!-- W2 暖身：自己加一個選項 -->
+<section class="slide" data-notes="讓老師自己改：在 addItem 下面多一行，再寫一個同名函式。常見錯誤：函式名字打錯（大小寫不同）→ 點選單會說找不到函式。可以請 AI 幫忙：把程式貼給 AI，說「幫我在選單多加一個顯示現在時間的選項」。">
+  <span class="tag adv">實作 3・暖身②　換你</span>
+  <h2>自己加一個選項：「現在幾點」</h2>
+  <ol class="steps">
+    <li>在 <code>.addItem('打招呼', 'sayHello')</code> 下面，多加一行 <code>.addItem('現在幾點', 'showTime')</code></li>
+    <li>在最下面寫一個新函式 <code>function showTime() { … }</code></li>
+    <li>儲存 → 回試算表 <span class="menu">F5</span> → 點 <span class="menu">現在幾點</span></li>
+  </ol>
+  <div class="row">
+    <div class="card q"><b>🤔 點了說「找不到函式」？</b><span class="hint">點我看答案</span><div class="reveal">addItem 的第二個值和 function 的名字要一模一樣（大小寫也要一樣）</div></div>
+    <div class="card q"><b>💡 不會寫？</b><span class="hint">點我看答案</span><div class="reveal">把程式貼給 AI：「幫我在選單多加一個顯示現在時間的選項」，或按下面的按鈕看參考答案</div></div>
+  </div>
+  <div class="actions"><button class="btn light copy" data-src="src-p0ans">📋 複製參考答案</button></div>
+</section>
+
+<!-- S1 第1段 設定＋選單 -->
+<section class="slide" data-notes="現在開始建正式系統。把暖身程式全部刪掉，貼第 1 段。CFG 是設定區：學年度、學校網域、日曆 ID（留白會自動建練習日曆）。選單一次先把 7 個選項都建好，但後面的功能還沒貼，現在點會說找不到函式——這是正常的，我們一段一段補上。">
+  <span class="tag adv">實作 3・第 1 段／7　設定＋選單</span>
+  <h2>先把選單蓋好，功能一段一段補</h2>
+  <div class="split" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>Code.gs <b>全選刪掉暖身程式</b>，貼上第 1 段，<span class="menu">💾</span></li>
+        <li>回試算表 <span class="menu">F5</span> → 出現 <span class="menu">公開課教學系統</span>，裡面有 7 個選項</li>
+        <li>先別點！功能還沒貼，點了會說「找不到函式」</li>
+      </ol>
+      <div class="actions"><button class="btn copy" data-src="src-p1">📋 複製第 1 段</button></div>
+    </div>
+    <pre class="prompt" style="font-family:ui-monospace,Consolas,monospace;font-size:clamp(12px,1.25vw,16px)">const <b>CFG</b> = {
+  year: 115,                  // 學年度
+  domain: 'csps.tyc.edu.tw',  // 學校網域
+  calendarId: '',             // 留白＝自動建練習日曆
+  ...
+};
+function <b>onOpen</b>() {
+  SpreadsheetApp.getUi().createMenu('公開課教學系統')
+    .addItem('1. 建立資料表與兩份表單', 'setupDemo')
+    .addItem('2. 安裝表單觸發器', 'installDemoTriggers')
+    ...</pre>
+  </div>
+  <div class="callout">📌 <b>CFG（設定區）</b>放在最上面：換學年度、換學校，只要改這裡。</div>
+</section>
+
+<!-- S2 第2段 建表單 -->
+<section class="slide" data-notes="第 2 段：sheet_ 是小工具「沒有這個分頁就建一個」；setupDemo 建三個分頁＋兩份表單（setCollectEmail 收集登入的信箱，當作身分）；表單 ID 存在 Document Properties，重跑不會重建；targetCalendar_ 找或建立練習日曆。貼在最下面（不要刪第 1 段）。測試：選單 1 → 授權 → 試算表多三個分頁，雲端硬碟多兩份表單，日曆多「公開課練習日曆」。名冊填自己。">
+  <span class="tag adv">實作 3・第 2 段／7　建立資料表與表單</span>
+  <h2>按選單 1：分頁、表單、日曆一次建好</h2>
+  <div class="split" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>第 2 段貼在<b>最下面</b>（第 1 段不要刪），<span class="menu">💾</span></li>
+        <li>試算表選 <span class="menu">1. 建立資料表與兩份表單</span> → 授權</li>
+        <li>多了三個分頁：總表、<b>教師名冊</b>、通知佇列</li>
+        <li>在 <b>教師名冊</b> 填自己：姓名、學校信箱、職稱</li>
+      </ol>
+      <div class="actions"><button class="btn copy" data-src="src-p2">📋 複製第 2 段</button></div>
+    </div>
+    <div>
+      <div class="card" style="font-size:clamp(15px,1.6vw,20px)"><b>這段有 3 個函式</b>
+        <code>sheet_()</code>：沒有這個分頁，就建一個<br>
+        <code>setupDemo()</code>：建分頁＋新增表單＋修改表單<br>
+        <code>targetCalendar_()</code>：找到（或建立）練習日曆</div>
+      <div class="callout">🔐 表單打開了<b>收集電子郵件</b>：誰登入填，就記下誰的信箱，當成身分證明。</div>
     </div>
   </div>
-  <div class="actions">
-    <a class="btn light" href="https://sheets.new" target="_blank" rel="noopener">➕ 開新試算表</a>
-    <button class="btn copy" data-src="src-full-gs">📋 ① 複製 Code.gs</button>
-    <button class="btn copy" data-src="src-full-html">📋 ② 複製 Dashboard.html</button>
+</section>
+
+<!-- S3 第3段 檢查資料 -->
+<section class="slide" data-notes="第 3 段是「把關」：answers_ 把表單答案整理好，順便檢查四件事；只要一項不合格就 throw Error 停下來，資料不會寫進總表。time_ 檢查時間格式 HH:mm。這段貼上去還不能測，下一段才會用到。">
+  <span class="tag adv">實作 3・第 3 段／7　檢查資料</span>
+  <h2>小幫手的把關：不合格就不收</h2>
+  <div class="split" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>第 3 段貼在最下面，<span class="menu">💾</span></li>
+        <li>這段先不用測，下一段會用到</li>
+      </ol>
+      <div class="actions"><button class="btn copy" data-src="src-p3">📋 複製第 3 段</button></div>
+    </div>
+    <div class="card" style="font-size:clamp(15px,1.6vw,20px)"><b><code>answers_()</code> 檢查四件事</b>
+      ✅ 是不是<b>學校信箱</b>？<br>✅ 日期在不在 <b>115 學年度</b>？<br>✅ 結束時間有沒有<b>晚於</b>開始時間？<br>✅ 觀課人員是不是<b>至少兩位</b>？<br>
+      <small><code>time_()</code>：時間要是 09:40 這種格式</small></div>
+  </div>
+  <div class="callout">🛑 任何一項不合格，程式就 <code>throw Error</code> 停下來，<b>不會寫進總表</b>。錯誤原因會出現在「執行項目」。</div>
+</section>
+
+<!-- S4 第4段 存進總表＋門鈴 -->
+<section class="slide" data-notes="第 4 段：saveSubmission_ 是主角。LockService 排隊鎖：兩人同時送出不會打架。rosterPerson_ 核對名冊；修改表單一定要找到同一個 Email 的原列，找不到就停下，不會亂改。findByEmail_ 用 Email 找到原本那一列。installDemoTriggers 先拆舊門鈴再裝新的，按兩次也不會變四個。測試：選單 2 → Apps Script 觸發條件剛好 2 筆。">
+  <span class="tag adv">實作 3・第 4 段／7　存進總表＋門鈴</span>
+  <h2>一位老師只有一列</h2>
+  <div class="split" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>第 4 段貼在最下面，<span class="menu">💾</span></li>
+        <li>試算表選 <span class="menu">2. 安裝表單觸發器</span></li>
+        <li>Apps Script 左邊 <span class="menu">⏰ 觸發條件</span>：剛好 <b>2 筆</b></li>
+      </ol>
+      <div class="actions"><button class="btn copy" data-src="src-p4">📋 複製第 4 段</button></div>
+    </div>
+    <div class="card" style="font-size:clamp(15px,1.6vw,20px)"><b><code>saveSubmission_()</code> 的順序</b>
+      ① 🔒 排隊鎖：一次只處理一筆<br>
+      ② 📋 名冊裡有這個信箱嗎？<br>
+      ③ 🔍 用信箱找原本那一列（<code>findByEmail_</code>）<br>
+      ④ ✏️ 有就更新，沒有就新增一列<br>
+      ⑤ 📅 交給下一段同步日曆<br>
+      <small><code>installDemoTriggers()</code>：先拆舊門鈴再裝新的</small></div>
   </div>
 </section>
 
-<!-- F3 步驟2 選單建表單、名冊、觸發器 -->
-<section class="slide" data-min="15" data-notes="重新整理試算表才會看到選單。選單 1 會要授權（表單、試算表、日曆）。程式會自動建立「公開課練習日曆」。名冊一定要填自己的姓名和學校信箱，因為等一下表單是用登入的信箱辨識。選單 2 裝完，到 Apps Script 左邊「觸發條件」確認有 onNewLesson、onLessonChange 兩筆；重按選單 2 不會變四筆。">
-  <span class="tag adv">實作 3・步驟 2／6</span>
-  <h2>用選單建立表單、名冊、門鈴</h2>
-  <ol class="steps">
-    <li>回到試算表，按 <span class="menu">F5</span> 重新整理 → 上方出現 <span class="menu">公開課教學系統</span></li>
-    <li>選 <span class="menu">1. 建立資料表與兩份表單</span> → 照範例 1 的方法授權</li>
-    <li>打開 <span class="menu">教師名冊</span> 分頁，填<b>自己的姓名、學校信箱、職稱</b></li>
-    <li>選 <span class="menu">2. 安裝表單觸發器</span></li>
-    <li>到 Apps Script 左邊 <span class="menu">⏰ 觸發條件</span>：要剛好兩筆</li>
-  </ol>
+<!-- S5 第5段 同步日曆 + 新增測試 -->
+<section class="slide" data-notes="第 5 段：syncRow_ 建立或更新日曆活動。owned_ 不只看有沒有存活動 ID，而是真的去指定日曆裡找。只找「同一位老師」的活動，所以同一天其他老師的課不會被覆寫。貼完就是完整的新增流程：選單「查看兩份表單及網頁網址」→ 新增表單 → 用學校帳號填（姓名要和名冊一樣）→ 總表已同步 → 日曆。">
+  <span class="tag adv">實作 3・第 5 段／7　同步 Google 日曆</span>
+  <h2>貼完這段，填一筆看它進日曆</h2>
+  <div class="split" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>第 5 段貼在最下面，<span class="menu">💾</span></li>
+        <li>選單 <span class="menu">查看兩份表單及網頁網址</span> → 開<b>新增表單</b></li>
+        <li>用學校帳號填（姓名和名冊<b>一模一樣</b>，時間 09:40 格式）</li>
+        <li>總表「已同步」→ 日曆勾 <span class="menu">公開課練習日曆</span> 📅</li>
+      </ol>
+      <div class="actions"><button class="btn copy" data-src="src-p5">📋 複製第 5 段</button></div>
+    </div>
+    <div class="card" style="font-size:clamp(15px,1.6vw,20px)"><b>這段有 3 個函式</b>
+      <code>syncRow_()</code>：建立或更新日曆活動<br>
+      <code>owned_()</code>：真的去日曆裡找，確認活動還在<br>
+      <code>syncAllLessons()</code>：選單 3，全部重新同步一次
+      <div class="callout" style="font-size:.9em;margin-bottom:0">只找<b>同一位老師</b>的活動，同一天其他老師不會被覆寫。</div></div>
+  </div>
+  <div class="callout">沒出現？到 Apps Script 左邊 <span class="menu">執行項目</span> 看紅字：姓名不符、時間格式、日期不在學年度…</div>
 </section>
 
-<!-- F4 步驟3 新增一筆 -->
-<section class="slide" data-min="15" data-notes="選單「查看兩份表單及網頁網址」會跳出兩個表單網址。用學校帳號填新增表單：姓名要和名冊一模一樣，時間要填 HH:mm（例如 09:40），觀課人員至少兩位用「、」分隔。送出後總表的狀態要是「已同步」，再到 Google 日曆勾選「公開課練習日曆」看當天。">
-  <span class="tag adv">實作 3・步驟 3／6</span>
-  <h2>新增一筆公開課，看它進日曆</h2>
-  <ol class="steps">
-    <li>選單 <span class="menu">查看兩份表單及網頁網址</span>，打開<b>新增表單</b></li>
-    <li>姓名要和名冊<b>一模一樣</b>，時間填 <b>09:40</b> 這種格式，觀課人員兩位用「、」分隔</li>
-    <li>回 <span class="menu">公開課總表</span>：狀態「已同步」、有日曆活動 ID</li>
-    <li>打開 Google 日曆，勾 <span class="menu">公開課練習日曆</span>，找到那一天 📅</li>
-  </ol>
-  <div class="callout">沒出現？到 Apps Script 左邊 <span class="menu">執行項目</span> 看紅字：姓名不符、時間格式、日期不在學年度…都會寫在那裡。</div>
-</section>
-
-<!-- F5 步驟4 修改 -->
-<section class="slide" data-min="10" data-notes="用同一個學校帳號填修改表單（新日期、新時間）。驗證：總表還是同一列，日曆活動搬到新時間，舊日期沒有了。可以請隔壁老師選同一天，確認兩人各一筆。用別的信箱填修改表單會被擋，原資料不動。">
-  <span class="tag adv">實作 3・步驟 4／6</span>
+<!-- S5b 修改 -->
+<section class="slide" data-notes="用同一個學校帳號填修改表單（新日期、新時間）。驗證：總表還是同一列，日曆活動搬到新時間，舊日期沒有了。可以請隔壁老師選同一天，確認兩人各一筆。用別的信箱填修改表單會被擋，原資料不動。">
+  <span class="tag adv">實作 3・試試修改</span>
   <h2>改時間：同一列、同一筆活動</h2>
   <ol class="steps">
     <li>打開<b>修改表單</b>（一樣用自己的學校帳號），填新日期、新時間</li>
@@ -462,33 +600,68 @@ textarea.src{position:absolute;left:-9999px}
   <div class="callout warn">用別人的信箱填修改表單會被擋下，原資料不會被改，這是故意的保護。</div>
 </section>
 
-<!-- F6 步驟5 部署一覽表 -->
-<section class="slide" data-min="15" data-notes="部署設定：執行身分選「我」，誰可以存取選「csps.tyc.edu.tw 網域中的所有人」。打開網址會看到未填寫名單和一覽表；用個人帳號開會被拒絕。改了 HTML 要「管理部署作業 → 新版本」網址才會更新。">
-  <span class="tag adv">實作 3・步驟 5／6</span>
-  <h2>部署 HTML 公開課一覽表</h2>
-  <ol class="steps">
-    <li>Apps Script 右上角 <span class="menu">部署</span> → <span class="menu">新增部署作業</span> → <span class="menu">網頁應用程式</span></li>
-    <li>執行身分：<span class="menu">我</span>；存取：<span class="menu">csps.tyc.edu.tw 網域中的所有人</span></li>
-    <li>打開網址：看<b>尚未填寫的教師</b>、搜尋、重新整理</li>
-    <li>用個人帳號打開試試：應該被擋下 🔒</li>
-  </ol>
+<!-- S6 第6段 一覽表 -->
+<section class="slide" data-notes="第 6 段兩個檔：Code.gs 貼 doGet/dashboardData；新增 HTML 檔名 Dashboard 貼網頁。doGet 是網址的入口，會先檢查是不是學校信箱；dashboardData 整理一覽表和「尚未填寫」名單（名冊有、總表沒有）。網頁用 textContent 放資料，老師填的文字不會被當成程式執行。部署：執行身分「我」，存取「csps.tyc.edu.tw 網域中的所有人」。改 HTML 後要部署新版本。">
+  <span class="tag adv">實作 3・第 6 段／7　HTML 一覽表</span>
+  <h2>做一個全校看的公開課一覽表</h2>
+  <div class="split" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>第 6 段貼在 Code.gs 最下面</li>
+        <li><span class="menu">＋</span> → <span class="menu">HTML</span>，檔名 <b>Dashboard</b>，貼上網頁，<span class="menu">💾</span></li>
+        <li><span class="menu">部署</span> → <span class="menu">新增部署作業</span> → <span class="menu">網頁應用程式</span></li>
+        <li>執行身分 <span class="menu">我</span>；存取 <span class="menu">csps.tyc.edu.tw 網域中的所有人</span></li>
+        <li>打開網址：一覽表＋<b>尚未填寫的教師</b>。用個人帳號開會被擋 🔒</li>
+      </ol>
+      <div class="actions">
+        <button class="btn copy" data-src="src-p6">📋 複製第 6 段</button>
+        <button class="btn copy" data-src="src-full-html">📋 複製 Dashboard.html</button>
+      </div>
+    </div>
+    <div class="card" style="font-size:clamp(15px,1.6vw,20px)"><b>網頁怎麼拿到資料？</b>
+      <code>doGet()</code>：網址的入口，先檢查學校信箱<br>
+      <code>dashboardData()</code>：整理一覽表＋未填寫名單<br>
+      網頁用 <code>google.script.run</code> 跟它要資料
+      <div class="callout" style="font-size:.9em;margin-bottom:0">「未填寫」＝名冊裡有、總表裡沒有的老師。</div></div>
+  </div>
 </section>
 
-<!-- F7 步驟6 通知 -->
-<section class="slide" data-min="15" data-notes="選單 4 建立通知佇列，三類：未填寫、資料修正、資料確認。練習時只勾自己那一列，不要按「5. 勾選全部」。選單 6 寄送後，看自己的信箱和寄件備份，佇列的寄送時間會填上；再按一次也不會重寄。">
-  <span class="tag adv">實作 3・步驟 6／6</span>
-  <h2>三類通知：先勾選，再寄送</h2>
-  <ol class="steps">
-    <li>選單 <span class="menu">4. 建立三類通知佇列</span> → 看「通知佇列」分頁</li>
-    <li><b>只勾自己那一列</b>（練習時不要按「勾選全部」）</li>
-    <li>選單 <span class="menu">6. 寄送已勾選通知</span> → 看自己的信箱</li>
-    <li>佇列出現寄送時間；再按一次也<b>不會重寄</b></li>
-  </ol>
-  <div class="callout">表單送出會<b>自動排日曆</b>，但<b>不會自動寄信</b>：寄信永遠是承辦人勾選後才寄。</div>
+<!-- S7 第7段 通知 -->
+<section class="slide" data-notes="第 7 段：buildNoticeQueue 依三類建佇列；rosterName_ 用姓名找信箱，同名就略過不猜；sendSelectedNotices 只寄打勾、而且還沒有寄送時間的，所以按兩次也不會重寄。練習時只勾自己。">
+  <span class="tag adv">實作 3・第 7 段／7　三類通知</span>
+  <h2>先勾選，再寄送，不會重寄</h2>
+  <div class="split" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>第 7 段貼在最下面，<span class="menu">💾</span></li>
+        <li>選單 <span class="menu">4. 建立三類通知佇列</span></li>
+        <li><b>只勾自己那一列</b> → 選單 <span class="menu">6. 寄送已勾選通知</span></li>
+        <li>看自己的信箱；再按一次 6，不會重寄</li>
+      </ol>
+      <div class="actions"><button class="btn copy" data-src="src-p7">📋 複製第 7 段</button></div>
+    </div>
+    <div class="card" style="font-size:clamp(15px,1.6vw,20px)"><b>三類通知</b>
+      📝 <b>未填寫</b>：附新增表單＋一覽表<br>
+      🛠️ <b>資料修正</b>：附修改表單<br>
+      ✅ <b>資料確認</b>：請老師核對自己的資料<br>
+      <small><code>sendSelectedNotices()</code>：只寄「有打勾、還沒寄過」的</small></div>
+  </div>
+  <div class="callout">🎉 七段全部貼完，就是一套完整的公開課系統。表單送出<b>自動排日曆</b>，寄信<b>由承辦人勾選</b>才寄。</div>
+</section>
+
+<!-- S8 卡住了 -->
+<section class="slide" data-notes="給落後或貼錯的老師：直接複製整份 Code.gs 覆蓋，結果和七段貼完一樣。">
+  <span class="tag adv">實作 3・救援包</span>
+  <h2>卡住了？一次複製整份</h2>
+  <p class="big">七段合起來就是這整份。貼錯、漏貼，直接<b>全選刪掉、貼上整份</b>就好。</p>
+  <div class="actions">
+    <button class="btn copy" data-src="src-full-gs">📋 複製完整 Code.gs</button>
+    <button class="btn copy" data-src="src-full-html">📋 複製 Dashboard.html</button>
+  </div>
 </section>
 
 <!-- 18 講師示範 介紹 -->
-<section class="slide" data-min="10" data-notes="這一段學員不用操作，只看。重點是讓老師知道：今天手動複製貼上的東西，進階之後可以放在自己電腦，用一個指令推上去；也可以請 AI 直接操作瀏覽器幫忙測。示範的是更完整的公開課系統：兩份表單（新增、修改）、教師名冊、HTML 一覽表、三類通知。">
+<section class="slide" data-notes="這一段學員不用操作，只看。重點是讓老師知道：今天手動複製貼上的東西，進階之後可以放在自己電腦，用一個指令推上去；也可以請 AI 直接操作瀏覽器幫忙測。示範的是更完整的公開課系統：兩份表單（新增、修改）、教師名冊、HTML 一覽表、三類通知。">
   <span class="tag adv">講師示範（學員看就好）</span>
   <h1>同一套系統，<br>一鍵佈建</h1>
   <div class="split">
@@ -499,7 +672,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 19 講師示範 clasp -->
-<section class="slide" data-min="15" data-notes="課前先裝好 Node.js、開好 Apps Script API（script.google.com/home/usersettings），並先完整跑過一次。現場示範：雙擊 setup 檔 → 登入 → 自動建試算表＋推程式 → 試算表出現「公開課教學系統」選單 → 選單 1 建立資料表與兩份表單（自動建立練習日曆）→ 名冊填講師自己 → 選單 2 安裝觸發器 → npm run deploy 部署一覽表。之後改程式只要 npm run push。">
+<section class="slide" data-notes="課前先裝好 Node.js、開好 Apps Script API（script.google.com/home/usersettings），並先完整跑過一次。現場示範：雙擊 setup 檔 → 登入 → 自動建試算表＋推程式 → 試算表出現「公開課教學系統」選單 → 選單 1 建立資料表與兩份表單（自動建立練習日曆）→ 名冊填講師自己 → 選單 2 安裝觸發器 → npm run deploy 部署一覽表。之後改程式只要 npm run push。">
   <span class="tag adv">講師示範①　clasp 一鍵佈建</span>
   <h2>一個指令，把整套系統推上 Google</h2>
   <div class="split" style="grid-template-columns:1.25fr 1fr">
@@ -523,7 +696,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 20 講師示範 Claude 操作瀏覽器 -->
-<section class="slide" data-min="15" data-notes="在 Chrome 開 Claude 側邊欄，依序貼上提示詞（把底線換成實際網址）。Claude 在講師自己的瀏覽器操作，送出表單前會先詢問。表單收集的是登入者 Email，所以填報用的姓名要和名冊裡講師那一列一樣，否則程式會擋下（姓名與教師名冊不符）——這也可以當成故障演練。">
+<section class="slide" data-notes="在 Chrome 開 Claude 側邊欄，依序貼上提示詞（把底線換成實際網址）。Claude 在講師自己的瀏覽器操作，送出表單前會先詢問。表單收集的是登入者 Email，所以填報用的姓名要和名冊裡講師那一列一樣，否則程式會擋下（姓名與教師名冊不符）——這也可以當成故障演練。">
   <span class="tag adv">講師示範②　Claude 幫你操作瀏覽器</span>
   <h2>請 Claude 幫你新增、填表、驗收</h2>
   <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
@@ -535,7 +708,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 21 講師示範 故障演練 -->
-<section class="slide" data-min="10" data-notes="挑兩三個情境現場演：例如用不同 Email 送修改表單（會被擋、原資料不動）、姓名和名冊不符、總表顯示已同步但日曆沒勾選。強調：看到問題先找證據（執行項目、日曆勾選、部署版本），不要直接放寬檢查。">
+<section class="slide" data-notes="挑兩三個情境現場演：例如用不同 Email 送修改表單（會被擋、原資料不動）、姓名和名冊不符、總表顯示已同步但日曆沒勾選。強調：看到問題先找證據（執行項目、日曆勾選、部署版本），不要直接放寬檢查。">
   <span class="tag adv">講師示範③　故障演練</span>
   <h2>出問題時，先找證據</h2>
   <table>
@@ -550,7 +723,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 22 結尾 -->
-<section class="slide" data-min="0" data-notes="收尾：請老師說一個回去想自動化的工作。">
+<section class="slide" data-notes="收尾：請老師說一個回去想自動化的工作。">
   <span class="tag">今天學到</span>
   <h1>三件事帶回去</h1>
   <div class="row">
@@ -562,13 +735,24 @@ textarea.src{position:absolute;left:-9999px}
 
 </main>
 <div id="notes"></div>
+<div id="race" aria-hidden="true">
+  <div class="lane"></div>
+  <span class="runner" style="--d:0s;bottom:6px">🦖</span>
+  <span class="runner" style="--d:.12s;bottom:26px">🐰</span>
+  <span class="runner" style="--d:.24s;bottom:4px">🐥</span>
+  <span class="runner" style="--d:.36s;bottom:24px">🐻</span>
+  <span class="home">🏠</span>
+  <span class="done">🎉 時間到！</span>
+</div>
 <div class="foot">
   <button id="prev">◀ 上一頁</button>
   <span id="count"></span>
   <button id="next">下一頁 ▶</button>
   <span class="grow"></span>
-  <span id="timer">⏱ --</span>
+  <label class="tmin">⏱ <input id="tmin" type="number" min="1" max="180" value="5" aria-label="倒數幾分鐘"> 分</label>
+  <span id="timer">05:00</span>
   <button id="tbtn">開始計時</button>
+  <button id="treset">歸零</button>
   <button id="nbtn">講師備註 (N)</button>
   <button id="fbtn">全螢幕 (F)</button>
 </div>
@@ -957,6 +1141,278 @@ function fixPhone_(v) {
   if (/^9\d{8}$/.test(p)) p = '0' + p;
   return p;
 }
+</textarea>
+<textarea class="src" id="src-p0" readonly>// 暖身：我的第一個選單
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('我的第一個選單')      // 選單的名字
+    .addItem('打招呼', 'sayHello')    // 選項文字, 要執行的函式名稱
+    .addToUi();                       // 放到試算表上方
+}
+
+function sayHello() {
+  SpreadsheetApp.getUi().alert('哈囉！這是我自己做的選單 🎉');
+}
+</textarea>
+<textarea class="src" id="src-p0ans" readonly>function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('我的第一個選單')
+    .addItem('打招呼', 'sayHello')
+    .addItem('現在幾點', 'showTime')   // ← 新加的一行
+    .addToUi();
+}
+
+function sayHello() {
+  SpreadsheetApp.getUi().alert('哈囉！這是我自己做的選單 🎉');
+}
+
+// ← 新加的函式：名字要和上面 addItem 的第二個值一樣
+function showTime() {
+  SpreadsheetApp.getUi().alert('現在時間：' + new Date().toLocaleString('zh-TW'));
+}
+</textarea>
+<textarea class="src" id="src-p1" readonly>
+/**
+ * 公開課教學版：請在「測試用」Google 試算表的擴充功能 &gt; Apps Script 貼上。
+ * 這份程式不讀取或修改正式 115 學年度資料。
+ * 時區：appsscript.json 已設為 Asia/Taipei。
+ *
+ * 【修正紀錄（工作坊版）】
+ *  1. 開始／結束時間以文字寫入總表，避免試算表自動轉成時間值，導致同步時「時間請填 HH:mm」錯誤。
+ *  2. time_() 也接受試算表的時間值，舊資料一樣能同步。
+ *  3. calendarId 未設定時，自動建立／沿用「公開課練習日曆」，講師不用先手動複製日曆 ID。
+ */
+const CFG = {
+  year: 115,
+  domain: 'csps.tyc.edu.tw',
+  calendarId: '',   // 留白＝自動建立「公開課練習日曆」；要用指定日曆再填日曆 ID
+  master: '公開課總表', roster: '教師名冊', notices: '通知佇列',
+  tz: 'Asia/Taipei'
+};
+const HEAD = ['學年度','姓名','電子郵件','職稱','日期','開始時間','結束時間','授課班級','地點','觀課人員','狀態','日曆活動ID','更新時間'];
+const NOTICE_HEAD = ['勾選寄送','類型','姓名','電子郵件','主旨','內容','寄送時間','結果'];
+const Q = {name:'姓名', role:'職稱', date:'公開課日期', start:'開始時間（HH:mm）', end:'結束時間（HH:mm）',
+  klass:'授課班級', place:'地點', observers:'觀課人員（以、分隔）'};
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('公開課教學系統')
+    .addItem('1. 建立資料表與兩份表單', 'setupDemo')
+    .addItem('2. 安裝表單觸發器', 'installDemoTriggers')
+    .addItem('3. 同步全部課程到日曆', 'syncAllLessons')
+    .addItem('4. 建立三類通知佇列', 'buildNoticeQueue')
+    .addItem('5. 勾選全部通知', 'selectAllNotices')
+    .addItem('6. 寄送已勾選通知', 'sendSelectedNotices')
+    .addItem('查看兩份表單及網頁網址', 'showDemoLinks')
+    .addToUi();
+}
+function showDemoLinks(){
+  const p=PropertiesService.getDocumentProperties();
+  SpreadsheetApp.getUi().alert('新增表單：'+(p.getProperty('NEW_FORM_URL')||'尚未建立')+
+    '\n修改表單：'+(p.getProperty('CHANGE_FORM_URL')||'尚未建立')+
+    '\n儀表板：'+(ScriptApp.getService().getUrl()||'尚未部署'));
+}
+</textarea>
+<textarea class="src" id="src-p2" readonly>
+// ═══ 第 2 段：建立資料表、兩份表單、測試日曆 ═══
+function sheet_(name, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let s = ss.getSheetByName(name);
+  if (!s) s = ss.insertSheet(name);
+  if (s.getLastRow() === 0) s.appendRow(headers);
+  return s;
+}
+function setupDemo() {
+  sheet_(CFG.master, HEAD); sheet_(CFG.roster, ['姓名','電子郵件','職稱']);
+  sheet_(CFG.notices, NOTICE_HEAD);
+  const props = PropertiesService.getDocumentProperties();
+  ['新增／補填公開課','修改公開課時間'].forEach((title, i) =&gt; {
+    const key = i ? 'CHANGE_FORM_ID' : 'NEW_FORM_ID';
+    if (props.getProperty(key)) return; // 重跑不會重建表單
+    const f = FormApp.create(CFG.year + '學年度' + title);
+    f.setDescription('請使用學校信箱登入；修改申請必須使用原填報信箱。');
+    f.setCollectEmail(true);
+    if (!i) {
+      f.addTextItem().setTitle(Q.name).setRequired(true);
+      f.addTextItem().setTitle(Q.role).setRequired(true);
+    }
+    f.addDateItem().setTitle(Q.date).setRequired(true);
+    [Q.start,Q.end,Q.klass,Q.place,Q.observers].forEach(x =&gt; f.addTextItem().setTitle(x).setRequired(true));
+    props.setProperty(key, f.getId());
+    props.setProperty(i ? 'CHANGE_FORM_URL' : 'NEW_FORM_URL', f.getPublishedUrl());
+  });
+  targetCalendar_(); // 順便建立／確認測試日曆
+  SpreadsheetApp.getUi().alert('資料表、兩份表單、測試日曆都已建立。\n下一步：先在「教師名冊」填入測試教師，再選「2. 安裝表單觸發器」。');
+}
+
+function targetCalendar_() {
+  let id=CFG.calendarId;
+  if(!id){
+    const p=PropertiesService.getDocumentProperties();
+    id=p.getProperty('DEMO_CALENDAR_ID');
+    if(!id||!CalendarApp.getCalendarById(id)){
+      id=CalendarApp.createCalendar('公開課練習日曆',{color:CalendarApp.Color.TEAL}).getId();
+      p.setProperty('DEMO_CALENDAR_ID',id);
+    }
+  }
+  const c=CalendarApp.getCalendarById(id);
+  if(!c)throw Error('無法存取指定日曆');
+  return c;
+}
+</textarea>
+<textarea class="src" id="src-p3" readonly>
+// ═══ 第 3 段：檢查表單資料 ═══
+function answers_(e) {
+  if (!e || !e.response) throw Error('只能由表單提交觸發');
+  const a = {};
+  e.response.getItemResponses().forEach(x =&gt; a[x.getItem().getTitle()] = x.getResponse());
+  const email = String(e.response.getRespondentEmail() || '').trim().toLowerCase();
+  if (!email.endsWith('@' + CFG.domain)) throw Error('須使用學校信箱');
+  const date = a[Q.date] instanceof Date ? a[Q.date] : new Date(a[Q.date]);
+  const day = Utilities.formatDate(date, CFG.tz, 'yyyy-MM-dd');
+  const start = time_(a[Q.start]), end = time_(a[Q.end]);
+  const begin = new Date(day+'T'+start+':00+08:00'), finish = new Date(day+'T'+end+':00+08:00');
+  const year = Number(day.slice(0,4)), month = Number(day.slice(5,7)), first = CFG.year+1911;
+  if (year &lt; first || year &gt; first+1 || (year === first &amp;&amp; month &lt; 8) || (year === first+1 &amp;&amp; month &gt; 7))
+    throw Error('日期不在 '+CFG.year+' 學年度');
+  if (finish &lt;= begin) throw Error('結束時間必須晚於開始時間');
+  const observers = String(a[Q.observers] || '').split(/[、,，;；]/).map(x=&gt;x.trim()).filter(Boolean);
+  if (observers.length &lt; 2) throw Error('觀課人員至少兩位，請用「、」分隔');
+  return {email, day, start, end, begin, finish, klass:String(a[Q.klass]||''),
+    place:String(a[Q.place]||''), observers:observers.join('、'), name:String(a[Q.name]||''), role:String(a[Q.role]||'')};
+}
+function time_(v) {
+  if (v instanceof Date) v = Utilities.formatDate(v, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'HH:mm');
+  const m = String(v||'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+  if (!m) throw Error('時間請填 HH:mm，例如 09:40');
+  return m[1].padStart(2,'0')+':'+m[2];
+}
+</textarea>
+<textarea class="src" id="src-p4" readonly>
+// ═══ 第 4 段：存進總表＋安裝門鈴 ═══
+function findByEmail_(s,email) {
+  if (s.getLastRow()&lt;2) return 0;
+  const data=s.getRange(2,1,s.getLastRow()-1,HEAD.length).getValues();
+  const i=data.findIndex(r=&gt;Number(r[0])===CFG.year &amp;&amp; String(r[2]).toLowerCase()===email);
+  return i&lt;0?0:i+2;
+}
+function rosterPerson_(email) {
+  const s=sheet_(CFG.roster,['姓名','電子郵件','職稱']);
+  if(s.getLastRow()&lt;2)return null;
+  const row=s.getRange(2,1,s.getLastRow()-1,3).getValues()
+    .find(r=&gt;String(r[1]).trim().toLowerCase()===email);
+  return row ? {name:String(row[0]),role:String(row[2])} : null;
+}
+
+function onNewLesson(e) { saveSubmission_(e,false); }
+function onLessonChange(e) { saveSubmission_(e,true); }
+function saveSubmission_(e,isChange) {
+  const lock=LockService.getDocumentLock(); lock.waitLock(30000);
+  try {
+    const v=answers_(e), s=sheet_(CFG.master,HEAD), old=findByEmail_(s,v.email);
+    const person=rosterPerson_(v.email);
+    if (!person) throw Error('教師名冊找不到此 Email，交由承辦人核對');
+    if (isChange &amp;&amp; !old) throw Error('修改信箱與原填報信箱不符，未更動總表');
+    if (!isChange &amp;&amp; v.name.trim()!==person.name.trim()) throw Error('姓名與教師名冊不符');
+    const id=old?String(s.getRange(old,12).getValue()||''):'';
+    const row=[CFG.year,person.name,v.email,person.role,v.day,v.start,v.end,v.klass,v.place,v.observers,'待同步',id,new Date()];
+    const n=old||s.getLastRow()+1;
+    s.getRange(n,6,1,2).setNumberFormat('@'); // 時間當文字存，不讓試算表自動轉換
+    s.getRange(n,1,1,HEAD.length).setValues([row]);
+    syncRow_(s,n);
+  } finally { lock.releaseLock(); }
+}
+
+function installDemoTriggers() {
+  const props = PropertiesService.getDocumentProperties();
+  const ids = [props.getProperty('NEW_FORM_ID'), props.getProperty('CHANGE_FORM_ID')];
+  if (ids.some(x =&gt; !x)) throw Error('請先執行 setupDemo');
+  const handlers = ['onNewLesson','onLessonChange'];
+  ScriptApp.getProjectTriggers().filter(t =&gt; handlers.includes(t.getHandlerFunction())).forEach(ScriptApp.deleteTrigger);
+  ids.forEach((id,i) =&gt; ScriptApp.newTrigger(handlers[i]).forForm(FormApp.openById(id)).onFormSubmit().create());
+}
+</textarea>
+<textarea class="src" id="src-p5" readonly>
+// ═══ 第 5 段：同步到 Google 日曆 ═══
+function owned_(cal,event) {
+  if(!event)return false;
+  const a=new Date(event.getStartTime().getTime()-60000), b=new Date(event.getEndTime().getTime()+60000);
+  return cal.getEvents(a,b).some(x=&gt;x.getId()===event.getId());
+}
+function syncRow_(s,n) {
+  const r=s.getRange(n,1,1,HEAD.length).getValues()[0];
+  const day=r[4] instanceof Date?Utilities.formatDate(r[4],CFG.tz,'yyyy-MM-dd'):String(r[4]).replaceAll('/','-');
+  const cal=targetCalendar_(), start=new Date(day+'T'+time_(r[5])+':00+08:00');
+  const end=new Date(day+'T'+time_(r[6])+':00+08:00');
+  const name=String(r[1]), id=String(r[11]||'');
+  let ev=id?cal.getEventById(id):null;
+  if(ev &amp;&amp; (!owned_(cal,ev)||ev.getTitle()!==name))ev=null;
+  // 只在同時段搜尋「同一教師」；同一天別的教師不會被覆寫。
+  if(!ev)ev=cal.getEvents(new Date(start.getTime()-60000),new Date(end.getTime()+60000))
+    .find(x=&gt;x.getTitle()===name &amp;&amp; x.getStartTime().getTime()===start.getTime())||null;
+  const description='授課班級：'+r[7]+'\n觀課人員：'+r[9];
+  if(ev){ev.setTime(start,end);ev.setLocation(String(r[8]));ev.setDescription(description);}
+  else ev=cal.createEvent(name,start,end,{location:String(r[8]),description});
+  s.getRange(n,11,1,3).setValues([['已同步',ev.getId(),new Date()]]);
+}
+function syncAllLessons() {
+  const s=sheet_(CFG.master,HEAD), failures=[];
+  for(let n=2;n&lt;=s.getLastRow();n++){
+    try{syncRow_(s,n);}catch(err){s.getRange(n,11).setValue('待確認：'+err.message);failures.push(n);}
+  }
+  SpreadsheetApp.getUi().alert('同步完成；待確認資料列：'+(failures.join('、')||'無'));
+}
+</textarea>
+<textarea class="src" id="src-p6" readonly>
+// ═══ 第 6 段：HTML 一覽表的資料 ═══
+function doGet() {
+  const email=Session.getActiveUser().getEmail().toLowerCase();
+  if(!email.endsWith('@'+CFG.domain))return HtmlService.createHtmlOutput('請以學校信箱登入查看。');
+  return HtmlService.createTemplateFromFile('Dashboard').evaluate().setTitle(CFG.year+'學年度公開課一覽');
+}
+function dashboardData() {
+  const viewer=Session.getActiveUser().getEmail().toLowerCase();
+  if(!viewer.endsWith('@'+CFG.domain))throw Error('請使用學校信箱登入');
+  const s=sheet_(CFG.master,HEAD), roster=sheet_(CFG.roster,['姓名','電子郵件','職稱']);
+  const rows=s.getLastRow()&lt;2?[]:s.getRange(2,1,s.getLastRow()-1,HEAD.length).getValues()
+    .filter(r=&gt;Number(r[0])===CFG.year).map(r=&gt;({name:r[1],role:r[3],day:dateText_(r[4]),
+      time:timeText_(r[5])+'–'+timeText_(r[6]),klass:r[7],place:r[8],observers:r[9],status:r[10]}));
+  const filled=new Set(s.getLastRow()&lt;2?[]:s.getRange(2,3,s.getLastRow()-1,1).getValues().map(r=&gt;String(r[0]).toLowerCase()));
+  const missing=roster.getLastRow()&lt;2?[]:roster.getRange(2,1,roster.getLastRow()-1,3).getValues()
+    .filter(r=&gt;r[1]&amp;&amp;!filled.has(String(r[1]).toLowerCase())).map(r=&gt;({name:r[0],role:r[2]}));
+  const p=PropertiesService.getDocumentProperties();
+  return {year:CFG.year,rows,missing,newUrl:p.getProperty('NEW_FORM_URL')||'',changeUrl:p.getProperty('CHANGE_FORM_URL')||''};
+}
+function timeText_(v){try{return time_(v);}catch(err){return String(v||'');}}
+function dateText_(v){return v instanceof Date?Utilities.formatDate(v,CFG.tz,'yyyy/MM/dd'):String(v).replaceAll('-','/');}
+</textarea>
+<textarea class="src" id="src-p7" readonly>
+// ═══ 第 7 段：三類通知 ═══
+function buildNoticeQueue() {
+  const data=dashboardData(), s=sheet_(CFG.notices,NOTICE_HEAD);
+  if(s.getLastRow()&gt;1)s.getRange(2,1,s.getLastRow()-1,NOTICE_HEAD.length).clearContent();
+  const p=PropertiesService.getDocumentProperties();
+  const newUrl=p.getProperty('NEW_FORM_URL')||'',changeUrl=p.getProperty('CHANGE_FORM_URL')||'';
+  const dashboard=ScriptApp.getService().getUrl()||'請填儀表板網址';
+  const out=[];
+  data.missing.forEach(x=&gt;{const person=rosterName_(x.name);if(person)out.push([false,'未填寫',x.name,person,'【公開課】請填報公開課資料',x.name+'老師您好：請填報公開課時間：'+newUrl+'\n公開課一覽：'+dashboard+'\n請使用學校信箱查看。','','']);});
+  data.rows.forEach(x=&gt;{const person=rosterName_(x.name);if(!person)return;
+    const correction=String(x.status).includes('待確認')||String(x.status).includes('待補');
+    const kind=correction?'資料修正':'資料確認';
+    const body=x.name+'老師您好：您的公開課資料為 '+x.day+' '+x.time+'，地點 '+x.place+'，觀課人員 '+x.observers+'。\n請以學校信箱查看：'+dashboard+'\n如需修改：'+changeUrl;
+    out.push([false,kind,x.name,person,'【公開課】'+kind,body,'','']);
+  });
+  if(out.length){s.getRange(2,1,out.length,NOTICE_HEAD.length).setValues(out);s.getRange(2,1,out.length,1).insertCheckboxes();}
+}
+function rosterName_(name){const s=sheet_(CFG.roster,['姓名','電子郵件','職稱']);if(s.getLastRow()&lt;2)return '';
+  const found=s.getRange(2,1,s.getLastRow()-1,3).getValues().filter(r=&gt;String(r[0])===String(name));
+  return found.length===1?String(found[0][1]):'';}
+function selectAllNotices(){const s=sheet_(CFG.notices,NOTICE_HEAD);if(s.getLastRow()&gt;1)s.getRange(2,1,s.getLastRow()-1,1).setValue(true);}
+function sendSelectedNotices(){const s=sheet_(CFG.notices,NOTICE_HEAD), lock=LockService.getDocumentLock();lock.waitLock(30000);
+  try{for(let n=2;n&lt;=s.getLastRow();n++){const r=s.getRange(n,1,1,NOTICE_HEAD.length).getValues()[0];
+    if(r[0]!==true||r[6])continue; // 已寄送者不重寄
+    try{MailApp.sendEmail(String(r[3]),String(r[4]),String(r[5]));s.getRange(n,7,1,2).setValues([[new Date(),'已寄送']]);}
+    catch(err){s.getRange(n,8).setValue('失敗：'+err.message);}
+  }}finally{lock.releaseLock();}}
 </textarea>
 <textarea class="src" id="src-full-gs" readonly>/**
  * 公開課教學版：請在「測試用」Google 試算表的擴充功能 &gt; Apps Script 貼上。
@@ -1492,7 +1948,7 @@ function at_(date, hhmm) {
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),slides.length-1);
   var $=function(id){return document.getElementById(id)};
-  var left=0,tick=null;
+  var total=0,left=0,tick=null,raceOn=false;
   function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
   function stopT(){clearInterval(tick);tick=null;$('tbtn').textContent='開始計時'}
   function show(n){
@@ -1501,22 +1957,38 @@ function at_(date, hhmm) {
     $('count').textContent=(i+1)+' / '+slides.length;
     $('prog').style.width=((i+1)/slides.length*100)+'%';
     $('notes').textContent='講師備註｜'+(slides[i].dataset.notes||'');
-    stopT();left=(+slides[i].dataset.min||0)*60;$('timer').textContent='⏱ '+fmt(left);
     $('stage').scrollTop=0;
     try{history.replaceState(null,'','#'+(i+1))}catch(e){}
   }
   $('prev').onclick=function(){show(i-1)};
   $('next').onclick=function(){show(i+1)};
+  // 倒數計時＋小動物賽跑：越接近時間到，跑跳越快；時間到跑回家
+  var race=$('race'),runners=[].slice.call(race.querySelectorAll('.runner'));
+  function readMin(){var m=Math.max(1,Math.min(180,parseInt($('tmin').value)||1));$('tmin').value=m;return m*60}
+  function drawRace(){
+    var p=total?1-left/total:0,w=race.clientWidth-90;
+    runners.forEach(function(r,k){
+      r.style.left=Math.max(0,Math.round(p*w)-k*16)+'px';
+      r.style.setProperty('--spd',(Math.max(.16,.9-.74*p)).toFixed(2)+'s');
+    });
+    $('timer').textContent=fmt(left);
+  }
+  function chime(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[523,659,784,1047].forEach(function(f,k){var o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.18,a.currentTime+k*.15);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+k*.15+.4);o.start(a.currentTime+k*.15);o.stop(a.currentTime+k*.15+.45)})}catch(e){}}
+  function finish(){stopT();left=0;drawRace();runners.forEach(function(r,k){r.style.left=(race.clientWidth-90-k*14)+'px'});race.classList.add('finish');$('tbtn').textContent='開始計時';chime()}
   $('tbtn').onclick=function(){
-    if(tick){stopT();return}
-    $('tbtn').textContent='暫停';
-    tick=setInterval(function(){left=Math.max(0,left-1);$('timer').textContent='⏱ '+fmt(left);if(!left)stopT()},1000);
+    if(tick){stopT();race.classList.add('paused');$('tbtn').textContent='繼續';return}
+    if(!raceOn||left<=0){total=readMin();left=total;raceOn=true;race.classList.remove('finish')}
+    race.classList.add('show');race.classList.remove('paused');$('tbtn').textContent='暫停';drawRace();
+    tick=setInterval(function(){left-=1;if(left<=0){finish();return}drawRace()},1000);
   };
+  $('treset').onclick=function(){stopT();raceOn=false;total=0;left=readMin();race.classList.remove('show','finish','paused');runners.forEach(function(r){r.style.left='0px'});$('timer').textContent=fmt(left);$('tbtn').textContent='開始計時'};
+  $('tmin').addEventListener('change',function(){if(!tick){raceOn=false;left=readMin();$('timer').textContent=fmt(left)}});
+  window.addEventListener('resize',function(){if(raceOn)drawRace()});
   function notes(){$('notes').classList.toggle('show')}
   function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
   $('nbtn').onclick=notes;$('fbtn').onclick=full;
   document.addEventListener('keydown',function(e){
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
     if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
     if(e.key==='n'||e.key==='N')notes();
