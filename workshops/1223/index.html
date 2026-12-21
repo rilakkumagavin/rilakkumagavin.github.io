@@ -86,7 +86,7 @@ textarea.src{position:absolute;left:-9999px}
 <section class="slide" data-min="5" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
   <span class="tag">12 / 23　開場</span>
   <h1>讓 Google 表單<br>自己幫你整理報名</h1>
-  <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：自動產生報名表單　範例 2：作業上傳自動命名</p>
+  <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：報名表單 → 補資料 → 錄取公告 → 寄通知<br>範例 2：作業上傳自動命名</p>
   <div class="row">
     <div class="card"><div class="ico">🎯</div><b>今天做出來</b>家長一填表，系統就自動檢查、寫好通知草稿</div>
     <div class="card"><div class="ico">🛡️</div><b>安全規則</b>只用假資料，<br>不會寄信給任何人</div>
@@ -123,7 +123,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 4 流程 -->
-<section class="slide" data-min="15" data-notes="先讓老師猜，再點卡片揭曉。重點：電腦負責檢查和寫草稿，最後一定是人來確認。">
+<section class="slide" data-min="10" data-notes="先讓老師猜，再點卡片揭曉。重點：電腦負責檢查和寫草稿，最後一定是人來確認。">
   <span class="tag">先想清楚流程</span>
   <h2>報名資料會走這 5 步</h2>
   <ol class="flow">
@@ -241,7 +241,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 10 故意填錯 -->
-<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。也可以執行 addTestData 一次送出 8 筆模擬資料：藏了漏填手機、改報營隊、手機開頭 0 不見、沒選營隊、漏填信箱、手機位數不對，請老師在通知預覽找出來。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
+<section class="slide" data-min="10" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。也可以執行 addTestData 一次送出 8 筆模擬資料：藏了漏填手機、改報營隊、手機開頭 0 不見、沒選營隊、漏填信箱、手機位數不對，請老師在通知預覽找出來。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
   <span class="tag">驗收</span>
   <h2>故意填錯，看它會不會出包</h2>
   <p class="big">按按鈕模擬家長填表，<b>先猜結果，再看表格</b>。</p>
@@ -254,11 +254,11 @@ textarea.src{position:absolute;left:-9999px}
   </div>
   <div id="simMsg"></div>
   <table><thead><tr><th>報名編號</th><th>報名時間</th><th>學生姓名</th><th>營隊名稱</th><th>家長手機</th><th>家長信箱</th><th>狀態</th></tr></thead><tbody id="simBody"><tr><td colspan="7" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr></tbody></table>
-  <div class="callout">換你：在自己的表單<b>真的漏填一次</b>，再看「通知預覽」怎麼寫。<br>🧪 想一次來很多筆？回 Apps Script，上方選 <span class="menu">addTestData</span> → <span class="menu">▶ 執行</span>，自動送出 9 筆模擬報名（裡面藏了錯誤，找找看！）</div>
+  <div class="callout">換你：在自己的表單<b>真的漏填一次</b>，再看「通知預覽」怎麼寫。<br>🧪 想一次來很多筆？回 Apps Script，上方選 <span class="menu">addTestData</span> → <span class="menu">▶ 執行</span>，自動送出 10 筆模擬報名（裡面藏了錯誤，找找看！）</div>
 </section>
 
 <!-- 11 門鈴 -->
-<section class="slide" data-min="10" data-notes="帶老師回到 Apps Script，點左邊鬧鐘圖示「觸發條件」，會看到一條 handleFormSubmit／提交表單時。這就是程式裝好的門鈴。">
+<section class="slide" data-min="5" data-notes="帶老師回到 Apps Script，點左邊鬧鐘圖示「觸發條件」，會看到一條 handleFormSubmit／提交表單時。這就是程式裝好的門鈴。">
   <span class="tag">為什麼它會自己跑？</span>
   <h2>去看看那個「門鈴」</h2>
   <ol class="steps">
@@ -267,6 +267,45 @@ textarea.src{position:absolute;left:-9999px}
     <li>這就是門鈴：家長一送出，小幫手就開始整理</li>
   </ol>
   <div class="callout">🔔 你沒有手動設定，<b>是程式自己裝好的</b>。這就是 Apps Script 的威力。</div>
+</section>
+
+<!-- 11a 延伸：整理資料、補電話 -->
+<section class="slide" data-min="10" data-notes="先貼上新版程式，執行一次 setupWorkshop（會多要「寄信」的權限，照樣允許），它會補建「設定」「資料補正」等分頁。重點：李小華第一次漏填手機，家長重填後系統自動合併、補上電話；還補不到的，老師在「資料補正」的橘色欄位填上，名單就會自己更新。原始表單回應完全不動。">
+  <span class="tag">範例 1 延伸①　整理資料</span>
+  <h2>缺電話？讓小幫手幫你補</h2>
+  <div class="split">
+    <div class="card"><div class="ico">🔗</div><b>自動補：家長重填一次</b>同一個姓名＋同一個信箱＝同一人<br>新填的電話會自動合併進去<small><br>李小華：第 1 次沒電話 → 第 2 次補上 ✅</small></div>
+    <div class="card" style="border-color:var(--orange)"><div class="ico">✍️</div><b>手動補：老師打電話問到了</b>打開「資料補正」分頁<br>在 <span class="menu" style="background:#fff0da">補上手機</span> 欄位填好<small><br>一填完，名單就自動更新（第二個門鈴）</small></div>
+  </div>
+  <div class="callout">🛡️ 家長填的<b>原始資料一個字都不改</b>，補正另外記一張表，之後查得到是誰補的。</div>
+</section>
+
+<!-- 11b 延伸：錄取、公告 -->
+<section class="slide" data-min="10" data-notes="名額在「設定」分頁改。規則很單純：資料齊全的人，照報名編號（先報先錄）排，名額內正取，超過的排備取順位；資料還缺的人先暫緩、寄補件通知。公告用遮蔽姓名，可以直接貼到學校網站。">
+  <span class="tag">範例 1 延伸②　錄取與公告</span>
+  <h2>一鍵排出正取、備取、公告</h2>
+  <ol class="steps">
+    <li>打開「設定」分頁，填每一營的 <b>名額</b></li>
+    <li>回 Apps Script，選 <span class="menu">runAdmission</span> → <span class="menu">▶ 執行</span></li>
+    <li>看三張新表：<span class="menu">錄取結果</span>　<span class="menu">錄取公告</span>　<span class="menu">通知佇列</span></li>
+  </ol>
+  <table><tr><th>營隊</th><th>結果</th><th>編號</th><th>姓名（公告用）</th></tr>
+    <tr><td>森林營</td><td class="ok">正取</td><td>A001</td><td>王○明</td></tr>
+    <tr><td>森林營</td><td class="ok">正取</td><td>A003</td><td>陳○美</td></tr>
+    <tr><td>森林營</td><td class="no">備取 1</td><td>A007</td><td>吳○宇</td></tr></table>
+  <div class="callout">規則：<b>資料齊全</b>的才排名次，<b>先報先錄</b>；資料還缺的先暫緩，改寄補件通知。</div>
+</section>
+
+<!-- 11c 延伸：寄通知 -->
+<section class="slide" data-min="10" data-notes="一定先看「通知佇列」再寄。測試模式預設打勾，所有信只寄到承辦人信箱，主旨會有 [測試]，內文第一行寫原本要寄給誰。正式使用才把「設定」的測試模式取消勾選。一次最多寄 20 封，避免超過 Gmail 每日額度。">
+  <span class="tag">範例 1 延伸③　發送通知</span>
+  <h2>先看信，再寄出</h2>
+  <ol class="steps">
+    <li>打開「通知佇列」：每一封信的收件人、主旨、內容都先排好了</li>
+    <li>確認沒問題，選 <span class="menu">sendNotices</span> → <span class="menu">▶ 執行</span></li>
+    <li>打開自己的 Gmail：收到一疊 <b>[測試]</b> 錄取、備取、補件通知 📬</li>
+  </ol>
+  <div class="callout warn">🧪 <b>測試模式</b>預設打勾：信全部寄到你自己的信箱，不會寄給家長。<br>正式使用時，才到「設定」把測試模式取消勾選。</div>
 </section>
 
 <!-- 12 帶回家 -->
@@ -289,7 +328,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 14 範例2 開專案貼兩檔 -->
-<section class="slide" data-min="15" data-notes="跟範例 1 一樣到 script.google.com 開新專案，名稱改成「作業上傳小幫手」。這次有兩個檔案：Code.gs 和 Index（HTML）。Index 檔名大寫 I，不用打 .html。">
+<section class="slide" data-min="10" data-notes="跟範例 1 一樣到 script.google.com 開新專案，名稱改成「作業上傳小幫手」。這次有兩個檔案：Code.gs 和 Index（HTML）。Index 檔名大寫 I，不用打 .html。">
   <span class="tag adv">範例專案 2・動手 1／3</span>
   <h2>開新專案，貼上兩個檔案</h2>
   <div class="split" style="grid-template-columns:1.3fr 1fr">
@@ -313,7 +352,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 15 範例2 執行與部署 -->
-<section class="slide" data-min="15" data-notes="這次授權會出現「查看、編輯、建立及刪除雲端硬碟檔案」，因為它要幫你存檔、建資料夾。這是自己的程式、自己的帳號，所以沒問題；但要提醒：別人寫的程式看到這種權限要小心。部署存取權先選「只有我自己」練習；真的給學生用時，改成「任何擁有 Google 帳戶的使用者」，檔案會存在老師自己的雲端硬碟。">
+<section class="slide" data-min="10" data-notes="這次授權會出現「查看、編輯、建立及刪除雲端硬碟檔案」，因為它要幫你存檔、建資料夾。這是自己的程式、自己的帳號，所以沒問題；但要提醒：別人寫的程式看到這種權限要小心。部署存取權先選「只有我自己」練習；真的給學生用時，改成「任何擁有 Google 帳戶的使用者」，檔案會存在老師自己的雲端硬碟。">
   <span class="tag adv">範例專案 2・動手 2／3</span>
   <h2>執行一次，再部署成上傳網頁</h2>
   <ol class="steps">
@@ -326,7 +365,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 16 範例2 上傳看命名 -->
-<section class="slide" data-min="15" data-notes="請老師用手機拍一張照片，或拿桌面上任一個檔案上傳。上傳完打開收件資料夾，看檔名；再打開繳交紀錄，看原本的檔名和新檔名。也可以故意不填座號，看它會不會擋下來。">
+<section class="slide" data-min="10" data-notes="請老師用手機拍一張照片，或拿桌面上任一個檔案上傳。上傳完打開收件資料夾，看檔名；再打開繳交紀錄，看原本的檔名和新檔名。也可以故意不填座號，看它會不會擋下來。">
   <span class="tag adv">範例專案 2・動手 3／3　見證威力</span>
   <h2>上傳一個檔案，看它自己改名</h2>
   <div class="split" style="grid-template-columns:1.2fr 1fr">
@@ -387,19 +426,31 @@ textarea.src{position:absolute;left:-9999px}
 
 <textarea class="src" id="src-gs" readonly>/**
  * 營隊報名小幫手（工作坊測試用）
- * 用法：上方選 setupWorkshop，按「▶ 執行」。
- * 想要模擬資料：再選 addTestData，按「▶ 執行」。
- * 它會自動幫你做出：① Google 報名表單 ② 回應試算表 ③ 自動檢查＋通知草稿
- * 安全：只用假資料，不寄信、不刪資料。
+ *
+ * 依序執行（上方選函式 → 按「▶ 執行」）：
+ *   1. setupWorkshop  自動做出：報名表單、回應試算表、門鈴
+ *   2. addTestData    送出 10 筆模擬報名（藏了錯誤）
+ *   3. rebuildPreview 整理資料：自動編號、合併重複、找出缺資料
+ *   4. runAdmission   依名額排出正取／備取，產生錄取公告和通知信
+ *   5. sendNotices    寄出通知（測試模式：全部只寄給你自己）
+ *
+ * 安全：測試模式預設開啟，信只會寄到你自己的信箱。
  */
 
 const OUT_NAME = '通知預覽';
+const FIX_NAME = '資料補正';
+const SET_NAME = '設定';
+const ADMIT_NAME = '錄取結果';
+const PUBLIC_NAME = '錄取公告';
+const QUEUE_NAME = '通知佇列';
+const CAMPS = ['星光營', '海洋營', '森林營'];
 
-/** 按一次就好：自動做出表單、試算表、門鈴 */
+/* ───────────── 1. 一鍵建立 ───────────── */
+
 function setupWorkshop() {
   const props = PropertiesService.getScriptProperties();
 
-  // 1. 試算表（已經做過就沿用）
+  // 試算表（已經做過就沿用）
   let ss = null;
   try { ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID_V3')); } catch (err) { ss = null; }
   if (!ss) {
@@ -407,14 +458,14 @@ function setupWorkshop() {
     props.setProperty('SHEET_ID_V3', ss.getId());
   }
 
-  // 2. Google 報名表單（已經做過就沿用）
+  // Google 報名表單（已經做過就沿用）
   let form = null;
   try { form = FormApp.openById(props.getProperty('FORM_ID_V3')); } catch (err) { form = null; }
   if (!form) {
     form = FormApp.create('🏕️ 寒假營隊報名（練習）');
     form.setDescription('工作坊練習用，請填假資料。');
     form.addTextItem().setTitle('學生姓名');
-    form.addMultipleChoiceItem().setTitle('營隊名稱').setChoiceValues(['星光營', '海洋營', '森林營']);
+    form.addMultipleChoiceItem().setTitle('營隊名稱').setChoiceValues(CAMPS);
     form.addTextItem().setTitle('家長手機').setHelpText('例如 0910000001');
     form.addTextItem().setTitle('家長電子信箱').setHelpText('例如 parent@example.com')
       .setValidation(FormApp.createTextValidation().requireTextIsEmail().setHelpText('請填寫正確的電子信箱').build());
@@ -425,21 +476,17 @@ function setupWorkshop() {
 
   // 刪掉沒用到的空白分頁（工作表1）
   ss.getSheets().forEach(s =&gt; {
-    if (!s.getFormUrl() &amp;&amp; s.getName() !== OUT_NAME &amp;&amp; s.getLastRow() === 0 &amp;&amp; ss.getSheets().length &gt; 1) ss.deleteSheet(s);
+    if (!s.getFormUrl() &amp;&amp; s.getLastRow() === 0 &amp;&amp; ss.getSheets().length &gt; 1) ss.deleteSheet(s);
   });
 
-  // 3. 預覽分頁
-  const out = ss.getSheetByName(OUT_NAME) || ss.insertSheet(OUT_NAME);
-  out.clear();
-  out.appendRow(['報名編號', '報名時間', '學生姓名', '營隊名稱', '家長手機', '家長電子信箱', '狀態', '通知草稿']);
-  out.getRange('A:F').setNumberFormat('@'); // 當文字存，手機開頭的 0 不會不見
-  out.setFrozenRows(1);
+  ensureSheets_(ss);
 
-  // 4. 裝門鈴：表單一送出，就執行 handleFormSubmit（先拆掉舊的，避免裝兩個）
+  // 裝門鈴：① 表單送出 ② 有人改「資料補正」→ 自動重新整理
   ScriptApp.getProjectTriggers()
-    .filter(t =&gt; t.getHandlerFunction() === 'handleFormSubmit')
+    .filter(t =&gt; ['handleFormSubmit', 'handleEdit'].indexOf(t.getHandlerFunction()) &gt;= 0)
     .forEach(t =&gt; ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('handleFormSubmit').forForm(form).onFormSubmit().create();
+  ScriptApp.newTrigger('handleEdit').forSpreadsheet(ss).onEdit().create();
 
   rebuildPreview();
 
@@ -449,10 +496,48 @@ function setupWorkshop() {
   Logger.log('③ 修改表單題目：' + form.getEditUrl());
 }
 
-/**
- * 一鍵加入模擬資料：上方選 addTestData，按「▶ 執行」。
- * 會透過表單送出 9 筆假報名，裡面故意藏了幾個錯誤，讓你練習驗收。
- */
+/** 建立需要的分頁（已經有的不會動） */
+function ensureSheets_(ss) {
+  const make = (name, head) =&gt; {
+    let s = ss.getSheetByName(name);
+    if (!s) {
+      s = ss.insertSheet(name);
+      s.appendRow(head);
+      s.setFrozenRows(1);
+      s.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#d7efe4');
+    }
+    return s;
+  };
+
+  const set = make(SET_NAME, ['項目', '值', '說明']);
+  if (set.getLastRow() === 1) {
+    const me = Session.getEffectiveUser().getEmail();
+    set.getRange(2, 1, 6, 3).setValues([
+      ['活動名稱', '寒假營隊（練習）', '會出現在公告和通知信'],
+      ['星光營名額', 3, '正取人數，超過的排備取'],
+      ['海洋營名額', 2, ''],
+      ['森林營名額', 2, ''],
+      ['測試模式', true, '打勾＝信只寄給「承辦人信箱」，不會寄給家長'],
+      ['承辦人信箱', me, '測試信會寄到這裡']
+    ]);
+    set.getRange('B6').insertCheckboxes().check();
+    set.setColumnWidth(1, 140).setColumnWidth(2, 220).setColumnWidth(3, 340);
+  }
+
+  const out = make(OUT_NAME, ['報名編號', '報名時間', '學生姓名', '營隊名稱', '家長手機', '家長電子信箱', '狀態', '通知草稿']);
+  out.getRange('A:F').setNumberFormat('@');
+
+  const fix = make(FIX_NAME, ['報名編號', '學生姓名', '缺少的資料', '補上手機', '補上信箱', '補上營隊', '補正狀態']);
+  fix.getRange('D:D').setNumberFormat('@'); // 手機開頭的 0 不會不見
+  fix.getRange(1, 4, 1, 3).setBackground('#fff0da');
+
+  make(ADMIT_NAME, ['營隊名稱', '錄取結果', '備取順位', '報名編號', '學生姓名', '家長手機', '家長電子信箱', '報名時間']);
+  make(PUBLIC_NAME, ['營隊名稱', '錄取結果', '報名編號', '學生姓名']);
+  make(QUEUE_NAME, ['報名編號', '類型', '收件人', '主旨', '內容', '寄送狀態', '寄出時間']);
+}
+
+/* ───────────── 2. 模擬資料 ───────────── */
+
 function addTestData() {
   const formId = PropertiesService.getScriptProperties().getProperty('FORM_ID_V3');
   if (!formId) throw new Error('請先執行一次 setupWorkshop');
@@ -471,7 +556,8 @@ function addTestData() {
     ['張小安', '', '0910000006', 'an@example.com'],           // 沒選營隊
     ['黃小芸', '海洋營', '0910000007', ''],                   // 漏填信箱
     ['吳小宇', '森林營', '0910000008', 'yu@example.com'],     // 正常
-    ['周小晴', '星光營', '09123', 'qing@example.com']        // 手機位數不對
+    ['周小晴', '星光營', '09123', 'qing@example.com'],        // 手機位數不對
+    ['李小華', '海洋營', '0910000002', 'hua@example.com']     // 家長重填，補上手機 → 自動合併
   ];
 
   Logger.log('開始送出模擬資料，表單：' + form.getTitle());
@@ -480,10 +566,9 @@ function addTestData() {
     titles.forEach((t, i) =&gt; {
       if (!row[i]) return;
       if (!items[t]) throw new Error('表單裡找不到「' + t + '」這一題，請確認題目名稱沒有改過');
-      const it = items[t];
       res.withItemResponse(t === '營隊名稱'
-        ? it.asMultipleChoiceItem().createResponse(row[i])
-        : it.asTextItem().createResponse(row[i]));
+        ? items[t].asMultipleChoiceItem().createResponse(row[i])
+        : items[t].asTextItem().createResponse(row[i]));
     });
     res.submit();
     Logger.log('第 ' + (n + 1) + ' 筆送出：' + (row[0] || '（沒填姓名）'));
@@ -492,76 +577,227 @@ function addTestData() {
 
   Utilities.sleep(3000); // 等資料寫進試算表
   rebuildPreview();
-  Logger.log('✅ 已加入 ' + fake.length + ' 筆模擬資料！打開試算表看「通知預覽」。');
+  Logger.log('✅ 已加入 ' + fake.length + ' 筆模擬資料！打開試算表看「通知預覽」和「資料補正」。');
 }
 
-/** 門鈴響了（有人送出表單）就會跑這裡 */
-function handleFormSubmit(e) {
-  rebuildPreview();
+/* ───────────── 3. 整理資料 ───────────── */
+
+/** 門鈴①：家長送出表單 */
+function handleFormSubmit(e) { rebuildPreview(); }
+
+/** 門鈴②：老師在「資料補正」填了東西 */
+function handleEdit(e) {
+  if (e &amp;&amp; e.range &amp;&amp; e.range.getSheet().getName() === FIX_NAME) rebuildPreview();
 }
 
-/** 找到這次的試算表 */
 function getSheet_() {
   const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID_V3');
-  return id ? SpreadsheetApp.openById(id) : null;
+  if (!id) throw new Error('請先執行一次 setupWorkshop');
+  return SpreadsheetApp.openById(id);
 }
 
-/** 每次都從表單回應重新整理一次：同一筆跑幾次，結果都一樣 */
-function rebuildPreview() {
-  const ss = getSheet_();
-  if (!ss) return;
-  const out = ss.getSheetByName(OUT_NAME);
+/**
+ * 從表單回應整理出名單（每次都重算，跑幾次結果都一樣）
+ * 規則：
+ *  - 報名編號照第一次報名的順序：A001、A002…
+ *  - 同一個學生姓名，而且「手機相同」或「信箱相同」＝同一個人
+ *  - 同一人再送一次：有填的欄位用新的，沒填的保留舊的（自動補齊）
+ *  - 老師在「資料補正」填的資料，最優先
+ */
+function getPeople_(ss) {
   const raw = ss.getSheets().filter(s =&gt; s.getFormUrl()).pop();
-  if (!raw || !out) return;
-
+  if (!raw) return [];
   const rows = raw.getDataRange().getDisplayValues();
   const head = rows.shift() || [];
   const col = name =&gt; head.indexOf(name);
   const cName = col('學生姓名'), cCamp = col('營隊名稱'), cPhone = col('家長手機'), cMail = col('家長電子信箱');
 
-  // 同一個「學生姓名＋家長手機」＝同一個人，只留最後一次（報名時間也是最後一次送出的時間）
-  // 報名編號由系統自動給：照第一次報名的順序 A001、A002…
-  const people = {};
-  const order = [];
+  const people = [];
   rows.forEach(r =&gt; {
-    const item = { time: r[0] || '', name: (r[cName] || '').trim(), camp: (r[cCamp] || '').trim(), phone: fixPhone_(r[cPhone]), mail: (r[cMail] || '').trim() };
-    const key = item.name + '|' + item.phone;
-    if (!people[key]) {
-      order.push(key);
-      people[key] = { times: 0, id: 'A' + String(order.length).padStart(3, '0') };
+    const row = {
+      time: r[0] || '',
+      name: (r[cName] || '').trim(),
+      camp: (r[cCamp] || '').trim(),
+      phone: fixPhone_(r[cPhone]),
+      mail: (r[cMail] || '').trim().toLowerCase()
+    };
+    let p = people.find(x =&gt; x.name === row.name &amp;&amp;
+      ((row.phone &amp;&amp; x.phone === row.phone) || (row.mail &amp;&amp; x.mail === row.mail)));
+    if (!p) {
+      p = { id: 'A' + String(people.length + 1).padStart(3, '0'), times: 0, name: row.name, camp: '', phone: '', mail: '' };
+      people.push(p);
     }
-    people[key].times += 1;
-    Object.assign(people[key], item);
+    p.times += 1;
+    p.time = row.time;
+    ['camp', 'phone', 'mail'].forEach(k =&gt; { if (row[k]) p[k] = row[k]; });
   });
 
-  const result = order.map(key =&gt; makeLine_(people[key]));
+  // 套用老師的「資料補正」
+  const fix = ss.getSheetByName(FIX_NAME);
+  if (fix &amp;&amp; fix.getLastRow() &gt; 1) {
+    fix.getRange(2, 1, fix.getLastRow() - 1, 6).getDisplayValues().forEach(f =&gt; {
+      const p = people.find(x =&gt; x.id === f[0]);
+      if (!p) return;
+      if (f[3].trim()) { p.phone = fixPhone_(f[3]); p.fixed = true; }
+      if (f[4].trim()) { p.mail = f[4].trim().toLowerCase(); p.fixed = true; }
+      if (f[5].trim()) { p.camp = f[5].trim(); p.fixed = true; }
+    });
+  }
 
-  if (out.getLastRow() &gt; 1) out.getRange(2, 1, out.getLastRow() - 1, 8).clearContent();
-  if (result.length) out.getRange(2, 1, result.length, 8).setValues(result);
+  people.forEach(p =&gt; { p.missing = checkMissing_(p); });
+  return people;
 }
 
-/** 決定狀態和通知草稿 */
-function makeLine_(p) {
-  const missing = [];
-  if (!p.name) missing.push('學生姓名');
-  if (!p.camp) missing.push('營隊名稱');
-  if (!p.phone) missing.push('家長手機');
-  else if (!/^09\d{8}$/.test(p.phone)) missing.push('正確的家長手機（09 開頭 10 碼）');
-  if (!p.mail) missing.push('家長電子信箱');
+/** 找出缺什麼 */
+function checkMissing_(p) {
+  const m = [];
+  if (!p.name) m.push('學生姓名');
+  if (CAMPS.indexOf(p.camp) &lt; 0) m.push('營隊名稱');
+  if (!p.phone) m.push('家長手機');
+  else if (!/^09\d{8}$/.test(p.phone)) m.push('正確的家長手機（09 開頭 10 碼）');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.mail)) m.push('家長電子信箱');
+  return m;
+}
 
-  const who = (p.name || '學生') + '的家長您好：';
-  let status, draft;
-  if (missing.length) {
-    status = '待補';
-    draft = who + '報名資料缺少「' + missing.join('、') + '」，請協助補填，謝謝。';
-  } else if (p.times &gt; 1) {
-    status = '已更新（送出 ' + p.times + ' 次）';
-    draft = who + '已收到您更新後的報名：' + p.camp + '（報名編號 ' + p.id + '），以最後一次為準。';
-  } else {
-    status = 'OK';
-    draft = who + '已收到「' + p.camp + '」報名，報名編號 ' + p.id + '，行前通知會再寄給您。';
+function rebuildPreview() {
+  const ss = getSheet_();
+  ensureSheets_(ss);
+  const people = getPeople_(ss);
+
+  // 通知預覽
+  const lines = people.map(p =&gt; {
+    const who = (p.name || '學生') + '的家長您好：';
+    let status, draft;
+    if (p.missing.length) {
+      status = '待補';
+      draft = who + '報名資料缺少「' + p.missing.join('、') + '」，請協助補填，謝謝。';
+    } else {
+      status = p.fixed ? '已補正' : (p.times &gt; 1 ? '已更新（送出 ' + p.times + ' 次）' : 'OK');
+      draft = who + '已收到「' + p.camp + '」報名，報名編號 ' + p.id + '。';
+    }
+    return [p.id, p.time, p.name, p.camp, p.phone, p.mail, status, draft];
+  });
+  writeRows_(ss.getSheetByName(OUT_NAME), lines, 8);
+
+  // 資料補正：列出還缺資料的人，以及老師已經補過的人（老師填的值會保留）
+  const fix = ss.getSheetByName(FIX_NAME);
+  const kept = {};
+  if (fix.getLastRow() &gt; 1) {
+    fix.getRange(2, 1, fix.getLastRow() - 1, 6).getDisplayValues().forEach(f =&gt; { kept[f[0]] = f; });
   }
-  return [p.id, p.time, p.name, p.camp, p.phone, p.mail, status, draft];
+  const fixLines = people
+    .filter(p =&gt; p.missing.length || (kept[p.id] &amp;&amp; (kept[p.id][3] || kept[p.id][4] || kept[p.id][5])))
+    .map(p =&gt; {
+      const k = kept[p.id] || [];
+      return [p.id, p.name, p.missing.join('、') || '—',
+        k[3] || '', k[4] || '', k[5] || '',
+        p.missing.length ? '⏳ 待補' : '✅ 已補齊'];
+    });
+  writeRows_(fix, fixLines, 7);
+}
+
+/* ───────────── 4. 錄取、公告、通知信 ───────────── */
+
+function runAdmission() {
+  const ss = getSheet_();
+  rebuildPreview();
+  const cfg = getSettings_(ss);
+  const people = getPeople_(ss);
+
+  const admit = [], pub = [], queue = [];
+  const skipped = people.filter(p =&gt; p.missing.length);
+
+  CAMPS.forEach(camp =&gt; {
+    const quota = Number(cfg[camp + '名額']) || 0;
+    // 資料齊全的人，照報名編號（先報先錄）排隊
+    const list = people.filter(p =&gt; p.camp === camp &amp;&amp; !p.missing.length);
+    list.forEach((p, i) =&gt; {
+      const ok = i &lt; quota;
+      const result = ok ? '正取' : '備取';
+      const order = ok ? '' : (i - quota + 1);
+      admit.push([camp, result, order, p.id, p.name, p.phone, p.mail, p.time]);
+      pub.push([camp, ok ? '正取' : '備取 ' + order, p.id, maskName_(p.name)]);
+      queue.push(makeMail_(cfg, p, result, order));
+    });
+  });
+
+  // 資料不齊的人：不排名次，寄補件通知
+  skipped.forEach(p =&gt; {
+    admit.push([p.camp || '（未選）', '暫緩（資料待補）', '', p.id, p.name, p.phone, p.mail, p.time]);
+    if (p.missing.indexOf('家長電子信箱') &lt; 0) queue.push(makeMail_(cfg, p, '補件', ''));
+  });
+
+  writeRows_(ss.getSheetByName(ADMIT_NAME), admit, 8);
+  writeRows_(ss.getSheetByName(PUBLIC_NAME), pub, 4);
+  writeRows_(ss.getSheetByName(QUEUE_NAME), queue, 7);
+
+  Logger.log('✅ 錄取完成：' + admit.length + ' 人，通知信 ' + queue.length + ' 封排進「通知佇列」。');
+  Logger.log('請先打開試算表檢查「錄取結果」「錄取公告」「通知佇列」，沒問題再執行 sendNotices。');
+}
+
+/** 寫一封通知信（還不會寄出） */
+function makeMail_(cfg, p, type, order) {
+  const title = cfg['活動名稱'] || '營隊';
+  const hello = p.name + ' 的家長您好：\n\n';
+  const sign = '\n\n' + title + ' 承辦人 敬上';
+  let subject, body;
+  if (type === '正取') {
+    subject = '【' + title + '】錄取通知－' + p.camp;
+    body = hello + '恭喜！' + p.name + '（報名編號 ' + p.id + '）已正取「' + p.camp + '」。\n行前通知會再另外寄給您。' + sign;
+  } else if (type === '備取') {
+    subject = '【' + title + '】備取通知－' + p.camp;
+    body = hello + p.name + '（報名編號 ' + p.id + '）目前是「' + p.camp + '」備取第 ' + order + ' 位。\n若有名額釋出，我們會依順位通知您。' + sign;
+  } else {
+    subject = '【' + title + '】報名資料補件通知';
+    body = hello + p.name + '（報名編號 ' + p.id + '）的報名資料缺少：' + p.missing.join('、') + '。\n請回覆此信補上資料，補齊後才能排入錄取。' + sign;
+  }
+  return [p.id, type, p.mail, subject, body, '待寄', ''];
+}
+
+/** 寄出「通知佇列」裡待寄的信（測試模式只寄給自己） */
+function sendNotices() {
+  const ss = getSheet_();
+  const cfg = getSettings_(ss);
+  const test = cfg['測試模式'] !== false &amp;&amp; String(cfg['測試模式']).toUpperCase() !== 'FALSE';
+  const me = cfg['承辦人信箱'] || Session.getEffectiveUser().getEmail();
+  const q = ss.getSheetByName(QUEUE_NAME);
+  if (!q || q.getLastRow() &lt; 2) { Logger.log('通知佇列是空的，請先執行 runAdmission'); return; }
+
+  const rows = q.getRange(2, 1, q.getLastRow() - 1, 7).getValues();
+  const limit = Math.min(20, MailApp.getRemainingDailyQuota()); // 一次最多 20 封
+  let sent = 0;
+  rows.forEach((r, i) =&gt; {
+    if (r[5] !== '待寄' || sent &gt;= limit) return;
+    const to = test ? me : r[2];
+    const subject = (test ? '[測試] ' : '') + r[3];
+    const body = (test ? '（測試模式：這封原本要寄給 ' + r[2] + '）\n\n' : '') + r[4];
+    MailApp.sendEmail(to, subject, body);
+    q.getRange(i + 2, 6, 1, 2).setValues([[test ? '已寄（測試）' : '已寄', new Date()]]);
+    sent += 1;
+  });
+  Logger.log('📮 寄出 ' + sent + ' 封' + (test ? '（測試模式，全部寄到 ' + me + '）' : '') + '。');
+}
+
+/* ───────────── 小工具 ───────────── */
+
+function getSettings_(ss) {
+  const s = ss.getSheetByName(SET_NAME);
+  const cfg = {};
+  if (s &amp;&amp; s.getLastRow() &gt; 1) s.getRange(2, 1, s.getLastRow() - 1, 2).getValues().forEach(r =&gt; { cfg[r[0]] = r[1]; });
+  return cfg;
+}
+
+function writeRows_(sheet, rows, width) {
+  if (sheet.getLastRow() &gt; 1) sheet.getRange(2, 1, sheet.getLastRow() - 1, width).clearContent();
+  if (rows.length) sheet.getRange(2, 1, rows.length, width).setValues(rows);
+}
+
+/** 王小明 → 王○明；李華 → 李○ */
+function maskName_(n) {
+  n = String(n || '');
+  if (n.length &lt;= 1) return n;
+  if (n.length === 2) return n[0] + '○';
+  return n[0] + '○'.repeat(n.length - 2) + n[n.length - 1];
 }
 
 /** 手機號碼：910000001 這種掉了 0 的，幫它補回來 */
