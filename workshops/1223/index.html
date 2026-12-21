@@ -241,7 +241,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 10 故意填錯 -->
-<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。也可以執行 addTestData 一次送出 8 筆模擬資料：藏了漏填手機、改報營隊、手機開頭 0 不見、沒選營隊、漏填信箱，請老師在通知預覽找出來。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
+<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的表單真的填一次。也可以執行 addTestData 一次送出 8 筆模擬資料：藏了漏填手機、改報營隊、手機開頭 0 不見、沒選營隊、漏填信箱、手機位數不對，請老師在通知預覽找出來。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
   <span class="tag">驗收</span>
   <h2>故意填錯，看它會不會出包</h2>
   <p class="big">按按鈕模擬家長填表，<b>先猜結果，再看表格</b>。</p>
@@ -254,7 +254,7 @@ textarea.src{position:absolute;left:-9999px}
   </div>
   <div id="simMsg"></div>
   <table><thead><tr><th>報名編號</th><th>報名時間</th><th>學生姓名</th><th>營隊名稱</th><th>家長手機</th><th>家長信箱</th><th>狀態</th></tr></thead><tbody id="simBody"><tr><td colspan="7" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr></tbody></table>
-  <div class="callout">換你：在自己的表單<b>真的漏填一次</b>，再看「通知預覽」怎麼寫。<br>🧪 想一次來很多筆？回 Apps Script，上方選 <span class="menu">addTestData</span> → <span class="menu">▶ 執行</span>，自動送出 8 筆模擬報名（裡面藏了錯誤，找找看！）</div>
+  <div class="callout">換你：在自己的表單<b>真的漏填一次</b>，再看「通知預覽」怎麼寫。<br>🧪 想一次來很多筆？回 Apps Script，上方選 <span class="menu">addTestData</span> → <span class="menu">▶ 執行</span>，自動送出 9 筆模擬報名（裡面藏了錯誤，找找看！）</div>
 </section>
 
 <!-- 11 門鈴 -->
@@ -451,7 +451,7 @@ function setupWorkshop() {
 
 /**
  * 一鍵加入模擬資料：上方選 addTestData，按「▶ 執行」。
- * 會透過表單送出 8 筆假報名，裡面故意藏了幾個錯誤，讓你練習驗收。
+ * 會透過表單送出 9 筆假報名，裡面故意藏了幾個錯誤，讓你練習驗收。
  */
 function addTestData() {
   const formId = PropertiesService.getScriptProperties().getProperty('FORM_ID_V3');
@@ -470,19 +470,23 @@ function addTestData() {
     ['林小傑', '星光營', '910000005', 'jie@example.com'],     // 手機開頭的 0 不見了
     ['張小安', '', '0910000006', 'an@example.com'],           // 沒選營隊
     ['黃小芸', '海洋營', '0910000007', ''],                   // 漏填信箱
-    ['吳小宇', '森林營', '0910000008', 'yu@example.com']      // 正常
+    ['吳小宇', '森林營', '0910000008', 'yu@example.com'],     // 正常
+    ['周小晴', '星光營', '09123', 'qing@example.com']        // 手機位數不對
   ];
 
-  fake.forEach(row =&gt; {
+  Logger.log('開始送出模擬資料，表單：' + form.getTitle());
+  fake.forEach((row, n) =&gt; {
     const res = form.createResponse();
     titles.forEach((t, i) =&gt; {
-      if (!row[i] || !items[t]) return;
+      if (!row[i]) return;
+      if (!items[t]) throw new Error('表單裡找不到「' + t + '」這一題，請確認題目名稱沒有改過');
       const it = items[t];
       res.withItemResponse(t === '營隊名稱'
         ? it.asMultipleChoiceItem().createResponse(row[i])
         : it.asTextItem().createResponse(row[i]));
     });
     res.submit();
+    Logger.log('第 ' + (n + 1) + ' 筆送出：' + (row[0] || '（沒填姓名）'));
     Utilities.sleep(300);
   });
 
@@ -542,6 +546,7 @@ function makeLine_(p) {
   if (!p.name) missing.push('學生姓名');
   if (!p.camp) missing.push('營隊名稱');
   if (!p.phone) missing.push('家長手機');
+  else if (!/^09\d{8}$/.test(p.phone)) missing.push('正確的家長手機（09 開頭 10 碼）');
   if (!p.mail) missing.push('家長電子信箱');
 
   const who = (p.name || '學生') + '的家長您好：';
