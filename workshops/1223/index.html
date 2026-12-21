@@ -95,12 +95,12 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 2 先看成果 -->
-<section class="slide" data-min="5" data-notes="先讓老師看到終點。左邊是現在：一筆一筆看、自己找漏填。右邊是今天做完的樣子。">
+<section class="slide" data-min="5" data-notes="先讓老師看到終點：今天會做出一個自己的報名網頁，資料直接進試算表，還會自動檢查。">
   <span class="tag">做完長這樣</span>
   <h2>以前 vs 今天之後</h2>
   <div class="split">
     <div class="card"><div class="ico">😩</div><b>以前</b>一筆一筆看回應<br>自己找誰漏填手機<br>同一個人送兩次，要自己刪<br>通知一封一封打</div>
-    <div class="card" style="border-color:var(--teal)"><div class="ico">😄</div><b>今天之後</b>
+    <div class="card" style="border-color:var(--teal)"><div class="ico">😄</div><b>今天之後</b>自己做出一個<b style="display:inline">報名網頁</b>，送出就進試算表
       <table style="margin-top:8px"><tr><th>孩子</th><th>狀態</th></tr>
       <tr><td>小明</td><td class="ok">OK</td></tr>
       <tr><td>小華</td><td class="no">待補：缺手機</td></tr>
@@ -115,10 +115,10 @@ textarea.src{position:absolute;left:-9999px}
   <span class="tag">先認識 4 個名詞</span>
   <h2>聽不懂的時候，回來看這頁</h2>
   <div class="row">
-    <div class="card"><div class="ico">📝</div><b>Google 表單</b>報名單<small><br>家長填的地方</small></div>
-    <div class="card"><div class="ico">📊</div><b>試算表</b>收件箱<small><br>每填一筆，就多一行</small></div>
+    <div class="card"><div class="ico">📊</div><b>Google 試算表</b>收件箱<small><br>每報名一筆，就多一行</small></div>
     <div class="card"><div class="ico">🤖</div><b>Apps Script</b>住在試算表裡的小幫手<small><br>照程式幫你做事</small></div>
-    <div class="card"><div class="ico">🔔</div><b>觸發器</b>門鈴<small><br>有人送出表單，小幫手就開始工作</small></div>
+    <div class="card"><div class="ico">🌐</div><b>網頁應用程式</b>小幫手做的網頁<small><br>有自己的網址，家長可以填</small></div>
+    <div class="card"><div class="ico">🚀</div><b>部署</b>按下去，就拿到網址<small><br>像把海報貼到公布欄</small></div>
   </div>
 </section>
 
@@ -127,8 +127,8 @@ textarea.src{position:absolute;left:-9999px}
   <span class="tag">先想清楚流程</span>
   <h2>報名資料會走這 5 步</h2>
   <ol class="flow">
-    <li><span>👨‍👩‍👧</span>家長填表</li>
-    <li><span>📊</span>進到試算表</li>
+    <li><span>📱</span>家長開報名網頁</li>
+    <li><span>📊</span>直接寫進試算表</li>
     <li><span>🔍</span>小幫手檢查</li>
     <li><span>✉️</span>寫好通知草稿</li>
     <li><span>🙋</span>老師確認</li>
@@ -141,33 +141,67 @@ textarea.src{position:absolute;left:-9999px}
   </div>
 </section>
 
-<!-- 5 動手 1 貼程式 -->
-<section class="slide" data-min="15" data-notes="走動巡堂。最常卡：沒刪掉原本的 function myFunction；新增 HTML 檔時名字要打 Index（大寫 I）。">
-  <span class="tag">動手 1／3</span>
-  <h2>把程式貼進試算表</h2>
-  <ol class="steps">
-    <li>開一個新的試算表：網址列打 <span class="menu">sheets.new</span></li>
-    <li>點選單 <span class="menu">擴充功能</span> → <span class="menu">Apps Script</span></li>
-    <li>把裡面原本的字全部刪掉，按下面按鈕 <b>複製 Code.gs</b>，貼上</li>
-    <li>點左邊 <span class="menu">＋</span> → <span class="menu">HTML</span>，檔名打 <b>Index</b>，複製 Index.html 貼上</li>
-    <li>按 <span class="menu">💾 儲存</span></li>
-  </ol>
-  <div class="actions">
-    <button class="btn copy" data-src="src-gs">📋 複製 Code.gs</button>
-    <button class="btn copy" data-src="src-html">📋 複製 Index.html</button>
+<!-- 5 動手 1 打開 Apps Script -->
+<section class="slide" data-min="10" data-notes="全班一起做，講師投影示範每一步。一定要從「試算表裡面」打開 Apps Script，程式才會跟這個試算表綁在一起。不要從 script.google.com 另外開新專案。">
+  <span class="tag">動手 1／4</span>
+  <h2>打開 Apps Script 專案</h2>
+  <div class="split" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>按下面按鈕，開一個新的試算表</li>
+        <li>左上角把名稱改成 <b>營隊報名練習</b></li>
+        <li>點上方選單 <span class="menu">擴充功能</span></li>
+        <li>點 <span class="menu">Apps Script</span>，會開新分頁</li>
+      </ol>
+      <div class="actions"><a class="btn" href="https://sheets.new" target="_blank" rel="noopener">➕ 開新的 Google 試算表</a></div>
+    </div>
+    <div>
+      <div class="mock"><div class="bar" style="background:#188038">📊 營隊報名練習</div>
+        檔案　編輯　查看　插入　格式　資料　工具　<span class="pick">擴充功能</span>　說明
+        <div style="margin:8px 0 0 46%;background:#fff;border:1px solid #ccc;border-radius:8px;padding:8px 12px;box-shadow:0 4px 12px #0002;line-height:2">
+          外掛程式 ▸<br>巨集 ▸<br><span class="pick">Apps Script</span><br>AppSheet ▸
+        </div>
+      </div>
+      <div class="callout">✅ 看到有 <b>Code.gs</b> 和 <b>function myFunction()</b> 的畫面，就是打開成功了！</div>
+    </div>
   </div>
 </section>
 
-<!-- 6 動手 2 執行與授權 -->
-<section class="slide" data-min="10" data-notes="授權畫面是老師最害怕的地方。說明：這是你自己寫的程式，所以 Google 會跳出「未驗證」，用自己的帳號就沒問題。學校帳號若被擋，改用個人帳號或看講師示範。">
-  <span class="tag">動手 2／3</span>
+<!-- 6 動手 2 貼上兩個檔案 -->
+<section class="slide" data-min="10" data-notes="最常卡：沒刪掉原本的 function myFunction；新增 HTML 檔時名字要打 Index（大寫 I，不用打 .html）。">
+  <span class="tag">動手 2／4</span>
+  <h2>貼上兩個檔案</h2>
+  <div class="split" style="grid-template-columns:1.3fr 1fr">
+    <ol class="steps" style="margin-top:0">
+      <li>點 <b>Code.gs</b>，按 <span class="menu">Ctrl+A</span> 全選、刪掉，再貼上 ⬇️ 第一個按鈕複製的內容</li>
+      <li>點「檔案」旁的 <span class="menu">＋</span> → <span class="menu">HTML</span>，名字打 <b>Index</b></li>
+      <li>一樣全選刪掉，貼上 ⬇️ 第二個按鈕的內容</li>
+      <li>按 <span class="menu">💾</span> 儲存</li>
+    </ol>
+    <div class="mock" style="font-family:ui-monospace,Consolas,monospace">
+      <div class="bar" style="background:#1a73e8">Apps Script</div>
+      <b>檔案</b>　<span class="pick">＋</span><br>
+      📄 Code.gs<br>📄 <span class="pick">Index.html</span><br>
+      <span style="color:#888">──────────</span><br>
+      <span style="color:#888">function myFunction() {…}</span><br><span style="color:#b64924">↑ 這個要先刪掉</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn copy" data-src="src-gs">📋 ① 複製 Code.gs</button>
+    <button class="btn copy" data-src="src-html">📋 ② 複製 Index.html</button>
+  </div>
+</section>
+
+<!-- 7 動手 3 執行與授權 -->
+<section class="slide" data-min="10" data-notes="授權畫面是老師最害怕的地方。說明：這是你自己寫的程式，所以 Google 會跳出「未驗證」，用自己的帳號就沒問題。學校帳號若被擋，改用個人帳號或看講師示範。執行完回試算表，會多出「報名資料」「通知預覽」兩個分頁。">
+  <span class="tag">動手 3／4</span>
   <h2>按執行，跳出警告不要怕</h2>
   <div class="split" style="grid-template-columns:1.5fr 1fr">
     <ol class="steps" style="margin:0">
-      <li>選 <span class="menu">setupWorkshop</span> → 按 <span class="menu">▶ 執行</span></li>
+      <li>上方選 <span class="menu">setupWorkshop</span> → 按 <span class="menu">▶ 執行</span></li>
       <li>按 <span class="menu">審查權限</span>，選自己的帳號</li>
       <li>看到「尚未驗證」→ 點 <span class="menu">進階</span> → <span class="menu">前往（不安全）</span></li>
-      <li>按 <span class="menu">允許</span></li>
+      <li>按 <span class="menu">允許</span>，回試算表看：多了兩個分頁 🎉</li>
     </ol>
     <div>
       <div class="mock"><div class="bar">Google</div>⚠️ Google 尚未驗證這個應用程式<br><br><span class="pick">進階</span><br>前往「未命名的專案」<span class="pick">（不安全）</span></div>
@@ -176,34 +210,46 @@ textarea.src{position:absolute;left:-9999px}
   </div>
 </section>
 
-<!-- 7 動手 3 填表看結果 -->
-<section class="slide" data-min="15" data-notes="請每位老師填 1 筆正常的。填完回試算表看「通知預覽」分頁，會自動多一行。這就是門鈴（觸發器）在工作。">
-  <span class="tag">動手 3／3</span>
-  <h2>填一筆，看它自動跑出來</h2>
-  <ol class="steps">
-    <li>回到試算表，打開最前面的 <span class="menu">從這裡開始</span> 分頁</li>
-    <li>點 ① 的連結，用假資料填一筆，送出</li>
-    <li>打開 <span class="menu">通知預覽</span> 分頁 → 多出一行、草稿寫好了 🎉</li>
-  </ol>
-  <div class="callout">🔔 你沒有按任何按鈕，它自己跑了：這就是<b>門鈴（觸發器）</b>。<br>程式在剛剛那一步已經幫你裝好了。</div>
+<!-- 8 動手 4 部署成報名網頁 -->
+<section class="slide" data-min="15" data-notes="今天的高潮。部署完打開網址，填一筆，再切回試算表，看資料自己跑進來。請老師把兩個分頁並排看，效果最好。存取權先選「只有我自己」，正式給家長用時再調整。">
+  <span class="tag">動手 4／4　見證威力的時刻</span>
+  <h2>一鍵變出你的報名網頁</h2>
+  <div class="split" style="grid-template-columns:1.3fr 1fr">
+    <ol class="steps" style="margin-top:0">
+      <li>右上角 <span class="menu">部署</span> → <span class="menu">新增部署作業</span></li>
+      <li>按 <span class="menu">⚙️</span> 選 <span class="menu">網頁應用程式</span></li>
+      <li>誰可以存取：先選 <span class="menu">只有我自己</span> → 按 <span class="menu">部署</span></li>
+      <li>複製「網頁應用程式」網址，開新分頁貼上</li>
+      <li>填一筆送出 → 切回試算表看 👀</li>
+    </ol>
+    <div class="mock">
+      <div class="bar" style="background:#12574e">🏕️ 寒假營隊報名</div>
+      報名編號　<span style="border:1px solid #ccc;border-radius:6px;padding:0 1em">A001</span><br>
+      孩子暱稱　<span style="border:1px solid #ccc;border-radius:6px;padding:0 1em">小明</span><br>
+      營隊　　　<span style="border:1px solid #ccc;border-radius:6px;padding:0 1em">星光營 ▾</span><br>
+      家長手機　<span style="border:1px solid #ccc;border-radius:6px;padding:0 1em">0910000001</span><br>
+      <div style="background:#12574e;color:#fff;border-radius:8px;text-align:center;margin-top:8px;padding:4px">送出報名</div>
+    </div>
+  </div>
+  <div class="callout">🎉 你剛剛做了一個網站！不用架伺服器，資料直接存在你的 Google 試算表。</div>
 </section>
 
-<!-- 8 休息 -->
-<section class="slide" data-min="10" data-notes="休息時巡堂，幫卡住的老師處理授權或貼錯檔案。">
+<!-- 9 休息 -->
+<section class="slide" data-min="10" data-notes="休息時巡堂，幫卡住的老師處理授權、檔名打錯（Index）或部署找不到網址。">
   <span class="tag">休息</span>
   <h1>休息 10 分鐘 ☕</h1>
   <p class="big">卡住了沒關係：<b>把錯誤畫面截圖</b>，休息時拿來給我看。</p>
   <div class="row">
-    <div class="card"><div class="ico">✅</div><b>已經完成</b>預覽分頁有出現一行</div>
+    <div class="card"><div class="ico">✅</div><b>已經完成</b>報名網頁打得開，填一筆試算表有出現</div>
     <div class="card"><div class="ico">🆘</div><b>還沒成功</b>舉手，或截圖給講師</div>
   </div>
 </section>
 
-<!-- 9 故意填錯 -->
-<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師回到自己的表單真的填一次。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
+<!-- 10 故意填錯 -->
+<section class="slide" data-min="15" data-notes="先用下面的模擬按鈕全班一起猜，再請老師在自己的報名網頁真的填一次。驗收不是「有跑出來」就好，而是「填錯時也處理對」。">
   <span class="tag">驗收</span>
   <h2>故意填錯，看它會不會出包</h2>
-  <p class="big">按按鈕模擬家長填表，<b>先猜結果，再看表格</b>。</p>
+  <p class="big">按按鈕模擬家長報名，<b>先猜結果，再看表格</b>。</p>
   <div class="sim-btns">
     <button data-case="ok">① 正常填寫</button>
     <button data-case="miss">② 漏填手機</button>
@@ -213,23 +259,23 @@ textarea.src{position:absolute;left:-9999px}
   </div>
   <div id="simMsg"></div>
   <table><thead><tr><th>編號</th><th>孩子</th><th>營隊</th><th>手機</th><th>狀態</th></tr></thead><tbody id="simBody"><tr><td colspan="5" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr></tbody></table>
-  <div class="callout">換你：回到自己的表單，<b>真的填一筆漏填的</b>，看看預覽分頁怎麼寫。</div>
+  <div class="callout">換你：在自己的報名網頁<b>真的漏填一次</b>，看送出後它怎麼回你。</div>
 </section>
 
-<!-- 10 變成網址 -->
-<section class="slide" data-min="15" data-notes="存取權先選「只有我自己」，練習完再視需要改成學校網域。網址列結尾是 /exec 的才是正式連結。">
-  <span class="tag">分享結果</span>
-  <h2>把預覽變成一個網址</h2>
-  <ol class="steps">
-    <li>在 Apps Script 右上角按 <span class="menu">部署</span> → <span class="menu">新增部署作業</span></li>
-    <li>類型選 <span class="menu">網頁應用程式</span></li>
-    <li>誰可以存取：先選 <span class="menu">只有我自己</span></li>
-    <li>按 <span class="menu">部署</span>，複製網址，貼到瀏覽器打開</li>
-  </ol>
-  <div class="callout">網頁只顯示<b>草稿</b>，不會寄信。要分享給同事時，再把存取權改成學校的人。</div>
+<!-- 11 承辦人預覽 -->
+<section class="slide" data-min="10" data-notes="同一份程式其實做了兩個網頁。網址最後面加上 ?page=preview 就是承辦人看的預覽頁。">
+  <span class="tag">再一個驚喜</span>
+  <h2>同一個網址，還有承辦人後台</h2>
+  <p class="big">在報名網址的<b>最後面</b>加上這段，按 Enter：</p>
+  <pre class="prompt" id="p0" style="font-size:clamp(24px,3vw,40px);text-align:center">?page=preview</pre>
+  <div class="actions"><button class="btn copy" data-src="p0">📋 複製這段</button></div>
+  <div class="row">
+    <div class="card"><div class="ico">👨‍👩‍👧</div><b>家長看到</b>報名網頁</div>
+    <div class="card"><div class="ico">🧑‍🏫</div><b>承辦人看到</b>所有人的狀態＋通知草稿</div>
+  </div>
 </section>
 
-<!-- 11 帶回家 -->
+<!-- 12 帶回家 -->
 <section class="slide" data-min="10" data-notes="每位老師寫一句自己的版本，貼到 Padlet 或念出來。這句話就是之後給 AI 的需求。">
   <span class="tag">帶回家</span>
   <h2>換成你自己的工作</h2>
@@ -238,20 +284,20 @@ textarea.src{position:absolute;left:-9999px}
   <div class="callout">例：當<b>家長</b>送出<b>回條</b>時，我希望自動<b>統計人數</b>，如果<b>沒勾選同意</b>，就<b>標成待確認</b>。</div>
 </section>
 
-<!-- 12 進階：請 AI 改 -->
+<!-- 13 進階：請 AI 改 -->
 <section class="slide" data-min="25" data-notes="時間夠再上。示範：把 Code.gs 整份貼給 ChatGPT／Gemini／Claude，加上下面這段，請它只改一個地方。改完貼回去、儲存、重新執行 setupWorkshop。">
   <span class="tag adv">時間夠再上</span>
   <h2>請 AI 幫你改一個地方</h2>
   <p class="big">把 Code.gs 貼給 AI，再加上這段話：</p>
   <pre class="prompt" id="p1">這是我的 Google Apps Script 程式。
-請只改一個地方：表單多一題「年級」，預覽分頁也要顯示年級，漏填也要標成「待補」。
+請只改一個地方：報名網頁多一個欄位「年級」，試算表和預覽分頁也要有年級，漏填也要標成「待補」。
 其他功能不要動，不要加寄信功能。
 請給我修改後的完整程式，並用中文告訴我改了哪裡。</pre>
   <div class="actions"><button class="btn copy" data-src="p1">📋 複製這段話</button></div>
   <div class="callout warn">一次只改一件事。改壞了？把剛剛的 Code.gs 再複製貼上一次就回來了。</div>
 </section>
 
-<!-- 13 進階：發布新版 -->
+<!-- 14 進階：發布新版 -->
 <section class="slide" data-min="20" data-notes="常見誤會：改了程式但網址沒變。要到「管理部署作業」→ 鉛筆 → 版本選「新版本」→ 部署。">
   <span class="tag adv">時間夠再上</span>
   <h2>存檔 ≠ 交作業</h2>
@@ -262,17 +308,18 @@ textarea.src{position:absolute;left:-9999px}
   <ol class="steps">
     <li><span class="menu">部署</span> → <span class="menu">管理部署作業</span></li>
     <li>按 <span class="menu">✏️</span>，版本選 <span class="menu">新版本</span> → <span class="menu">部署</span></li>
-    <li>重新整理網址，確認變成新的</li>
+    <li>重新整理報名網頁，確認變成新的</li>
   </ol>
 </section>
 
-<!-- 14 進階：寫需求給 AI -->
+<!-- 15 進階：寫需求給 AI -->
 <section class="slide" data-min="10" data-notes="把第 11 頁那句話，擴寫成下面的格式，貼給 AI 就能從零做出自己的版本。">
   <span class="tag adv">時間夠再上</span>
   <h2>從零做自己的版本</h2>
   <p class="big">照這個格式寫給 AI，它就會給你可以貼上的程式：</p>
   <pre class="prompt" id="p2">請幫我寫 Google Apps Script（綁在試算表上）。
-【資料】表單有這些題目：＿＿＿、＿＿＿、＿＿＿
+【網頁】做一個報名／填寫網頁，欄位有：＿＿＿、＿＿＿、＿＿＿
+【存放】送出後寫進這個試算表
 【要做的事】每收到一筆就檢查：＿＿＿
 【結果】在新分頁列出：＿＿＿
 【不能做】不要寄信、不要刪除原始資料
@@ -280,13 +327,13 @@ textarea.src{position:absolute;left:-9999px}
   <div class="actions"><button class="btn copy" data-src="p2">📋 複製這個格式</button></div>
 </section>
 
-<!-- 15 結尾 -->
+<!-- 16 結尾 -->
 <section class="slide" data-min="5" data-notes="收尾：請老師說一個回去想自動化的工作。">
   <span class="tag">今天學到</span>
   <h1>三件事帶回去</h1>
   <div class="row">
     <div class="card"><div class="ico">🗺️</div><b>先想流程</b>先說清楚怎麼做，<br>再請 AI 寫</div>
-    <div class="card"><div class="ico">📋</div><b>複製貼上就能跑</b>不用安裝，<br>瀏覽器就夠了</div>
+    <div class="card"><div class="ico">📋</div><b>複製貼上就能跑</b>不用安裝，<br>瀏覽器就能做出網頁</div>
     <div class="card"><div class="ico">🧪</div><b>故意填錯來驗收</b>填錯也處理對，<br>才算真的完成</div>
   </div>
 </section>
@@ -308,100 +355,70 @@ textarea.src{position:absolute;left:-9999px}
 
 <textarea class="src" id="src-gs" readonly>/**
  * 營隊報名小幫手（工作坊測試用）
- * 用法：選上方的 setupWorkshop，按「執行」。只要做一次。
+ * 第一次：上方選 setupWorkshop，按「執行」。
+ * 之後：部署成「網頁應用程式」，就有自己的報名網頁。
  * 安全：只用假資料，不寄信、不刪資料。
  */
 
+const DATA_NAME = '報名資料';
 const OUT_NAME = '通知預覽';
-const START_NAME = '從這裡開始';
+const CAMPS = ['星光營', '海洋營', '森林營'];
 
-/** 第一次使用：建立測試表單、預覽分頁、門鈴（觸發器） */
+/** 第一次使用：建立兩個分頁 */
 function setupWorkshop() {
   const ss = SpreadsheetApp.getActive();
-  const props = PropertiesService.getDocumentProperties();
 
-  // 1. 建立（或沿用）測試表單
-  let form;
-  const oldId = props.getProperty('FORM_ID');
-  try { if (oldId) form = FormApp.openById(oldId); } catch (err) { form = null; }
-  if (!form) {
-    form = FormApp.create('營隊報名（測試用）');
-    form.setDescription('工作坊練習用，請填假資料。');
-    form.addTextItem().setTitle('報名編號').setHelpText('例如 A001').setRequired(false);
-    form.addTextItem().setTitle('孩子暱稱').setRequired(false);
-    form.addMultipleChoiceItem().setTitle('營隊')
-      .setChoiceValues(['星光營', '海洋營', '森林營']).setRequired(false);
-    form.addTextItem().setTitle('家長手機').setHelpText('例如 0910000001').setRequired(false);
-    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
-    props.setProperty('FORM_ID', form.getId());
-  }
-  SpreadsheetApp.flush();
+  const data = ss.getSheetByName(DATA_NAME) || ss.insertSheet(DATA_NAME, 0);
+  if (data.getLastRow() === 0) data.appendRow(['送出時間', '報名編號', '孩子暱稱', '營隊', '家長手機']);
+  data.getRange('B:E').setNumberFormat('@'); // 當文字存，手機開頭的 0 不會不見
+  data.setFrozenRows(1);
 
-  // 2. 建立「從這裡開始」說明分頁
-  const start = ss.getSheetByName(START_NAME) || ss.insertSheet(START_NAME, 0);
-  start.clear();
-  start.getRange('A1:B5').setValues([
-    ['① 填表單（假資料）', form.getPublishedUrl()],
-    ['② 看結果', '點下方「' + OUT_NAME + '」分頁'],
-    ['③ 修改表單題目', form.getEditUrl()],
-    ['提醒', '這是測試表單，不會寄信給任何人。'],
-    ['', '']
-  ]);
-  start.setColumnWidth(1, 180).setColumnWidth(2, 520);
-  start.getRange('A1:A4').setFontWeight('bold');
-
-  // 3. 建立預覽分頁
-  const out = ss.getSheetByName(OUT_NAME) || ss.insertSheet(OUT_NAME);
+  const out = ss.getSheetByName(OUT_NAME) || ss.insertSheet(OUT_NAME, 1);
   out.clear();
   out.appendRow(['報名編號', '孩子暱稱', '營隊', '家長手機', '狀態', '通知草稿']);
-  out.getRange('A:D').setNumberFormat('@'); // 當文字存，手機開頭的 0 不會不見
+  out.getRange('A:D').setNumberFormat('@');
   out.setFrozenRows(1);
 
-  // 4. 裝門鈴：表單一送出，就執行 handleFormSubmit（先拆掉舊的，避免裝兩個）
-  ScriptApp.getProjectTriggers()
-    .filter(t =&gt; t.getHandlerFunction() === 'handleFormSubmit')
-    .forEach(t =&gt; ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('handleFormSubmit').forSpreadsheet(ss).onFormSubmit().create();
-
   rebuildPreview();
-  Logger.log('完成！回到試算表，打開「' + START_NAME + '」分頁。表單網址：' + form.getPublishedUrl());
+  Logger.log('完成！下一步：右上角「部署」→「新增部署作業」→「網頁應用程式」。');
 }
 
-/** 門鈴響了（有人送出表單）就會跑這裡 */
-function handleFormSubmit(e) {
-  rebuildPreview();
+/** 網頁入口：一般網址＝報名網頁；網址後面加 ?page=preview＝承辦人預覽 */
+function doGet(e) {
+  const t = HtmlService.createTemplateFromFile('Index');
+  t.page = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.page) || 'form';
+  t.camps = CAMPS;
+  return t.evaluate()
+    .setTitle('營隊報名')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
-/** 找到表單回應的分頁 */
-function findResponseSheet_() {
+/** 報名網頁按下「送出」就會跑這裡 */
+function submitForm(form) {
   const ss = SpreadsheetApp.getActive();
-  const linked = ss.getSheets().filter(s =&gt; s.getFormUrl());
-  if (linked.length) return linked[linked.length - 1];
-  return ss.getSheets().find(s =&gt; /表單回應|Form Responses/.test(s.getName())) || null;
+  let data = ss.getSheetByName(DATA_NAME);
+  if (!data) { setupWorkshop(); data = ss.getSheetByName(DATA_NAME); }
+  const clean = v =&gt; String(v || '').trim();
+  data.appendRow([new Date(), clean(form.id), clean(form.name), clean(form.camp), clean(form.phone)]);
+  rebuildPreview();
+
+  const line = getPreview().slice(1).find(r =&gt; r[0] === clean(form.id) &amp;&amp; clean(form.id));
+  return line ? { status: line[4], draft: line[5] } : { status: '待補', draft: '缺少報名編號，請補填。' };
 }
 
-/** 每次都從原始回應重新整理一次：同一筆跑幾次，結果都一樣 */
+/** 每次都從「報名資料」重新整理：同一筆跑幾次，結果都一樣 */
 function rebuildPreview() {
   const ss = SpreadsheetApp.getActive();
-  const raw = findResponseSheet_();
+  const data = ss.getSheetByName(DATA_NAME);
   const out = ss.getSheetByName(OUT_NAME);
-  if (!raw || !out) return;
+  if (!data || !out) return;
 
-  const rows = raw.getDataRange().getDisplayValues();
-  const head = rows.shift() || [];
-  const col = name =&gt; head.indexOf(name);
-  const cId = col('報名編號'), cName = col('孩子暱稱'), cCamp = col('營隊'), cPhone = col('家長手機');
-
+  const rows = data.getDataRange().getDisplayValues().slice(1);
   const byId = {};   // 同一個編號只留最後一次
   const count = {};
   const noId = [];
   rows.forEach(r =&gt; {
-    const item = {
-      id: (r[cId] || '').trim(),
-      name: (r[cName] || '').trim(),
-      camp: (r[cCamp] || '').trim(),
-      phone: fixPhone_(r[cPhone])
-    };
+    const item = { id: (r[1] || '').trim(), name: (r[2] || '').trim(), camp: (r[3] || '').trim(), phone: fixPhone_(r[4]) };
     if (!item.id) { noId.push(item); return; }
     byId[item.id] = item;
     count[item.id] = (count[item.id] || 0) + 1;
@@ -423,19 +440,17 @@ function makeLine_(item, times) {
   if (!item.camp) missing.push('營隊');
   if (!item.phone) missing.push('家長手機');
 
-  let status, draft;
   const who = (item.name || '孩子') + '的家長您好：';
   if (missing.length) {
-    status = '待補';
-    draft = who + '報名資料缺少「' + missing.join('、') + '」，請協助補填，謝謝。';
-  } else if (times &gt; 1) {
-    status = '已更新（送出 ' + times + ' 次）';
-    draft = who + '已收到您更新後的報名：' + item.camp + '。以最後一次為準。';
-  } else {
-    status = 'OK';
-    draft = who + '已收到「' + item.camp + '」報名，行前通知會再寄給您。';
+    return [item.id, item.name, item.camp, item.phone, '待補',
+      who + '報名資料缺少「' + missing.join('、') + '」，請協助補填，謝謝。'];
   }
-  return [item.id, item.name, item.camp, item.phone, status, draft];
+  if (times &gt; 1) {
+    return [item.id, item.name, item.camp, item.phone, '已更新（送出 ' + times + ' 次）',
+      who + '已收到您更新後的報名：' + item.camp + '。以最後一次為準。'];
+  }
+  return [item.id, item.name, item.camp, item.phone, 'OK',
+    who + '已收到「' + item.camp + '」報名，行前通知會再寄給您。'];
 }
 
 /** 手機號碼：910000001 這種掉了 0 的，幫它補回來 */
@@ -445,12 +460,7 @@ function fixPhone_(v) {
   return p;
 }
 
-/** 網頁入口：把預覽變成一個網址 */
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index').setTitle('營隊報名・通知預覽');
-}
-
-/** 給網頁讀資料用 */
+/** 給預覽網頁讀資料用 */
 function getPreview() {
   const out = SpreadsheetApp.getActive().getSheetByName(OUT_NAME);
   return out ? out.getDataRange().getDisplayValues() : [];
@@ -462,35 +472,90 @@ function getPreview() {
 &lt;base target="_top"&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;style&gt;
-  body { font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; margin: 24px; color: #17262d; }
-  h1 { font-size: 24px; }
-  p { color: #45555a; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border-bottom: 1px solid #ccd; padding: 8px; text-align: left; vertical-align: top; }
-  th { background: #d7efe4; }
-  .ok { color: #146143; font-weight: bold; }
-  .warn { color: #b64924; font-weight: bold; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; margin: 0; background: #f8f5eb; color: #17262d; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 24px 18px 40px; }
+  .wide { max-width: 1000px; }
+  h1 { font-size: 28px; margin: 8px 0; }
+  .sub { color: #55656a; margin: 0 0 20px; }
+  .card { background: #fffdf7; border: 1px solid #d5d9cf; border-radius: 18px; padding: 22px; }
+  label { display: block; font-weight: 700; margin: 14px 0 6px; }
+  input, select { width: 100%; font: inherit; font-size: 18px; padding: 12px; border: 1px solid #9fb2ad; border-radius: 10px; background: #fff; }
+  button { width: 100%; margin-top: 20px; font: inherit; font-size: 20px; font-weight: 800; padding: 14px; border: 0; border-radius: 12px; background: #12574e; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  .result { margin-top: 18px; padding: 16px; border-radius: 12px; display: none; line-height: 1.6; }
+  .result.ok { display: block; background: #d7efe4; }
+  .result.warn { display: block; background: #fff0da; }
+  .tip { font-size: 14px; color: #55656a; margin-top: 16px; }
+  table { border-collapse: collapse; width: 100%; background: #fffdf7; }
+  th, td { border-bottom: 1px solid #d5d9cf; padding: 10px; text-align: left; vertical-align: top; }
+  th { background: #d7efe4; color: #12574e; }
+  .s-ok { color: #146143; font-weight: 800; }
+  .s-no { color: #b64924; font-weight: 800; }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;h1&gt;營隊報名・通知預覽&lt;/h1&gt;
-  &lt;p&gt;這裡只顯示草稿，不會寄信。確認沒問題，再由承辦老師自己發送。&lt;/p&gt;
-  &lt;div id="box"&gt;讀取中…&lt;/div&gt;
+&lt;? if (page === 'preview') { ?&gt;
+  &lt;div class="wrap wide"&gt;
+    &lt;h1&gt;承辦人預覽&lt;/h1&gt;
+    &lt;p class="sub"&gt;這裡只顯示草稿，不會寄信。確認後再由承辦老師自己發送。&lt;/p&gt;
+    &lt;div id="box"&gt;讀取中…&lt;/div&gt;
+  &lt;/div&gt;
   &lt;script&gt;
-    function show(rows) {
-      if (!rows || rows.length &lt; 2) { document.getElementById('box').textContent = '目前還沒有資料。先去填一筆測試表單吧！'; return; }
+    function esc(s) { return String(s).replace(/[&amp;&lt;&gt;"]/g, function (c) { return { '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;' }[c]; }); }
+    google.script.run.withSuccessHandler(function (rows) {
+      if (!rows || rows.length &lt; 2) { document.getElementById('box').textContent = '還沒有人報名。'; return; }
       var html = '&lt;table&gt;&lt;tr&gt;' + rows[0].map(function (h) { return '&lt;th&gt;' + esc(h) + '&lt;/th&gt;'; }).join('') + '&lt;/tr&gt;';
       rows.slice(1).forEach(function (r) {
         html += '&lt;tr&gt;' + r.map(function (c, i) {
-          var cls = i === 4 ? (c === 'OK' ? 'ok' : 'warn') : '';
-          return '&lt;td class="' + cls + '"&gt;' + esc(c) + '&lt;/td&gt;';
+          return '&lt;td class="' + (i === 4 ? (c === 'OK' ? 's-ok' : 's-no') : '') + '"&gt;' + esc(c) + '&lt;/td&gt;';
         }).join('') + '&lt;/tr&gt;';
       });
       document.getElementById('box').innerHTML = html + '&lt;/table&gt;';
-    }
-    function esc(s) { return String(s).replace(/[&amp;&lt;&gt;"]/g, function (c) { return { '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;' }[c]; }); }
-    google.script.run.withSuccessHandler(show).getPreview();
+    }).getPreview();
   &lt;/script&gt;
+&lt;? } else { ?&gt;
+  &lt;div class="wrap"&gt;
+    &lt;h1&gt;🏕️ 寒假營隊報名&lt;/h1&gt;
+    &lt;p class="sub"&gt;工作坊練習用，請填假資料。&lt;/p&gt;
+    &lt;form class="card" id="f"&gt;
+      &lt;label for="id"&gt;報名編號&lt;/label&gt;
+      &lt;input id="id" name="id" placeholder="例如 A001"&gt;
+      &lt;label for="name"&gt;孩子暱稱&lt;/label&gt;
+      &lt;input id="name" name="name" placeholder="例如 小明"&gt;
+      &lt;label for="camp"&gt;營隊&lt;/label&gt;
+      &lt;select id="camp" name="camp"&gt;
+        &lt;option value=""&gt;請選擇&lt;/option&gt;
+        &lt;? for (var i = 0; i &lt; camps.length; i++) { ?&gt;&lt;option&gt;&lt;?= camps[i] ?&gt;&lt;/option&gt;&lt;? } ?&gt;
+      &lt;/select&gt;
+      &lt;label for="phone"&gt;家長手機&lt;/label&gt;
+      &lt;input id="phone" name="phone" inputmode="tel" placeholder="例如 0910000001"&gt;
+      &lt;button id="send" type="submit"&gt;送出報名&lt;/button&gt;
+      &lt;div id="result" class="result" role="status"&gt;&lt;/div&gt;
+      &lt;p class="tip"&gt;送出後，資料會直接寫進 Google 試算表。&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    function v(x) { return document.getElementById(x).value; }
+    var f = document.getElementById('f'), btn = document.getElementById('send'), box = document.getElementById('result');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      btn.disabled = true; btn.textContent = '送出中…';
+      google.script.run
+        .withSuccessHandler(function (r) {
+          box.className = 'result ' + (r.status === 'OK' ? 'ok' : 'warn');
+          box.textContent = '狀態：' + r.status + '\n' + r.draft;
+          box.style.whiteSpace = 'pre-line';
+          btn.disabled = false; btn.textContent = '再送一筆';
+        })
+        .withFailureHandler(function (err) {
+          box.className = 'result warn'; box.textContent = '送出失敗：' + err.message;
+          btn.disabled = false; btn.textContent = '送出報名';
+        })
+        .submitForm({ id: v('id'), name: v('name'), camp: v('camp'), phone: v('phone') });
+    });
+  &lt;/script&gt;
+&lt;? } ?&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 </textarea>
