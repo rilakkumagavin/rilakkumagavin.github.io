@@ -129,15 +129,15 @@ textarea.src{position:absolute;left:-9999px}
   <ol class="flow">
     <li><span>👨‍👩‍👧</span>家長填表單</li>
     <li><span>📊</span>進到試算表</li>
-    <li><span>🔍</span>小幫手檢查</li>
+    <li><span>🔍</span>小幫手編號、檢查</li>
     <li><span>✉️</span>寫好通知草稿</li>
     <li><span>🙋</span>老師確認</li>
   </ol>
   <p class="big">遇到這些狀況，小幫手該怎麼做？<b>先猜，再點開答案</b></p>
   <div class="row">
     <div class="card q"><b>😶 漏填手機</b><span class="hint">點我看答案</span><div class="reveal">標成「待補」，草稿寫：請補填手機</div></div>
-    <div class="card q"><b>🔁 同一人送兩次</b><span class="hint">點我看答案</span><div class="reveal">只留一筆，以最後一次為準</div></div>
-    <div class="card q"><b>🔀 改報別的營隊</b><span class="hint">點我看答案</span><div class="reveal">用同一個報名編號更新，不會變兩筆</div></div>
+    <div class="card q"><b>🔁 同一人送兩次</b><span class="hint">點我看答案</span><div class="reveal">同一個學生姓名＋同一支手機＝同一個人，只留一筆</div></div>
+    <div class="card q"><b>🔀 改報別的營隊</b><span class="hint">點我看答案</span><div class="reveal">更新成最後一次的營隊，報名編號不變</div></div>
   </div>
 </section>
 
@@ -208,7 +208,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 8 動手 4 見證威力 -->
-<section class="slide" data-min="15" data-notes="今天的高潮。請老師打開自己的 Google 雲端硬碟，會多出一個表單和一個試算表——都是剛剛那段程式做的。填一筆表單，再切回試算表的「通知預覽」分頁。">
+<section class="slide" data-min="15" data-notes="今天的高潮。表單有四題：學生姓名、營隊名稱、家長手機、家長電子信箱（信箱格式不對，表單會自己擋）。報名編號和報名時間由系統自動帶入。請老師打開自己的 Google 雲端硬碟，會多出一個表單和一個試算表——都是剛剛那段程式做的。填一筆表單，再切回試算表的「通知預覽」分頁。">
   <span class="tag">動手 4／4　見證威力的時刻</span>
   <h2>表單和試算表，自己長出來了！</h2>
   <div class="split" style="grid-template-columns:1.25fr 1fr">
@@ -216,7 +216,7 @@ textarea.src{position:absolute;left:-9999px}
       <li>看畫面下方 <span class="menu">執行記錄</span>，出現 3 個網址</li>
       <li>複製 <b>① 報名表單</b> 網址，開新分頁打開，填一筆送出</li>
       <li>複製 <b>② 回應試算表</b> 網址打開</li>
-      <li>點下方 <span class="menu">通知預覽</span> 分頁 → 狀態和草稿寫好了 🎉</li>
+      <li>點下方 <span class="menu">通知預覽</span> 分頁 → 編號、時間、狀態和草稿都好了 🎉</li>
     </ol>
     <div class="mock" style="font-family:ui-monospace,Consolas,monospace;font-size:clamp(13px,1.35vw,17px)">
       <div class="bar" style="background:#444">執行記錄</div>
@@ -253,7 +253,7 @@ textarea.src{position:absolute;left:-9999px}
     <button data-case="reset" style="border-color:#999;color:#666">重來</button>
   </div>
   <div id="simMsg"></div>
-  <table><thead><tr><th>編號</th><th>孩子</th><th>營隊</th><th>手機</th><th>狀態</th></tr></thead><tbody id="simBody"><tr><td colspan="5" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr></tbody></table>
+  <table><thead><tr><th>報名編號</th><th>報名時間</th><th>學生姓名</th><th>營隊名稱</th><th>家長手機</th><th>家長信箱</th><th>狀態</th></tr></thead><tbody id="simBody"><tr><td colspan="7" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr></tbody></table>
   <div class="callout">換你：在自己的表單<b>真的漏填一次</b>，再看「通知預覽」怎麼寫。</div>
 </section>
 
@@ -400,32 +400,33 @@ function setupWorkshop() {
 
   // 1. 試算表（已經做過就沿用）
   let ss = null;
-  try { ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID')); } catch (err) { ss = null; }
+  try { ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID_V3')); } catch (err) { ss = null; }
   if (!ss) {
     ss = SpreadsheetApp.create('營隊報名練習（回應）');
-    props.setProperty('SHEET_ID', ss.getId());
+    props.setProperty('SHEET_ID_V3', ss.getId());
   }
 
   // 2. Google 報名表單（已經做過就沿用）
   let form = null;
-  try { form = FormApp.openById(props.getProperty('FORM_ID')); } catch (err) { form = null; }
+  try { form = FormApp.openById(props.getProperty('FORM_ID_V3')); } catch (err) { form = null; }
   if (!form) {
     form = FormApp.create('🏕️ 寒假營隊報名（練習）');
     form.setDescription('工作坊練習用，請填假資料。');
-    form.addTextItem().setTitle('報名編號').setHelpText('例如 A001');
-    form.addTextItem().setTitle('孩子暱稱');
-    form.addMultipleChoiceItem().setTitle('營隊').setChoiceValues(['星光營', '海洋營', '森林營']);
+    form.addTextItem().setTitle('學生姓名');
+    form.addMultipleChoiceItem().setTitle('營隊名稱').setChoiceValues(['星光營', '海洋營', '森林營']);
     form.addTextItem().setTitle('家長手機').setHelpText('例如 0910000001');
+    form.addTextItem().setTitle('家長電子信箱').setHelpText('例如 parent@example.com')
+      .setValidation(FormApp.createTextValidation().requireTextIsEmail().setHelpText('請填寫正確的電子信箱').build());
     form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
-    props.setProperty('FORM_ID', form.getId());
+    props.setProperty('FORM_ID_V3', form.getId());
   }
   SpreadsheetApp.flush();
 
   // 3. 預覽分頁
   const out = ss.getSheetByName(OUT_NAME) || ss.insertSheet(OUT_NAME);
   out.clear();
-  out.appendRow(['報名編號', '孩子暱稱', '營隊', '家長手機', '狀態', '通知草稿']);
-  out.getRange('A:D').setNumberFormat('@'); // 當文字存，手機開頭的 0 不會不見
+  out.appendRow(['報名編號', '報名時間', '學生姓名', '營隊名稱', '家長手機', '家長電子信箱', '狀態', '通知草稿']);
+  out.getRange('A:F').setNumberFormat('@'); // 當文字存，手機開頭的 0 不會不見
   out.setFrozenRows(1);
 
   // 4. 裝門鈴：表單一送出，就執行 handleFormSubmit（先拆掉舊的，避免裝兩個）
@@ -449,7 +450,7 @@ function handleFormSubmit(e) {
 
 /** 找到這次的試算表 */
 function getSheet_() {
-  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID_V3');
   return id ? SpreadsheetApp.openById(id) : null;
 }
 
@@ -464,50 +465,50 @@ function rebuildPreview() {
   const rows = raw.getDataRange().getDisplayValues();
   const head = rows.shift() || [];
   const col = name =&gt; head.indexOf(name);
-  const cId = col('報名編號'), cName = col('孩子暱稱'), cCamp = col('營隊'), cPhone = col('家長手機');
+  const cName = col('學生姓名'), cCamp = col('營隊名稱'), cPhone = col('家長手機'), cMail = col('家長電子信箱');
 
-  const byId = {};   // 同一個編號只留最後一次
-  const count = {};
-  const noId = [];
+  // 同一個「學生姓名＋家長手機」＝同一個人，只留最後一次（報名時間也是最後一次送出的時間）
+  // 報名編號由系統自動給：照第一次報名的順序 A001、A002…
+  const people = {};
+  const order = [];
   rows.forEach(r =&gt; {
-    const item = {
-      id: (r[cId] || '').trim(),
-      name: (r[cName] || '').trim(),
-      camp: (r[cCamp] || '').trim(),
-      phone: fixPhone_(r[cPhone])
-    };
-    if (!item.id) { noId.push(item); return; }
-    byId[item.id] = item;
-    count[item.id] = (count[item.id] || 0) + 1;
+    const item = { time: r[0] || '', name: (r[cName] || '').trim(), camp: (r[cCamp] || '').trim(), phone: fixPhone_(r[cPhone]), mail: (r[cMail] || '').trim() };
+    const key = item.name + '|' + item.phone;
+    if (!people[key]) {
+      order.push(key);
+      people[key] = { times: 0, id: 'A' + String(order.length).padStart(3, '0') };
+    }
+    people[key].times += 1;
+    Object.assign(people[key], item);
   });
 
-  const result = [];
-  Object.keys(byId).forEach(id =&gt; result.push(makeLine_(byId[id], count[id])));
-  noId.forEach(item =&gt; result.push(makeLine_(item, 1)));
+  const result = order.map(key =&gt; makeLine_(people[key]));
 
-  if (out.getLastRow() &gt; 1) out.getRange(2, 1, out.getLastRow() - 1, 6).clearContent();
-  if (result.length) out.getRange(2, 1, result.length, 6).setValues(result);
+  if (out.getLastRow() &gt; 1) out.getRange(2, 1, out.getLastRow() - 1, 8).clearContent();
+  if (result.length) out.getRange(2, 1, result.length, 8).setValues(result);
 }
 
 /** 決定狀態和通知草稿 */
-function makeLine_(item, times) {
+function makeLine_(p) {
   const missing = [];
-  if (!item.id) missing.push('報名編號');
-  if (!item.name) missing.push('孩子暱稱');
-  if (!item.camp) missing.push('營隊');
-  if (!item.phone) missing.push('家長手機');
+  if (!p.name) missing.push('學生姓名');
+  if (!p.camp) missing.push('營隊名稱');
+  if (!p.phone) missing.push('家長手機');
+  if (!p.mail) missing.push('家長電子信箱');
 
-  const who = (item.name || '孩子') + '的家長您好：';
+  const who = (p.name || '學生') + '的家長您好：';
+  let status, draft;
   if (missing.length) {
-    return [item.id, item.name, item.camp, item.phone, '待補',
-      who + '報名資料缺少「' + missing.join('、') + '」，請協助補填，謝謝。'];
+    status = '待補';
+    draft = who + '報名資料缺少「' + missing.join('、') + '」，請協助補填，謝謝。';
+  } else if (p.times &gt; 1) {
+    status = '已更新（送出 ' + p.times + ' 次）';
+    draft = who + '已收到您更新後的報名：' + p.camp + '（報名編號 ' + p.id + '），以最後一次為準。';
+  } else {
+    status = 'OK';
+    draft = who + '已收到「' + p.camp + '」報名，報名編號 ' + p.id + '，行前通知會再寄給您。';
   }
-  if (times &gt; 1) {
-    return [item.id, item.name, item.camp, item.phone, '已更新（送出 ' + times + ' 次）',
-      who + '已收到您更新後的報名：' + item.camp + '。以最後一次為準。'];
-  }
-  return [item.id, item.name, item.camp, item.phone, 'OK',
-    who + '已收到「' + item.camp + '」報名，行前通知會再寄給您。'];
+  return [p.id, p.time, p.name, p.camp, p.phone, p.mail, status, draft];
 }
 
 /** 手機號碼：910000001 這種掉了 0 的，幫它補回來 */
@@ -704,28 +705,29 @@ function uploadFile(info) {
     };
   });
 
-  // 故意填錯模擬
-  var rows={};
+  // 故意填錯模擬：同一個「姓名＋手機」＝同一人；編號、時間系統自動給
+  var rows={},order=[],clock=0;
   var cases={
-    ok:{id:'A001',name:'小明',camp:'星光營',phone:'0910000001',msg:'正常填寫 → 狀態 OK，草稿寫好了。'},
-    miss:{id:'A002',name:'小華',camp:'海洋營',phone:'',msg:'漏填手機 → 標成「待補」，不會當作完成。'},
-    dup:{id:'A001',name:'小明',camp:'森林營',phone:'0910000001',msg:'同一個編號再送 → 還是只有一筆，改成最後一次的營隊。'},
-    zero:{id:'A003',name:'小美',camp:'星光營',phone:'910000003',msg:'試算表把 0 吃掉了 → 小幫手幫它補回 0910000003。'}
+    ok:{name:'小明',camp:'星光營',phone:'0910000001',mail:'ming@example.com',msg:'正常填寫 → 系統自動給編號 A001、記下時間，狀態 OK。'},
+    miss:{name:'小華',camp:'海洋營',phone:'',mail:'hua@example.com',msg:'漏填手機 → 標成「待補」，不會當作完成。'},
+    dup:{name:'小明',camp:'森林營',phone:'0910000001',mail:'ming@example.com',msg:'小明再送一次（改報森林營）→ 還是 A001，只更新營隊和時間。'},
+    zero:{name:'小美',camp:'星光營',phone:'910000003',mail:'mei@example.com',msg:'試算表把 0 吃掉了 → 小幫手補回 0910000003。'}
   };
   function draw(){
-    var keys=Object.keys(rows),b=$('simBody');
-    if(!keys.length){b.innerHTML='<tr><td colspan="5" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr>';return}
-    b.innerHTML=keys.map(function(k){var r=rows[k];
+    var b=$('simBody');
+    if(!order.length){b.innerHTML='<tr><td colspan="7" style="color:#888">還沒有資料，按上面的按鈕試試看</td></tr>';return}
+    b.innerHTML=order.map(function(k){var r=rows[k];
       var st=!r.phone?'<span class="no">待補：缺手機</span>':(r.times>1?'<span class="no">已更新（送出 '+r.times+' 次）</span>':'<span class="ok">OK</span>');
-      return '<tr><td>'+r.id+'</td><td>'+r.name+'</td><td>'+r.camp+'</td><td>'+(r.phone||'—')+'</td><td>'+st+'</td></tr>'}).join('');
+      return '<tr><td><b>'+r.id+'</b></td><td>'+r.time+'</td><td>'+r.name+'</td><td>'+r.camp+'</td><td>'+(r.phone||'—')+'</td><td>'+r.mail+'</td><td>'+st+'</td></tr>'}).join('');
   }
   [].forEach.call(document.querySelectorAll('[data-case]'),function(btn){
     btn.onclick=function(){
       var c=btn.dataset.case;
-      if(c==='reset'){rows={};$('simMsg').textContent='';draw();return}
-      var d=cases[c],phone=/^9\d{8}$/.test(d.phone)?'0'+d.phone:d.phone;
-      var times=rows[d.id]?rows[d.id].times+1:1;
-      rows[d.id]={id:d.id,name:d.name,camp:d.camp,phone:phone,times:times};
+      if(c==='reset'){rows={};order=[];clock=0;$('simMsg').textContent='';draw();return}
+      var d=cases[c],phone=/^9\d{8}$/.test(d.phone)?'0'+d.phone:d.phone,key=d.name+'|'+phone;
+      clock+=1;var time='12/23 10:'+String(clock*3).padStart(2,'0');
+      if(!rows[key]){order.push(key);rows[key]={id:'A'+String(order.length).padStart(3,'0'),times:0}}
+      var r=rows[key];r.times+=1;r.name=d.name;r.camp=d.camp;r.phone=phone;r.mail=d.mail;r.time=time;
       $('simMsg').textContent=d.msg;draw();
     };
   });
