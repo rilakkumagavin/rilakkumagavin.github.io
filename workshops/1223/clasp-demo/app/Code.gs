@@ -80,7 +80,7 @@ function installDemoTriggers() {
   const ids = [props.getProperty('NEW_FORM_ID'), props.getProperty('CHANGE_FORM_ID')];
   if (ids.some(x => !x)) throw Error('請先執行 setupDemo');
   const handlers = ['onNewLesson','onLessonChange'];
-  ScriptApp.getProjectTriggers().filter(t => handlers.includes(t.getHandlerFunction())).forEach(ScriptApp.deleteTrigger);
+  ScriptApp.getProjectTriggers().filter(t => handlers.includes(t.getHandlerFunction())).forEach(t => ScriptApp.deleteTrigger(t));
   ids.forEach((id,i) => ScriptApp.newTrigger(handlers[i]).forForm(FormApp.openById(id)).onFormSubmit().create());
 }
 
