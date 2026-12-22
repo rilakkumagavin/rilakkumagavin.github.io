@@ -1016,14 +1016,14 @@ function <b>onOpen</b>() {
   <div class="callout">⏰ setup 也裝好一個門鈴：每天早上 6 點自動在出席總表加上當天日期。</div>
 </section>
 <!-- C5 安裝3 部署 -->
-<section class="slide" data-notes="第一次測試存取選「只有我自己」。部署網址直接打開就是老師後台（部署者就是老師）。加上 ?page=teacher&class=C001 直接到第一班。部署網址不要和試算表一起分享給學生。">
+<section class="slide" data-notes="第一次測試存取選「只有我自己」。部署網址直接打開是學生打卡頁；按頁面最下方「→ 老師後台」，或網址加 ?page=teacher，就是老師後台。部署網址不要和試算表一起分享給學生。">
   <span class="tag">實作 5・安裝 3／3　部署</span>
   <h2>部署，打開老師後台</h2>
   <ol class="steps">
     <li><span class="menu">部署</span> → <span class="menu">新增部署作業</span> → <span class="menu">網頁應用程式</span></li>
     <li>執行身分 <span class="menu">我</span>；存取先選 <span class="menu">只有我自己</span> → <span class="menu">部署</span></li>
-    <li>複製結尾是 <b>/exec</b> 的網址打開 → 直接就是<b>老師後台</b></li>
-    <li>網址後面加 <code>?page=teacher&amp;class=C001</code> 可以直接到第一班</li>
+    <li>複製結尾是 <b>/exec</b> 的網址打開 → 先看到的是<b>學生打卡頁</b></li>
+    <li>按最下方 <span class="menu">→ 老師後台</span>（或網址後面加 <code>?page=teacher</code>）→ 進入<b>老師後台</b></li>
   </ol>
   <div class="callout warn">看不到後台？先確認<b>目前登入的帳號</b>就是部署的帳號；瀏覽器登入多個帳號時，開無痕視窗只登入一個。</div>
 </section>
