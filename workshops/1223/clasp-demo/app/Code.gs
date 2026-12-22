@@ -7,10 +7,11 @@
  *  1. 開始／結束時間以文字寫入總表，避免試算表自動轉成時間值，導致同步時「時間請填 HH:mm」錯誤。
  *  2. time_() 也接受試算表的時間值，舊資料一樣能同步。
  *  3. calendarId 未設定時，自動建立／沿用「公開課練習日曆」，講師不用先手動複製日曆 ID。
+ *  4. 學校網域 CFG.domain 留白時，自動用執行者帳號的網域，任何學校帳號都能直接用。
  */
 const CFG = {
   year: 115,
-  domain: 'csps.tyc.edu.tw',
+  domain: '',   // 留白＝自動用「執行程式的人」的學校網域（例如 ms.tyc.edu.tw）；要指定再填
   calendarId: '',   // 留白＝自動建立「公開課練習日曆」；要用指定日曆再填日曆 ID
   master: '公開課總表', roster: '教師名冊', notices: '通知佇列',
   tz: 'Asia/Taipei'
@@ -30,6 +31,12 @@ function onOpen() {
     .addItem('6. 寄送已勾選通知', 'sendSelectedNotices')
     .addItem('查看兩份表單及網頁網址', 'showDemoLinks')
     .addToUi();
+}
+/** 學校網域：CFG.domain 有填就用它，沒填就用執行者（擁有者）帳號的網域 */
+function domain_(){
+  if (CFG.domain) return String(CFG.domain).toLowerCase();
+  const me = String(Session.getEffectiveUser().getEmail() || '');
+  return (me.split('@')[1] || '').toLowerCase();
 }
 function showDemoLinks(){
   const p=PropertiesService.getDocumentProperties();
@@ -82,7 +89,7 @@ function answers_(e) {
   const a = {};
   e.response.getItemResponses().forEach(x => a[x.getItem().getTitle()] = x.getResponse());
   const email = String(e.response.getRespondentEmail() || '').trim().toLowerCase();
-  if (!email.endsWith('@' + CFG.domain)) throw Error('須使用學校信箱');
+  if (!email.endsWith('@' + domain_())) throw Error('須使用學校信箱');
   const date = a[Q.date] instanceof Date ? a[Q.date] : new Date(a[Q.date]);
   const day = Utilities.formatDate(date, CFG.tz, 'yyyy-MM-dd');
   const start = time_(a[Q.start]), end = time_(a[Q.end]);
@@ -180,12 +187,12 @@ function syncAllLessons() {
 
 function doGet() {
   const email=Session.getActiveUser().getEmail().toLowerCase();
-  if(!email.endsWith('@'+CFG.domain))return HtmlService.createHtmlOutput('請以學校信箱登入查看。');
+  if(!email.endsWith('@'+domain_()))return HtmlService.createHtmlOutput('請以學校信箱登入查看。');
   return HtmlService.createTemplateFromFile('Dashboard').evaluate().setTitle(CFG.year+'學年度公開課一覽');
 }
 function dashboardData() {
   const viewer=Session.getActiveUser().getEmail().toLowerCase();
-  if(!viewer.endsWith('@'+CFG.domain))throw Error('請使用學校信箱登入');
+  if(!viewer.endsWith('@'+domain_()))throw Error('請使用學校信箱登入');
   const s=sheet_(CFG.master,HEAD), roster=sheet_(CFG.roster,['姓名','電子郵件','職稱']);
   const rows=s.getLastRow()<2?[]:s.getRange(2,1,s.getLastRow()-1,HEAD.length).getValues()
     .filter(r=>Number(r[0])===CFG.year).map(r=>({name:r[1],role:r[3],day:dateText_(r[4]),
