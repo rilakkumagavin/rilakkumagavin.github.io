@@ -8,11 +8,13 @@
  *  2. time_() 也接受試算表的時間值，舊資料一樣能同步。
  *  3. calendarId 未設定時，自動建立／沿用「公開課練習日曆」，講師不用先手動複製日曆 ID。
  *  4. 學校網域 CFG.domain 留白時，自動用執行者帳號的網域，任何學校帳號都能直接用。
+ *  5. 部署一覽表後把網址貼到 CFG.dashboardUrl；學校帳號的 getUrl() 會給出打不開的網址。
  */
 const CFG = {
   year: 115,
   domain: '',   // 留白＝自動用「執行程式的人」的學校網域（例如 ms.tyc.edu.tw）；要指定再填
   calendarId: '',   // 留白＝自動建立「公開課練習日曆」；要用指定日曆再填日曆 ID
+  dashboardUrl: '', // 部署網頁後，把 /exec 網址貼在引號裡（通知信會用到）
   master: '公開課總表', roster: '教師名冊', notices: '通知佇列',
   tz: 'Asia/Taipei'
 };
@@ -33,6 +35,10 @@ function onOpen() {
     .addToUi();
 }
 /** 學校網域：CFG.domain 有填就用它，沒填就用執行者（擁有者）帳號的網域 */
+function dashUrl_(){
+  // 學校帳號下 getUrl() 可能給出打不開的網址，所以優先用 CFG 填好的網址
+  return CFG.dashboardUrl || ScriptApp.getService().getUrl() || '';
+}
 function domain_(){
   if (CFG.domain) return String(CFG.domain).toLowerCase();
   const me = String(Session.getEffectiveUser().getEmail() || '');
@@ -42,7 +48,7 @@ function showDemoLinks(){
   const p=PropertiesService.getDocumentProperties();
   SpreadsheetApp.getUi().alert('新增表單：'+(p.getProperty('NEW_FORM_URL')||'尚未建立')+
     '\n修改表單：'+(p.getProperty('CHANGE_FORM_URL')||'尚未建立')+
-    '\n儀表板：'+(ScriptApp.getService().getUrl()||'尚未部署'));
+    '\n儀表板：'+(dashUrl_()||'尚未部署'));
 }
 
 function sheet_(name, headers) {
@@ -211,7 +217,7 @@ function buildNoticeQueue() {
   if(s.getLastRow()>1)s.getRange(2,1,s.getLastRow()-1,NOTICE_HEAD.length).clearContent();
   const p=PropertiesService.getDocumentProperties();
   const newUrl=p.getProperty('NEW_FORM_URL')||'',changeUrl=p.getProperty('CHANGE_FORM_URL')||'';
-  const dashboard=ScriptApp.getService().getUrl()||'請填儀表板網址';
+  const dashboard=dashUrl_()||'請填儀表板網址';
   const out=[];
   data.missing.forEach(x=>{const person=rosterName_(x.name);if(person)out.push([false,'未填寫',x.name,person,'【公開課】請填報公開課資料',x.name+'老師您好：請填報公開課時間：'+newUrl+'\n公開課一覽：'+dashboard+'\n請使用學校信箱查看。','','']);});
   data.rows.forEach(x=>{const person=rosterName_(x.name);if(!person)return;
