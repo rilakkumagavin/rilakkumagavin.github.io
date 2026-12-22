@@ -8180,8 +8180,18 @@ function at_(date, hhmm) {
     $('prog').style.width=((i+1)/slides.length*100)+'%';
     $('notes').textContent='講師備註｜'+(slides[i].dataset.notes||'');
     $('stage').scrollTop=0;
+    fit();
     try{history.replaceState(null,'','#'+(i+1))}catch(e){}
   }
+  // 自動縮放：內容比畫面高時，整頁等比縮小到剛好放得下（最小 0.5，再小就改用捲動）
+  function fit(){
+    var s=slides[i],st=$('stage');if(!s)return;
+    s.style.zoom='';
+    var need=s.scrollHeight,h=st.clientHeight;
+    if(need>h+2)s.style.zoom=Math.max(.5,(h-4)/need).toFixed(3);
+  }
+  window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   $('prev').onclick=function(){show(i-1)};
   $('next').onclick=function(){show(i+1)};
   // 倒數計時＋小動物賽跑：越接近時間到，跑跳越快；時間到跑回家
