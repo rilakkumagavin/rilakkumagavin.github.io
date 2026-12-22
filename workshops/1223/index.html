@@ -328,13 +328,22 @@ textarea.src{position:absolute;left:-9999px}
   <div class="callout warn">🧪 <b>測試模式</b>預設打勾：信全部寄到你自己的信箱，不會寄給家長。<br>正式使用時，才到「設定」把測試模式取消勾選。</div>
 </section>
 
-<!-- 12 帶回家 -->
-<section class="slide" data-notes="每位老師寫一句自己的版本，貼到 Padlet 或念出來。這句話就是之後給 AI 的需求。">
-  <span class="tag">帶回家</span>
-  <h2>換成你自己的工作</h2>
-  <p class="big">把這句話填完，就是一份給 AI 的需求：</p>
-  <div class="fill">當 <u></u> 送出 <u></u> 時，<br>我希望自動 <u></u>，<br>如果 <u></u>，就 <u></u>。</div>
-  <div class="callout">例：當<b>家長</b>送出<b>回條</b>時，我希望自動<b>統計人數</b>，如果<b>沒勾選同意</b>，就<b>標成待確認</b>。</div>
+<!-- Y1 換你來 -->
+<section class="slide" data-notes="剛剛做的是營隊報名。請老師換成自己工作上的報名：社團、課後班、活動……用自己的話寫需求，接上這段話貼給 AI。巡堂檢查需求有沒有寫到名額和要整理什麼。">
+  <span class="tag">換你來・實作</span>
+  <h2>做一個你自己的報名系統</h2>
+  <div class="row"><div class="card"><div class="ico">⚽</div><b>社團選填</b></div><div class="card"><div class="ico">📚</div><b>課後班報名</b></div><div class="card"><div class="ico">🎪</div><b>校慶活動報名</b></div></div>
+  <ol class="steps">
+    <li>用自己的話寫需求：誰來填？填什麼？收到後做什麼？什麼不能發生？</li>
+    <li>需求下面，接上這段話 ⬇️，整段貼給 AI</li>
+    <li>照剛剛的方法貼上、執行、自己試填</li>
+  </ol>
+  <pre class="prompt" id="y1" style="font-size:clamp(15px,1.6vw,20px)">請依照上面的需求，寫一支 Google Apps Script 程式：
+1. 只要一個 Code.gs，函式叫 setupForm，執行後自動建立 Google 表單和接收回應的試算表。
+2. 收到回應自動整理：給報名編號、找出漏填；有名額的照報名先後排正取、備取。
+3. 通知只寫草稿，不要寄信。執行完印出表單和試算表網址。
+4. 加上中文註解；有不清楚的地方，先問我。</pre>
+  <div class="actions"><button class="btn copy" data-src="y1">📋 複製這段話</button></div>
 </section>
 
 <!-- 13 範例2 介紹 -->
@@ -405,6 +414,23 @@ textarea.src{position:absolute;left:-9999px}
   <div class="callout warn">✅ 驗收三問：修改有沒有變兩筆？同一天別的老師有沒有被影響？待補正的有沒有被硬排進日曆？</div>
 </section>
 
+<!-- Y2 換你來 -->
+<section class="slide" data-notes="剛剛做的是公開課排進日曆。請老師換成需要「排時間」的事：場地、會談、器材借用。提醒：要排進日曆的事，一定要有日期和開始、結束時間的題目。">
+  <span class="tag">換你來・實作</span>
+  <h2>表單填好，自動排進行事曆</h2>
+  <div class="row"><div class="card"><div class="ico">🏫</div><b>場地借用</b></div><div class="card"><div class="ico">👨‍👩‍👧</div><b>親師會談預約</b></div><div class="card"><div class="ico">🎥</div><b>器材借用</b></div></div>
+  <ol class="steps">
+    <li>用自己的話寫需求：誰來填？填什麼？收到後做什麼？什麼不能發生？</li>
+    <li>需求下面，接上這段話 ⬇️，整段貼給 AI</li>
+    <li>照剛剛的方法貼上、執行、自己試填</li>
+  </ol>
+  <pre class="prompt" id="y2" style="font-size:clamp(15px,1.6vw,20px)">請依照上面的需求，寫一支 Google Apps Script 程式：
+1. 只要一個 Code.gs，函式叫 setupForm，執行後自動建立 Google 表單、試算表和一個專用的 Google 日曆。
+2. 每筆回應自動在專用日曆建立活動；同一個人再填一次是修改，搬動原本那筆，不要重複。
+3. 日期或時間不對的，不要排進日曆，在試算表標成待確認。執行完印出表單、試算表網址。
+4. 加上中文註解；有不清楚的地方，先問我。</pre>
+  <div class="actions"><button class="btn copy" data-src="y2">📋 複製這段話</button></div>
+</section>
 <!-- F1 實作3 介紹 -->
 <section class="slide" data-notes="範例 2 是精簡版；實作 3 是學校真正在用的完整版縮小教學版：兩份表單（新增、修改）、教師名冊核對身分、指定日曆、HTML 一覽表、三類通知。這段要用學校帳號（csps.tyc.edu.tw），因為程式會檢查學校信箱。全部在測試用的新試算表操作，不會動到正式系統。">
   <span class="tag adv">實作 3　完整版公開課系統</span>
@@ -664,6 +690,23 @@ function <b>onOpen</b>() {
   </div>
 </section>
 
+<!-- Y3 換你來 -->
+<section class="slide" data-notes="剛剛一段一段建了完整版系統，也學會自己做選單。請老師拿一份自己手上真的在用的試算表（先複製一份副本！），想一件每次都要手動做的事，做成一個選單按鈕。">
+  <span class="tag">換你來・實作</span>
+  <h2>幫你的試算表加一個自己的選單</h2>
+  <div class="row"><div class="card"><div class="ico">📊</div><b>一鍵統計</b></div><div class="card"><div class="ico">🧹</div><b>一鍵清理空白列</b></div><div class="card"><div class="ico">🗂️</div><b>一鍵整理到新分頁</b></div></div>
+  <ol class="steps">
+    <li>用自己的話寫需求：誰來填？填什麼？收到後做什麼？什麼不能發生？</li>
+    <li>需求下面，接上這段話 ⬇️，整段貼給 AI</li>
+    <li>照剛剛的方法貼上、執行、自己試填</li>
+  </ol>
+  <pre class="prompt" id="y3" style="font-size:clamp(15px,1.6vw,20px)">請依照上面的需求，寫一支 Google Apps Script 程式：
+1. 程式綁在這份試算表（擴充功能 → Apps Script），只要一個 Code.gs。
+2. 用 onOpen 在試算表上方建立一個選單，每個選項對應一個功能。
+3. 不要刪除原始資料；要整理的結果放到新的分頁。
+4. 加上中文註解，告訴我每個選項怎麼測試；有不清楚的地方，先問我。</pre>
+  <div class="actions"><button class="btn copy" data-src="y3">📋 複製這段話</button></div>
+</section>
 <!-- AI1 封面 -->
 <section class="slide" data-notes="實作 4 用的是大家剛剛親手建好的公開課系統。目標不是學會寫程式，而是學會「把需求說清楚、讓 AI 改一小處、自己驗收、能上線也能復原」。可以用 ChatGPT 或 Gemini。">
   <span class="tag">實作 4　AI 協作開發</span>
@@ -860,6 +903,23 @@ function <b>onOpen</b>() {
   <div class="callout">遇到問題，<b>沿著地圖一層一層查</b>；請 AI 幫忙時，<b>告訴它是哪一層</b>。</div>
 </section>
 
+<!-- Y4 換你來 -->
+<section class="slide" data-notes="用剛建好的公開課系統，請老師自己想一個小改善，用自己的話寫，接上這段話。重點是「只改一處」，改完照前面的方法驗收、部署新版本。">
+  <span class="tag">換你來・實作</span>
+  <h2>請 AI 幫你改一個地方</h2>
+  <div class="row"><div class="card"><div class="ico">✏️</div><b>改一句提示文字</b></div><div class="card"><div class="ico">➕</div><b>加一個欄位</b></div><div class="card"><div class="ico">🔍</div><b>加一個篩選</b></div></div>
+  <ol class="steps">
+    <li>用自己的話寫需求：誰來填？填什麼？收到後做什麼？什麼不能發生？</li>
+    <li>需求下面，接上這段話 ⬇️，整段貼給 AI</li>
+    <li>照剛剛的方法貼上、執行、自己試填</li>
+  </ol>
+  <pre class="prompt" id="y4" style="font-size:clamp(15px,1.6vw,20px)">請依照上面的需求，只修改這一個地方，其他都不要動：
+1. 先告訴我要改哪個檔案、哪個函式，附上原本的程式片段。
+2. 給我修改前、修改後的片段，不要要我整份覆蓋。
+3. 不要拿掉任何權限或身分檢查。
+4. 告訴我怎麼測試、改壞了怎麼還原；有不清楚的地方，先問我。</pre>
+  <div class="actions"><button class="btn copy" data-src="y4">📋 複製這段話</button></div>
+</section>
 <!-- C1 實作5 封面 -->
 <section class="slide" data-notes="實作 5 是一套真正在班上用的系統：班級打卡系統（班務實驗室第 61 版）。先完整安裝一次，再用前面學到的 AI 協作方法改它。全部用虛構名單、測試試算表。完整 15 課建置手冊在 classroom-ai-lab 網站。">
   <span class="tag">實作 5　班級打卡系統</span>
@@ -1025,6 +1085,23 @@ function <b>onOpen</b>() {
   </div>
   <div class="callout warn">🔑 私鑰、部署網址、含 QR 的截圖：<b>不給 AI、不放教材、不上傳 GitHub</b>。</div>
   <div class="actions"><a class="btn light" href="https://rilakkumagavin.github.io/classroom-ai-lab/" target="_blank" rel="noopener">📘 建置手冊第 11、12 課</a></div>
+</section>
+<!-- Y5 換你來 -->
+<section class="slide" data-notes="請老師以自己班上的使用情境，想一個打卡系統的小改善。只在測試副本做，只用虛構名單。貼給 AI 時，只附和需求有關的檔案或函式。">
+  <span class="tag">換你來・實作</span>
+  <h2>為打卡系統提一個小改善</h2>
+  <div class="row"><div class="card"><div class="ico">💬</div><b>改一句提示</b></div><div class="card"><div class="ico">🏷️</div><b>加一個行為項目說明</b></div><div class="card"><div class="ico">🖥️</div><b>教室畫面多顯示一項資訊</b></div></div>
+  <ol class="steps">
+    <li>用自己的話寫需求：誰來填？填什麼？收到後做什麼？什麼不能發生？</li>
+    <li>需求下面，接上這段話 ⬇️，整段貼給 AI</li>
+    <li>照剛剛的方法貼上、執行、自己試填</li>
+  </ol>
+  <pre class="prompt" id="y5" style="font-size:clamp(15px,1.6vw,20px)">這是班級打卡系統（Code.gs、Teacher、Kiosk、Student、Qr、FX）。請依照上面的需求，只改這一件事：
+1. 先讀懂相關程式，告訴我要改哪個檔案、哪個函式，附上原本的片段。
+2. 給我修改前、修改後的片段；保留身分檢查、班級隔離和原有資料規則。
+3. 只用虛構資料測試，告訴我怎麼驗收、怎麼還原。
+4. 有不清楚的地方，先問我，不要自己猜。</pre>
+  <div class="actions"><button class="btn copy" data-src="y5">📋 複製這段話</button></div>
 </section>
 <!-- 18 講師示範 介紹 -->
 <section class="slide" data-notes="這一段學員不用操作，只看。重點是讓老師知道：今天手動複製貼上的東西，進階之後可以放在自己電腦，用一個指令推上去；也可以請 AI 直接操作瀏覽器幫忙測。示範的是更完整的公開課系統：兩份表單（新增、修改）、教師名冊、HTML 一覽表、三類通知。">
