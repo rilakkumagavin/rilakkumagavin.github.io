@@ -1088,6 +1088,69 @@ function <b>onOpen</b>() {
   <div class="callout warn">原則：<b>不要為了讓它動，就把檢查拿掉</b>。先找到原因，再修。</div>
 </section>
 
+<!-- O1 自己來 -->
+<section class="slide" data-notes="前面是講師帶著做，這一段換老師自己來：自己寫需求，請 AI 寫程式。講師巡堂，看大家需求寫得清不清楚。">
+  <span class="tag">換你來</span>
+  <h1>寫下需求，<br>讓 AI 做出你的表單</h1>
+  <ol class="flow">
+    <li><span>📝</span>寫需求</li>
+    <li><span>➕</span>接上一段話</li>
+    <li><span>🤖</span>貼給 AI</li>
+    <li><span>▶️</span>貼上執行</li>
+  </ol>
+</section>
+
+<!-- O2 寫需求 -->
+<section class="slide" data-notes="請老師挑一件最近真的遇到的事，用自己的話寫，不用套格式。巡堂時用這四個問題檢查，漏了就追問。">
+  <span class="tag">1　寫需求</span>
+  <h2>用自己的話，回答四個問題</h2>
+  <div class="row">
+    <div class="card"><div class="ico">👥</div><b>誰來填？</b></div>
+    <div class="card"><div class="ico">📋</div><b>填哪些題目？</b><small>單選、簡答？要不要必填？</small></div>
+    <div class="card"><div class="ico">⚙️</div><b>收到後要做什麼？</b><small>統計人數？找出漏填？</small></div>
+    <div class="card"><div class="ico">🚫</div><b>什麼不能發生？</b></div>
+  </div>
+  <div class="callout">例：家長回覆孩子參不參加 3/20 校外教學。題目有學生姓名、班級、參加或不參加、午餐葷素。收到後統計每班人數。不要收身分證。</div>
+</section>
+
+<!-- O3 接上一段話 -->
+<section class="slide" data-notes="唯一要照抄的就是這段，接在自己的需求下面一起貼給 AI。它確保 AI 交出來的程式，可以照我們學過的方法直接執行。">
+  <span class="tag">2　接上這段話</span>
+  <h2>需求下面，接上這段話</h2>
+  <pre class="prompt" id="own-fixed" style="font-size:clamp(17px,1.9vw,24px)">請依照上面的需求，寫一支 Google Apps Script 程式：
+1. 只要一個 Code.gs，函式叫 setupForm，執行後自動建立 Google 表單和接收回應的試算表。
+2. 執行完在「執行記錄」印出表單網址和試算表網址。
+3. 加上中文註解，不要寄信。
+4. 有不清楚的地方，先問我。</pre>
+  <div class="actions"><button class="btn copy" data-src="own-fixed">📋 複製這段話</button></div>
+  <p class="big">然後整段貼給 ChatGPT、Gemini 或 Claude。</p>
+</section>
+
+<!-- O4 貼上執行 -->
+<section class="slide" data-notes="跟範例 1 的做法一樣：新專案、貼上、執行、授權、看執行記錄。">
+  <span class="tag">3　貼上執行</span>
+  <h2>跟範例 1 一樣：貼上、執行</h2>
+  <ol class="steps">
+    <li>Apps Script → <span class="menu">＋ 新專案</span>，貼上 AI 給的程式</li>
+    <li>選 <span class="menu">setupForm</span> → <span class="menu">▶ 執行</span> → 授權</li>
+    <li>打開執行記錄裡的<b>表單網址</b>，自己填一筆</li>
+    <li>打開<b>試算表網址</b>，看資料有沒有進來</li>
+  </ol>
+  <div class="actions"><a class="btn light" href="https://script.google.com/home?hl=zh-tw" target="_blank" rel="noopener">🚀 打開 Apps Script</a></div>
+</section>
+
+<!-- O5 不對就問 -->
+<section class="slide" data-notes="不給範本，請老師用自己的話跟 AI 說。重點：紅字整段貼、說清楚預期和實際、一次只改一件事。最後請隔壁老師用手機試填一次。">
+  <span class="tag">4　不對就問 AI</span>
+  <h2>不對？直接跟 AI 說</h2>
+  <div class="row">
+    <div class="card"><div class="ico">🟥</div><b>出現紅字</b>整段複製給 AI</div>
+    <div class="card"><div class="ico">🟧</div><b>結果不對</b>說「我想要＿＿，結果卻＿＿」</div>
+    <div class="card"><div class="ico">🟩</div><b>想再加</b>一次只改一件事</div>
+  </div>
+  <div class="callout">🎉 最後請隔壁老師用手機填一次。資料有進試算表，就完成了！</div>
+</section>
+
 <!-- 22 結尾 -->
 <section class="slide" data-notes="收尾：請老師說一個回去想自動化的工作。">
   <span class="tag">今天學到</span>
