@@ -539,7 +539,7 @@ function <b>sayHello</b>() {
     <div>
       <ol class="steps" style="margin-top:0">
         <li>程式碼.gs <b>全選刪掉暖身程式</b>，貼上第 1 段，<span class="menu">💾</span></li>
-        <li>回試算表 <span class="menu">F5</span> → 出現 <span class="menu">公開課教學系統</span>，裡面有 7 個選項</li>
+        <li>回試算表 <span class="menu">F5</span> → 出現 <span class="menu">公開課教學系統</span>，裡面有 8 個選項</li>
         <li>先別點！功能還沒貼，點了會說「找不到函式」</li>
       </ol>
       <div class="actions"><button class="btn copy" data-src="src-p1">📋 複製第 1 段</button></div>
@@ -647,7 +647,31 @@ function <b>onOpen</b>() {
       <div class="callout" style="font-size:.9em;margin-bottom:0">只找<b>同一位老師</b>的活動，同一天其他老師不會被覆寫。</div></div>
   </div>
   <div class="callout">沒出現？到 Apps Script 左邊 <span class="menu">執行項目</span> 看紅字：姓名不符、時間格式、日期不在學年度…</div>
-  <div class="callout">🧪 想先看一堆資料？選單 <span class="menu">測試：產生模擬資料</span>：6 位虛構教師＋4 堂課，自動進總表和日曆（重按不會重複）。</div>
+  <div class="callout">🧪 總表空空的、還沒人填？下一頁一鍵灌入模擬資料。</div>
+</section>
+
+<!-- S5m 一鍵模擬資料 -->
+<section class="slide" data-notes="第 1 段的選單已經放了「測試：產生模擬資料」，貼完第 5 段就能按。它做兩件事：教師名冊加 6 位虛構教師（example.org 假信箱），總表加 4 堂課並馬上同步到日曆。測試教師戊、己故意沒排課，第 6 段的一覽表和第 7 段的通知佇列才有「尚未填寫」可以看。重按不會重複新增。模擬資料不經過表單，所以不會檢查學校信箱；要體驗表單流程，還是要把自己加進名冊再填一筆。">
+  <span class="tag adv">實作 3・沒有資料也能練</span>
+  <h2>一鍵產生模擬資料</h2>
+  <div class="split" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>試算表選單 <span class="menu">公開課教學系統</span> → <span class="menu">測試：產生模擬資料</span></li>
+        <li>跳出「模擬資料完成」→ <span class="menu">確定</span></li>
+        <li><b>教師名冊</b>：多了 6 位測試教師</li>
+        <li><b>公開課總表</b>：4 堂課，狀態都是「已同步」</li>
+        <li>日曆勾 <span class="menu">公開課練習日曆</span>，3、4 月出現 4 堂課 📅</li>
+      </ol>
+    </div>
+    <div class="card" style="font-size:clamp(17px,1.9vw,23px);line-height:1.8"><b><code>addTestData()</code> 做了什麼？</b><br>
+      ① 📋 名冊沒有的才加（甲～己，假信箱 example.org）<br>
+      ② ✏️ 總表沒排過的才加，一位老師一列<br>
+      ③ 📅 每加一列就呼叫 <code>syncRow_()</code> 進日曆<br>
+      ④ 🙋 戊、己 故意不排課 → 一覽表「尚未填寫」<br>
+      <small>重按不會重複新增</small></div>
+  </div>
+  <div class="callout warn">模擬資料<b>不經過表單</b>。要體驗「填表單 → 自動進總表」，還是要把自己的姓名和學校信箱加進名冊，再用新增表單填一筆。</div>
 </section>
 
 <!-- S5b 修改 -->
@@ -718,6 +742,7 @@ function <b>onOpen</b>() {
   <span class="tag adv">實作 3・救援包</span>
   <h2>卡住了？一次複製整份</h2>
   <p class="big">七段合起來就是這整份。貼錯、漏貼，直接<b>全選刪掉、貼上整份</b>就好。</p>
+  <div class="callout">貼完回試算表 <span class="menu">F5</span>，依序按選單 1、2；總表沒資料就按 <span class="menu">測試：產生模擬資料</span>。</div>
   <div class="actions">
     <button class="btn copy" data-src="src-full-gs">📋 複製完整 程式碼.gs</button>
     <button class="btn copy" data-src="src-full-html">📋 複製 Dashboard.html</button>
