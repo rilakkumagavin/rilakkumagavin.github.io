@@ -539,7 +539,7 @@ function <b>sayHello</b>() {
     <div>
       <ol class="steps" style="margin-top:0">
         <li>程式碼.gs <b>全選刪掉暖身程式</b>，貼上第 1 段，<span class="menu">💾</span></li>
-        <li>回試算表 <span class="menu">F5</span> → 出現 <span class="menu">公開課教學系統</span>，裡面有 8 個選項</li>
+        <li>回試算表 <span class="menu">F5</span> → 出現 <span class="menu">公開課教學系統</span>，裡面有 9 個選項</li>
         <li>先別點！功能還沒貼，點了會說「找不到函式」</li>
       </ol>
       <div class="actions"><button class="btn copy" data-src="src-p1">📋 複製第 1 段</button></div>
@@ -671,7 +671,30 @@ function <b>onOpen</b>() {
       ④ 🙋 戊、己 故意不排課 → 一覽表「尚未填寫」<br>
       <small>重按不會重複新增</small></div>
   </div>
-  <div class="callout warn">模擬資料<b>不經過表單</b>。要體驗「填表單 → 自動進總表」，還是要把自己的姓名和學校信箱加進名冊，再用新增表單填一筆。</div>
+  <div class="callout warn">模擬資料<b>不經過表單</b>。要體驗「填表單 → 自動進總表」，下一頁用自己的帳號建一筆。</div>
+</section>
+
+<!-- S5r 用我的帳號建立一筆 -->
+<section class="slide" data-notes="這是真的走一次表單流程：名冊加入自己（第一次會跳兩個輸入框問姓名、職稱），沒裝門鈴會順手裝好，最後給一個『已經幫你填好』的新增表單連結。打開後用同一個學校帳號按提交，總表幾秒後多一列、狀態已同步，日曆 2027/5/12 出現。表單上的內容都可以自己改；姓名一定要和名冊一樣。如果沒出現：看 Apps Script 執行項目的紅字，最常見是用了另一個帳號提交。">
+  <span class="tag adv">實作 3・用自己的資料測一次</span>
+  <h2>用我的帳號建立一筆</h2>
+  <div class="split" style="grid-template-columns:1fr 1.05fr">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li>選單 <span class="menu">測試：用我的帳號建立一筆</span></li>
+        <li>第一次會問<b>姓名</b>、<b>職稱</b> → 自動加進教師名冊</li>
+        <li>按 <span class="menu">打開預填好的新增表單</span>：內容已填好，可以改</li>
+        <li>用<b>同一個學校帳號</b>按 <span class="menu">提交</span></li>
+        <li>回總表：多一列「已同步」；日曆 5/12 出現你的課 📅</li>
+      </ol>
+    </div>
+    <div class="card" style="font-size:clamp(17px,1.9vw,23px);line-height:1.8"><b>這一筆和模擬資料差在哪？</b><br>
+      🧪 模擬資料：程式直接寫進總表<br>
+      🙋 這一筆：<b>真的</b>由表單送出<br>
+      → 會經過門鈴、信箱檢查、名冊核對、日曆同步<br>
+      <small>之後再用「修改表單」改時間，看同一列跟著變</small></div>
+  </div>
+  <div class="callout">沒出現？Apps Script <span class="menu">執行項目</span> 看紅字。最常見：用<b>另一個帳號</b>提交、姓名和名冊不一樣。</div>
 </section>
 
 <!-- S5b 修改 -->
@@ -742,7 +765,7 @@ function <b>onOpen</b>() {
   <span class="tag adv">實作 3・救援包</span>
   <h2>卡住了？一次複製整份</h2>
   <p class="big">七段合起來就是這整份。貼錯、漏貼，直接<b>全選刪掉、貼上整份</b>就好。</p>
-  <div class="callout">貼完回試算表 <span class="menu">F5</span>，依序按選單 1、2；總表沒資料就按 <span class="menu">測試：產生模擬資料</span>。</div>
+  <div class="callout">貼完回試算表 <span class="menu">F5</span>，依序按選單 1、2；總表沒資料就按 <span class="menu">測試：產生模擬資料</span>，想走真實流程按 <span class="menu">測試：用我的帳號建立一筆</span>。</div>
   <div class="actions">
     <button class="btn copy" data-src="src-full-gs">📋 複製完整 程式碼.gs</button>
     <button class="btn copy" data-src="src-full-html">📋 複製 Dashboard.html</button>
@@ -1770,6 +1793,7 @@ function onOpen() {
     .addItem('5. 勾選全部通知', 'selectAllNotices')
     .addItem('6. 寄送已勾選通知', 'sendSelectedNotices')
     .addItem('測試：產生模擬資料', 'addTestData')
+    .addItem('測試：用我的帳號建立一筆', 'addMyRealTest')
     .addItem('查看兩份表單及網頁網址', 'showDemoLinks')
     .addToUi();
 }
@@ -1972,7 +1996,48 @@ function addTestData() {
     n2++;
   });
   SpreadsheetApp.getUi().alert('模擬資料完成：名冊新增 ' + add.length + ' 位、總表新增 ' + n2 + ' 堂（已同步到日曆）。\n' +
-    '想自己測表單：把你的姓名和學校信箱加進「教師名冊」，再用「新增表單」填一筆。');
+    '想自己測表單：選單「測試：用我的帳號建立一筆」。');
+}
+
+/** 測試用：用「我自己的帳號」走一次真實流程（名冊 → 預填表單 → 提交 → 總表 → 日曆）。 */
+function addMyRealTest() {
+  const ui = SpreadsheetApp.getUi();
+  const me = String(Session.getActiveUser().getEmail() || '').trim().toLowerCase();
+  if (!me.endsWith('@' + domain_())) { ui.alert('請用學校帳號（@' + domain_() + '）開這份試算表再試一次。'); return; }
+  // 1. 名冊：沒有我就加（第一次會問姓名、職稱）
+  let person = rosterPerson_(me);
+  if (!person) {
+    const a = ui.prompt('把你加進教師名冊', '請輸入你的姓名（之後填表單要一模一樣）：', ui.ButtonSet.OK_CANCEL);
+    if (a.getSelectedButton() !== ui.Button.OK || !a.getResponseText().trim()) return;
+    const b = ui.prompt('把你加進教師名冊', '職稱（例如：導師、科任）：', ui.ButtonSet.OK_CANCEL);
+    if (b.getSelectedButton() !== ui.Button.OK) return;
+    person = {name: a.getResponseText().trim(), role: b.getResponseText().trim() || '教師'};
+    sheet_(CFG.roster, ['姓名','電子郵件','職稱']).appendRow([person.name, me, person.role]);
+  }
+  // 2. 門鈴沒裝就順手裝好
+  const hasTrigger = ScriptApp.getProjectTriggers().some(t =&gt; t.getHandlerFunction() === 'onNewLesson');
+  if (!hasTrigger) installDemoTriggers();
+  // 3. 做一個「已幫你填好」的新增表單連結，打開按提交就好
+  const id = PropertiesService.getDocumentProperties().getProperty('NEW_FORM_ID');
+  if (!id) { ui.alert('請先執行選單「1. 建立資料表與兩份表單」'); return; }
+  const form = FormApp.openById(id), r = form.createResponse();
+  const fill = {}; fill[Q.name] = person.name; fill[Q.role] = person.role;
+  fill[Q.start] = '10:00'; fill[Q.end] = '10:40'; fill[Q.klass] = '601'; fill[Q.place] = '601教室';
+  fill[Q.observers] = '測試教師甲、測試教師乙';
+  form.getItems().forEach(it =&gt; {
+    const t = it.getTitle();
+    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T00:00:00+08:00')));
+    else if (fill[t]) r.withItemResponse(it.asTextItem().createResponse(fill[t]));
+  });
+  const url = r.toPrefilledUrl();
+  const esc = x =&gt; String(x).replace(/[&amp;&lt;&gt;"]/g, c =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;'}[c]));
+  const html = HtmlService.createHtmlOutput(
+    '&lt;div style="font-family:sans-serif;font-size:15px;line-height:1.7"&gt;' +
+    '&lt;p&gt;✅ 名冊已有：&lt;b&gt;' + esc(person.name) + '&lt;/b&gt;（' + esc(me) + '）&lt;/p&gt;' +
+    '&lt;p&gt;① 按下面按鈕打開表單，資料已幫你填好，可以自己改。&lt;br&gt;② 用&lt;b&gt;同一個學校帳號&lt;/b&gt;按「提交」。&lt;br&gt;③ 回到「公開課總表」，幾秒後出現你這一列，狀態「已同步」。&lt;/p&gt;' +
+    '&lt;p&gt;&lt;a href="' + esc(url) + '" target="_blank" style="display:inline-block;background:#12574e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none"&gt;打開預填好的新增表單&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;'
+  ).setWidth(460).setHeight(300);
+  ui.showModalDialog(html, '用我的帳號建立一筆');
 }
 </textarea>
 <textarea class="src" id="src-p6" readonly>
@@ -7722,6 +7787,7 @@ function onOpen() {
     .addItem('5. 勾選全部通知', 'selectAllNotices')
     .addItem('6. 寄送已勾選通知', 'sendSelectedNotices')
     .addItem('測試：產生模擬資料', 'addTestData')
+    .addItem('測試：用我的帳號建立一筆', 'addMyRealTest')
     .addItem('查看兩份表單及網頁網址', 'showDemoLinks')
     .addToUi();
 }
@@ -7917,7 +7983,48 @@ function addTestData() {
     n2++;
   });
   SpreadsheetApp.getUi().alert('模擬資料完成：名冊新增 ' + add.length + ' 位、總表新增 ' + n2 + ' 堂（已同步到日曆）。\n' +
-    '想自己測表單：把你的姓名和學校信箱加進「教師名冊」，再用「新增表單」填一筆。');
+    '想自己測表單：選單「測試：用我的帳號建立一筆」。');
+}
+
+/** 測試用：用「我自己的帳號」走一次真實流程（名冊 → 預填表單 → 提交 → 總表 → 日曆）。 */
+function addMyRealTest() {
+  const ui = SpreadsheetApp.getUi();
+  const me = String(Session.getActiveUser().getEmail() || '').trim().toLowerCase();
+  if (!me.endsWith('@' + domain_())) { ui.alert('請用學校帳號（@' + domain_() + '）開這份試算表再試一次。'); return; }
+  // 1. 名冊：沒有我就加（第一次會問姓名、職稱）
+  let person = rosterPerson_(me);
+  if (!person) {
+    const a = ui.prompt('把你加進教師名冊', '請輸入你的姓名（之後填表單要一模一樣）：', ui.ButtonSet.OK_CANCEL);
+    if (a.getSelectedButton() !== ui.Button.OK || !a.getResponseText().trim()) return;
+    const b = ui.prompt('把你加進教師名冊', '職稱（例如：導師、科任）：', ui.ButtonSet.OK_CANCEL);
+    if (b.getSelectedButton() !== ui.Button.OK) return;
+    person = {name: a.getResponseText().trim(), role: b.getResponseText().trim() || '教師'};
+    sheet_(CFG.roster, ['姓名','電子郵件','職稱']).appendRow([person.name, me, person.role]);
+  }
+  // 2. 門鈴沒裝就順手裝好
+  const hasTrigger = ScriptApp.getProjectTriggers().some(t =&gt; t.getHandlerFunction() === 'onNewLesson');
+  if (!hasTrigger) installDemoTriggers();
+  // 3. 做一個「已幫你填好」的新增表單連結，打開按提交就好
+  const id = PropertiesService.getDocumentProperties().getProperty('NEW_FORM_ID');
+  if (!id) { ui.alert('請先執行選單「1. 建立資料表與兩份表單」'); return; }
+  const form = FormApp.openById(id), r = form.createResponse();
+  const fill = {}; fill[Q.name] = person.name; fill[Q.role] = person.role;
+  fill[Q.start] = '10:00'; fill[Q.end] = '10:40'; fill[Q.klass] = '601'; fill[Q.place] = '601教室';
+  fill[Q.observers] = '測試教師甲、測試教師乙';
+  form.getItems().forEach(it =&gt; {
+    const t = it.getTitle();
+    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T00:00:00+08:00')));
+    else if (fill[t]) r.withItemResponse(it.asTextItem().createResponse(fill[t]));
+  });
+  const url = r.toPrefilledUrl();
+  const esc = x =&gt; String(x).replace(/[&amp;&lt;&gt;"]/g, c =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;'}[c]));
+  const html = HtmlService.createHtmlOutput(
+    '&lt;div style="font-family:sans-serif;font-size:15px;line-height:1.7"&gt;' +
+    '&lt;p&gt;✅ 名冊已有：&lt;b&gt;' + esc(person.name) + '&lt;/b&gt;（' + esc(me) + '）&lt;/p&gt;' +
+    '&lt;p&gt;① 按下面按鈕打開表單，資料已幫你填好，可以自己改。&lt;br&gt;② 用&lt;b&gt;同一個學校帳號&lt;/b&gt;按「提交」。&lt;br&gt;③ 回到「公開課總表」，幾秒後出現你這一列，狀態「已同步」。&lt;/p&gt;' +
+    '&lt;p&gt;&lt;a href="' + esc(url) + '" target="_blank" style="display:inline-block;background:#12574e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none"&gt;打開預填好的新增表單&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;'
+  ).setWidth(460).setHeight(300);
+  ui.showModalDialog(html, '用我的帳號建立一筆');
 }
 
 function doGet() {
