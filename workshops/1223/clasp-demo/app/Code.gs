@@ -37,8 +37,8 @@ function onOpen() {
 }
 /** 學校網域：CFG.domain 有填就用它，沒填就用執行者（擁有者）帳號的網域 */
 function dashUrl_(){
-  // 學校帳號下 getUrl() 可能給出打不開的網址，所以優先用 CFG 填好的網址
-  return CFG.dashboardUrl || ScriptApp.getService().getUrl() || '';
+  // 學校帳號下 getUrl() 會給出打不開的網址，所以只用 CFG 填好的網址
+  return CFG.dashboardUrl || '';
 }
 function domain_(){
   if (CFG.domain) return String(CFG.domain).toLowerCase();
@@ -49,7 +49,7 @@ function showDemoLinks(){
   const p=PropertiesService.getDocumentProperties();
   SpreadsheetApp.getUi().alert('新增表單：'+(p.getProperty('NEW_FORM_URL')||'尚未建立')+
     '\n修改表單：'+(p.getProperty('CHANGE_FORM_URL')||'尚未建立')+
-    '\n儀表板：'+(dashUrl_()||'尚未部署'));
+    '\n儀表板：'+(dashUrl_()||'尚未設定：部署後把 /exec 網址貼到 CFG.dashboardUrl'));
 }
 
 function sheet_(name, headers) {
@@ -256,7 +256,7 @@ function buildNoticeQueue() {
   if(s.getLastRow()>1)s.getRange(2,1,s.getLastRow()-1,NOTICE_HEAD.length).clearContent();
   const p=PropertiesService.getDocumentProperties();
   const newUrl=p.getProperty('NEW_FORM_URL')||'',changeUrl=p.getProperty('CHANGE_FORM_URL')||'';
-  const dashboard=dashUrl_()||'請填儀表板網址';
+  const dashboard=dashUrl_()||'（儀表板網址尚未設定）';
   const out=[];
   data.missing.forEach(x=>{const person=rosterName_(x.name);if(person)out.push([false,'未填寫',x.name,person,'【公開課】請填報公開課資料',x.name+'老師您好：請填報公開課時間：'+newUrl+'\n公開課一覽：'+dashboard+'\n請使用學校信箱查看。','','']);});
   data.rows.forEach(x=>{const person=rosterName_(x.name);if(!person)return;
