@@ -72,6 +72,24 @@ pre.prompt{white-space:pre-wrap;background:var(--paper);border:2px dashed var(--
 #prog{height:5px;background:var(--orange);width:0;transition:width .25s}
 #notes{display:none;background:#fff7e3;border-top:3px solid #f0b400;padding:12px 20px;font-size:18px;line-height:1.55}
 #notes.show{display:block}
+#count{cursor:pointer;padding:4px 8px;border-radius:6px;border:1px dashed #ffffff50}
+#count:hover{background:#ffffff1a}
+#toc{position:fixed;inset:0;background:#0b1f24b3;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#toc.show{display:flex}
+#toc .box{background:var(--paper);border-radius:18px;width:min(980px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0006;overflow:hidden}
+#toc .hd{display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+#toc .hd b{font-size:22px;margin-right:auto}
+#toc input{font:inherit;font-size:17px;padding:7px 10px;border:2px solid var(--line);border-radius:10px}
+#toc #tocQ{width:min(260px,60vw)}
+#toc #tocN{width:5em}
+#toc button{font-size:16px;padding:7px 14px;border-radius:10px;border:0;background:var(--teal);color:#fff}
+#toc button.x{background:#0000;color:var(--muted);font-size:24px;padding:2px 8px}
+#toc .ls{overflow:auto;padding:8px 18px 18px;columns:2 360px;column-gap:28px}
+#toc .sec{break-inside:avoid;margin:12px 0 6px}
+#toc .sec h4{margin:0 0 4px;font-size:17px;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:3px}
+#toc a{display:flex;gap:8px;padding:4px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.4;cursor:pointer}
+#toc a:hover,#toc a.cur{background:var(--mint)}
+#toc a small{color:var(--muted);min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
 textarea.src{position:absolute;left:-9999px}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 22px;border-radius:12px;font-size:20px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
@@ -103,7 +121,7 @@ textarea.src{position:absolute;left:-9999px}
 <main class="stage" id="stage">
 
 <!-- 1 開場 -->
-<section class="slide" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
+<section data-sec="開場" class="slide" data-notes="先問：你每週有哪一件事一直在重做？（收報名、統計回條、發通知）請 2～3 位老師說。今天就拿「營隊報名」當例子。">
   <span class="tag">12 / 23　開場</span>
   <h1>讓 Google 表單<br>自己幫你整理報名</h1>
   <p class="big">AI 幫你寫程式，你只要<b>複製、貼上、按執行</b>。<br>範例 1：報名表單 → 補資料 → 錄取公告 → 寄通知<br>範例 2：公開課自動排進 Google 行事曆<br>實作 3～4：完整版公開課系統，和 AI 一起改它<br>實作 5：班級打卡系統，安裝＋AI 協作</p>
@@ -146,7 +164,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 2 先看成果 -->
-<section class="slide" data-notes="先讓老師看到終點：貼一段程式、按一次執行，Google 表單和試算表就自己長出來，還會自動檢查。">
+<section data-sec="範例 1　營隊報名小幫手" class="slide" data-notes="先讓老師看到終點：貼一段程式、按一次執行，Google 表單和試算表就自己長出來，還會自動檢查。">
   <span class="tag">做完長這樣</span>
   <h2>以前 vs 今天之後</h2>
   <div class="split">
@@ -378,7 +396,7 @@ textarea.src{position:absolute;left:-9999px}
 </section>
 
 <!-- 13 範例2 介紹 -->
-<section class="slide" data-notes="範例 2 是教務處公開課的縮小版。情境：老師填公開課時間，承辦人要一筆一筆抄進行事曆；老師改時間，又要找到舊的刪掉。今天讓 Apps Script 全部自動做，而且「修改」不會變成兩筆。">
+<section data-sec="範例 2　公開課＋行事曆" class="slide" data-notes="範例 2 是教務處公開課的縮小版。情境：老師填公開課時間，承辦人要一筆一筆抄進行事曆；老師改時間，又要找到舊的刪掉。今天讓 Apps Script 全部自動做，而且「修改」不會變成兩筆。">
   <span class="tag adv">範例專案 2</span>
   <h1>公開課填報，<br>自動排進 Google 行事曆</h1>
   <ol class="flow">
@@ -463,7 +481,7 @@ textarea.src{position:absolute;left:-9999px}
   <div class="actions"><button class="btn copy" data-src="y2">📋 複製這段話</button></div>
 </section>
 <!-- F1 實作3 介紹 -->
-<section class="slide" data-notes="範例 2 是精簡版；實作 3 是學校真正在用的完整版縮小教學版：兩份表單（新增、修改）、教師名冊核對身分、指定日曆、HTML 一覽表、三類通知。這段要用學校帳號，因為程式會自動檢查和你同一個學校網域的信箱。全部在測試用的新試算表操作，不會動到正式系統。">
+<section data-sec="實作 3　完整版公開課系統" class="slide" data-notes="範例 2 是精簡版；實作 3 是學校真正在用的完整版縮小教學版：兩份表單（新增、修改）、教師名冊核對身分、指定日曆、HTML 一覽表、三類通知。這段要用學校帳號，因為程式會自動檢查和你同一個學校網域的信箱。全部在測試用的新試算表操作，不會動到正式系統。">
   <span class="tag adv">實作 3　完整版公開課系統</span>
   <h1>一步一步，<br>建立完整版公開課系統</h1>
   <div class="row">
@@ -790,7 +808,7 @@ function <b>onOpen</b>() {
   <div class="actions"><button class="btn copy" data-src="y3">📋 複製這段話</button></div>
 </section>
 <!-- AI1 封面 -->
-<section class="slide" data-notes="實作 4 用的是大家剛剛親手建好的公開課系統。目標不是學會寫程式，而是學會「把需求說清楚、讓 AI 改一小處、自己驗收、能上線也能復原」。全程使用 Gemini。">
+<section data-sec="實作 4　和 AI 一起改系統" class="slide" data-notes="實作 4 用的是大家剛剛親手建好的公開課系統。目標不是學會寫程式，而是學會「把需求說清楚、讓 AI 改一小處、自己驗收、能上線也能復原」。全程使用 Gemini。">
   <span class="tag">實作 4　AI 協作開發</span>
   <h1>從使用者到協作者：<br>和 AI 一起改你的系統</h1>
   <p class="big">不必從零學程式，用剛建好的<b>公開課系統</b>，完成一次<b>可驗收</b>的修改。</p>
@@ -986,7 +1004,7 @@ function <b>onOpen</b>() {
 </section>
 
 <!-- SET1 實作4＋ 為什麼 -->
-<section class="slide" data-notes="加碼實作：用剛學的 AI 協作方法，做一個真正有用的改動。現在學年度和學校網域寫死在程式最上面的 CFG，每年換學年度、或別校要用，都得打開程式改。目標：改成試算表裡的「設定」分頁，承辦人改表格就好。重點觀念：資料（設定值）和程式分開。">
+<section data-sec="實作 4＋　設定搬進試算表" class="slide" data-notes="加碼實作：用剛學的 AI 協作方法，做一個真正有用的改動。現在學年度和學校網域寫死在程式最上面的 CFG，每年換學年度、或別校要用，都得打開程式改。目標：改成試算表裡的「設定」分頁，承辦人改表格就好。重點觀念：資料（設定值）和程式分開。">
   <span class="tag adv">實作 4＋　設定搬進試算表</span>
   <h2>換學年度，不用再打開程式</h2>
   <div class="split">
@@ -1133,7 +1151,7 @@ function setupSettings() {
   <div class="actions"><button class="btn copy" data-src="y4">📋 複製這段話</button></div>
 </section>
 <!-- C1 實作5 封面 -->
-<section class="slide" data-notes="實作 5 是一套真正在班上用的系統：班級打卡系統（班務實驗室第 61 版）。先完整安裝一次，再用前面學到的 AI 協作方法改它。全部用虛構名單、測試試算表。完整 15 課建置手冊在 classroom-ai-lab 網站。">
+<section data-sec="實作 5　班級打卡系統" class="slide" data-notes="實作 5 是一套真正在班上用的系統：班級打卡系統（班務實驗室第 61 版）。先完整安裝一次，再用前面學到的 AI 協作方法改它。全部用虛構名單、測試試算表。完整 15 課建置手冊在 classroom-ai-lab 網站。">
   <span class="tag">實作 5　班級打卡系統</span>
   <h1>安裝一套班級打卡系統，<br>再和 AI 一起改它</h1>
   <p class="big">班務實驗室第 61 版：<b>點名、作業、聯絡簿、小怪獸蛋、直式黑板</b>，一個試算表搞定。</p>
@@ -1316,7 +1334,7 @@ function setupSettings() {
   <div class="actions"><button class="btn copy" data-src="y5">📋 複製這段話</button></div>
 </section>
 <!-- 18 講師示範 介紹 -->
-<section class="slide" data-notes="這一段學員不用操作，只看。重點是讓老師知道：今天手動複製貼上的東西，進階之後可以放在自己電腦，用一個指令推上去；也可以請 AI 直接操作瀏覽器幫忙測。示範的是更完整的公開課系統：兩份表單（新增、修改）、教師名冊、HTML 一覽表、三類通知。">
+<section data-sec="講師示範（學員看就好）" class="slide" data-notes="這一段學員不用操作，只看。重點是讓老師知道：今天手動複製貼上的東西，進階之後可以放在自己電腦，用一個指令推上去；也可以請 AI 直接操作瀏覽器幫忙測。示範的是更完整的公開課系統：兩份表單（新增、修改）、教師名冊、HTML 一覽表、三類通知。">
   <span class="tag adv">講師示範（學員看就好）</span>
   <h1>同一套系統，<br>一鍵佈建</h1>
   <div class="split">
@@ -1378,7 +1396,7 @@ function setupSettings() {
 </section>
 
 <!-- O1 自己來 -->
-<section class="slide" data-notes="前面是講師帶著做，這一段換老師自己來：自己寫需求，請 AI 寫程式。講師巡堂，看大家需求寫得清不清楚。">
+<section data-sec="最後：寫出自己的表單" class="slide" data-notes="前面是講師帶著做，這一段換老師自己來：自己寫需求，請 AI 寫程式。講師巡堂，看大家需求寫得清不清楚。">
   <span class="tag">換你來</span>
   <h1>寫下需求，<br>讓 AI 做出你的表單</h1>
   <ol class="flow">
@@ -1441,7 +1459,7 @@ function setupSettings() {
 </section>
 
 <!-- 22 結尾 -->
-<section class="slide" data-notes="收尾：請老師說一個回去想自動化的工作。">
+<section data-sec="結尾" class="slide" data-notes="收尾：請老師說一個回去想自動化的工作。">
   <span class="tag">今天學到</span>
   <h1>三件事帶回去</h1>
   <div class="row">
@@ -1466,6 +1484,7 @@ function setupSettings() {
   <button id="prev">◀ 上一頁</button>
   <span id="count"></span>
   <button id="next">下一頁 ▶</button>
+  <button id="tocbtn">📑 目錄 (G)</button>
   <span class="grow"></span>
   <label class="tmin">⏱ <input id="tmin" type="number" min="1" max="180" value="5" aria-label="倒數幾分鐘"> 分</label>
   <span id="timer">05:00</span>
@@ -1474,6 +1493,15 @@ function setupSettings() {
   <button id="nbtn">講師備註 (N)</button>
   <button id="fbtn">全螢幕 (F)</button>
 </div>
+</div>
+<div id="toc" role="dialog" aria-label="目錄">
+  <div class="box">
+    <div class="hd"><b>📑 目錄</b>
+      <input id="tocQ" type="search" placeholder="搜尋標題，例如：日曆、Gemini">
+      <label>跳到第 <input id="tocN" type="number" min="1"> 頁</label><button id="tocGo">前往</button>
+      <button class="x" id="tocX" aria-label="關閉">✕</button></div>
+    <div class="ls" id="tocList"></div>
+  </div>
 </div>
 <div class="toast" id="toast">已複製！到 Apps Script 按 Ctrl+V 貼上</div>
 
@@ -8568,8 +8596,47 @@ function at_(date, hhmm) {
   function notes(){$('notes').classList.toggle('show')}
   function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
   $('nbtn').onclick=notes;$('fbtn').onclick=full;
+  // 目錄／跳頁：點頁碼、按 G 或「📑 目錄」
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  function buildToc(){
+    var html='',last=null;
+    slides.forEach(function(sl,k){
+      var tag=txt(sl.querySelector('.tag')),title=txt(sl.querySelector('h1,h2'))||tag||('第 '+(k+1)+' 頁');
+      var sec=sl.dataset.sec||last||'開場';
+      if(sec!==last){if(last!==null)html+='</div>';html+='<div class="sec"><h4>'+sec.replace(/</g,'&lt;')+'</h4>';last=sec}
+      if(/^換你來/.test(tag))title='🙋 '+title;
+      html+='<a data-n="'+k+'" data-q="'+(tag+' '+title).toLowerCase().replace(/"/g,'')+'"><small>'+(k+1)+'</small><span>'+title.replace(/</g,'&lt;')+'</span></a>';
+    });
+    $('tocList').innerHTML=html+'</div>';
+    [].forEach.call($('tocList').querySelectorAll('a'),function(a){a.onclick=function(){closeToc();show(+a.dataset.n)}});
+  }
+  function openToc(){
+    if(!$('tocList').firstChild)buildToc();
+    $('tocQ').value='';filterToc();$('tocN').max=slides.length;$('tocN').value=i+1;
+    [].forEach.call($('tocList').querySelectorAll('a'),function(a){a.classList.toggle('cur',+a.dataset.n===i)});
+    $('toc').classList.add('show');
+    var cur=$('tocList').querySelector('a.cur');if(cur)cur.scrollIntoView({block:'center'});
+    $('tocQ').focus();
+  }
+  function closeToc(){$('toc').classList.remove('show')}
+  function filterToc(){
+    var q=$('tocQ').value.trim().toLowerCase();
+    [].forEach.call($('tocList').querySelectorAll('.sec'),function(sec){
+      var any=false;[].forEach.call(sec.querySelectorAll('a'),function(a){var ok=!q||a.dataset.q.indexOf(q)>=0;a.style.display=ok?'':'none';if(ok)any=true});
+      sec.style.display=any?'':'none';
+    });
+  }
+  function goN(){var n=parseInt($('tocN').value,10);if(n>=1&&n<=slides.length){closeToc();show(n-1)}}
+  $('tocbtn').onclick=openToc;$('count').onclick=openToc;$('count').title='點一下開目錄（G）';
+  $('tocX').onclick=closeToc;$('tocGo').onclick=goN;
+  $('toc').onclick=function(e){if(e.target===$('toc'))closeToc()};
+  $('tocQ').oninput=filterToc;
+  $('tocQ').onkeydown=function(e){if(e.key==='Enter'){var f=[].filter.call($('tocList').querySelectorAll('a'),function(a){return a.style.display!=='none'})[0];if(f){closeToc();show(+f.dataset.n)}}if(e.key==='Escape')closeToc()};
+  $('tocN').onkeydown=function(e){if(e.key==='Enter')goN();if(e.key==='Escape')closeToc()};
   document.addEventListener('keydown',function(e){
     if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    if($('toc').classList.contains('show')){if(e.key==='Escape')closeToc();return}
+    if(e.key==='g'||e.key==='G'){e.preventDefault();openToc();return}
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
     if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
     if(e.key==='n'||e.key==='N')notes();
