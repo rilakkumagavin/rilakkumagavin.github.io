@@ -1395,6 +1395,54 @@ function setupSettings() {
   <div class="callout warn">原則：<b>不要為了讓它動，就把檢查拿掉</b>。先找到原因，再修。</div>
 </section>
 
+<!-- 22 講師示範 真實案例：Claude Code 部署到 Mac -->
+<section class="slide" data-notes="這是講師前一晚真的做過的事：用 Claude Code 把研習互動系統 EduPort 更新到教室的 Mac，並設定開機登入後自動啟動。要強調四件事：一、密碼不交給 AI，AI 產生一把專用鑰匙，由我自己輸入密碼裝上；二、AI 先看現況，發現 Mac 上有舊版和真實資料，先備份再換；三、設自動啟動時撞牆，畫面只有一行 Operation not permitted，AI 沒有去關掉 macOS 的保護，而是查出原因（背景程式不能讀『桌面』資料夾），把程式搬到家目錄、桌面留捷徑；四、修好不算數，要重測：正常停止不會被拉起、模擬當機會自動重啟，最後留下交接紀錄。這跟前面『先找證據』『不要為了讓它動就拿掉檢查』是同一件事。">
+  <span class="tag adv">講師示範④　真實案例</span>
+  <h2>一句話，請 Claude 把系統部署到 Mac</h2>
+  <div class="split" style="display:flex;flex-wrap:wrap;align-items:flex-start">
+    <ol class="steps" style="margin:0;gap:10px;flex:1.2 1 340px">
+      <li>我只說<b>「部署到 Mac」</b>＋IP、帳號</li>
+      <li><b>密碼不給 AI</b>，鑰匙我自己裝</li>
+      <li>發現舊資料 → <b>先備份再換</b></li>
+      <li>換新版、試跑：網址打得開</li>
+      <li>設自動啟動 → 撞牆，<b>先找證據</b></li>
+      <li>重測驗收，留下<b>交接紀錄</b></li>
+    </ol>
+    <div class="mock" style="font-family:ui-monospace,Consolas,monospace;font-size:clamp(13px,1.35vw,17px);background:#142e35;color:#d7efe4;line-height:1.75;flex:1 1 300px">
+      <span style="color:#ffb4a0">✘ Operation not permitted</span><br>
+      <span style="color:#9fb8b2"># 證據：背景程式讀不到「桌面」</span><br>
+      → 原因：macOS 隱私保護<br>
+      → 不關保護，改把程式搬出桌面<br>
+      &nbsp;&nbsp;&nbsp;桌面留一個捷徑，用法不變<br>
+      <span style="color:#8fe0b0">✔ 學員網址 200（電腦、手機）</span><br>
+      <span style="color:#8fe0b0">✔ 正常停止：不會自己跑回來</span><br>
+      <span style="color:#8fe0b0">✔ 模擬當機：10 秒內自動重啟</span><br>
+      <span style="color:#8fe0b0">✔ 資料：1 個帳號、2 個場次都在</span>
+    </div>
+  </div>
+  <div class="callout">跟今天的表單一樣：<b>人決定要什麼、守住鑰匙；AI 動手，但每一步都要拿得出證據。</b></div>
+</section>
+
+<!-- 23 講師示範 現場體驗 EduPort -->
+<section class="slide" data-notes="這就是上一頁剛部署好的系統。講師先在 EduPort 講師後台建立場次，把 6 位數研習代碼寫在白板或投影出來。學員手機必須連在跟 Mac 同一個校內 Wi-Fi，關掉 VPN；用行動網路是連不到的（192.168.x.x 是校內網址）。連不上時先確認 Wi-Fi，再請講師在 Mac 上執行『開放防火牆.command』。">
+  <span class="tag adv">講師示範⑤　現場體驗</span>
+  <h2>掃碼加入：剛部署好的 EduPort</h2>
+  <div class="split" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center">
+    <div class="card" style="text-align:center;padding:18px;flex:0 0 auto">
+      <div style="width:clamp(180px,22vw,280px);margin:0 auto" role="img" aria-label="EduPort 學員網址 QR Code：http://192.168.0.103/"><svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h27v27H0z"/><path stroke="#17262d" d="M1 1.5h7m1 0h2m3 0h2m3 0h7M1 2.5h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h4m1 0h3m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m1 0h4m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h2m3 0h1M1 9.5h1m2 0h7m1 0h7m2 0h1m1 0h3M1 10.5h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h7M2 11.5h3m2 0h3m3 0h1m1 0h1m6 0h1m2 0h1M1 12.5h1m2 0h2m3 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h4M2 13.5h6m2 0h2m2 0h2m2 0h1m1 0h2m3 0h1M1 14.5h3m1 0h2m2 0h2m2 0h1m3 0h2m1 0h2m2 0h1M1 15.5h2m4 0h4m4 0h1m3 0h7M1 16.5h1m1 0h1m1 0h1m2 0h4m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1M1 17.5h1m1 0h6m3 0h2m2 0h9M9 18.5h4m4 0h1m3 0h1m1 0h2M1 19.5h7m1 0h3m1 0h5m1 0h1m1 0h3m1 0h1M1 20.5h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1M1 21.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h9M1 22.5h1m1 0h3m1 0h1m1 0h3m1 0h2m5 0h1m1 0h1m2 0h1M1 23.5h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2m2 0h3M1 24.5h1m5 0h1m3 0h4m3 0h5m1 0h2M1 25.5h7m1 0h6m2 0h1m1 0h1m1 0h2m2 0h1"/></svg></div>
+      <b style="margin-top:10px;font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em">http://192.168.0.103/</b>
+    </div>
+    <ol class="steps" style="margin:0;flex:1 1 320px">
+      <li>手機連<b>校內 Wi-Fi</b>（關掉 VPN、行動網路）</li>
+      <li>掃這個 QR Code，或輸入 <span class="menu">192.168.0.103</span></li>
+      <li>輸入講師給的 <b>研習代碼（6 位數字）</b></li>
+      <li>選好角色，登船互動 ⚓</li>
+    </ol>
+  </div>
+  <div class="actions"><a class="btn" href="http://192.168.0.103/" target="_blank" rel="noopener">⚓ 開啟 EduPort</a></div>
+  <div class="callout warn">只有在<b>同一個校內網路</b>才連得到；回家用行動網路會打不開，這是正常的。</div>
+</section>
+
 <!-- O1 自己來 -->
 <section data-sec="最後：寫出自己的表單" class="slide" data-notes="前面是講師帶著做，這一段換老師自己來：自己寫需求，請 AI 寫程式。講師巡堂，看大家需求寫得清不清楚。">
   <span class="tag">換你來</span>
