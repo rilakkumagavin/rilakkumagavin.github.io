@@ -985,6 +985,136 @@ function <b>onOpen</b>() {
   <div class="callout">遇到問題，<b>沿著地圖一層一層查</b>；請 AI 幫忙時，<b>告訴它是哪一層</b>。</div>
 </section>
 
+<!-- SET1 實作4＋ 為什麼 -->
+<section class="slide" data-notes="加碼實作：用剛學的 AI 協作方法，做一個真正有用的改動。現在學年度和學校網域寫死在程式最上面的 CFG，每年換學年度、或別校要用，都得打開程式改。目標：改成試算表裡的「設定」分頁，承辦人改表格就好。重點觀念：資料（設定值）和程式分開。">
+  <span class="tag adv">實作 4＋　設定搬進試算表</span>
+  <h2>換學年度，不用再打開程式</h2>
+  <div class="split">
+    <div class="card"><div class="ico">😩</div><b>現在</b>學年度、學校網域寫在程式最上面的 <code>CFG</code><br><small>每年要改程式；別校要用也要改程式</small></div>
+    <div class="card" style="border-color:var(--teal)"><div class="ico">😊</div><b>改完</b>試算表多一個 <strong>設定</strong> 分頁<br>
+      <table style="width:100%;margin-top:8px;font-size:.85em;border-collapse:collapse"><tr><td style="border:1px solid var(--line);padding:4px 8px"><strong>學年度</strong></td><td style="border:1px solid var(--line);padding:4px 8px">115</td></tr><tr><td style="border:1px solid var(--line);padding:4px 8px"><strong>學校網域</strong></td><td style="border:1px solid var(--line);padding:4px 8px">ms.tyc.edu.tw</td></tr></table>
+      <small>承辦人改表格就好</small></div>
+  </div>
+  <ol class="flow">
+    <li><span>🗣️</span>跟 Gemini 說需求</li>
+    <li><span>📋</span>貼上 AI 給的片段</li>
+    <li><span>📑</span>建立設定分頁</li>
+    <li><span>✅</span>改值驗收</li>
+  </ol>
+</section>
+
+<!-- SET2 跟 Gemini 說 -->
+<section class="slide" data-notes="打開 gemini.google.com（學校帳號），按＋上傳 程式碼.gs，或把整份程式碼貼上，再接這段話。先讓 Gemini 說明它要加什麼、加在哪，看懂再貼。它提到的函式名稱，到 Apps Script 按 Ctrl+F 確認找得到。Gemini 若先問問題，照實回答（例如：網域留白要用執行者帳號的網域）。">
+  <span class="tag adv">實作 4＋・步驟 1　跟 Gemini 說需求</span>
+  <h2>把程式和需求一起交給 Gemini</h2>
+  <div class="split" style="grid-template-columns:.8fr 1.2fr">
+    <ol class="steps" style="margin-top:0">
+      <li>Apps Script 打開 程式碼.gs → <span class="menu">Ctrl+A</span> <span class="menu">Ctrl+C</span></li>
+      <li>開 <b>Gemini</b>（學校帳號）→ 貼上程式碼</li>
+      <li>下面接這段話 → 送出</li>
+      <li>它說的函式名稱，<span class="menu">Ctrl+F</span> 找得到才算數</li>
+    </ol>
+    <div>
+      <pre class="prompt" id="set1" style="font-size:clamp(14px,1.45vw,18px)">請閱讀我附上的 程式碼.gs（Google Apps Script 公開課系統，綁在 Google 試算表）。
+需求：學年度、學校網域現在寫死在程式最上面的 CFG。我希望改成放在試算表的「設定」分頁，承辦人換學年度、換學校時改表格就好，不用改程式。
+請照這樣做：
+1. 「設定」分頁：A 欄是項目、B 欄是值，至少有「學年度」「學校網域」。
+2. 程式每次執行時先讀「設定」分頁；有填就用表格的值，分頁不存在或留白，就用原本 CFG 的值。
+3. 選單加一個項目，一鍵建立「設定」分頁，並先填入目前的值。
+4. 只新增必要的程式，不要改動其他函式，不要拿掉學校信箱檢查。
+5. 告訴我每段要加在哪裡，給我完整的新增片段，不要要我整份覆蓋；最後告訴我怎麼測試、怎麼還原。</pre>
+      <div class="actions"><button class="btn copy" data-src="set1">📋 複製這段話</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- SET3 套用 -->
+<section class="slide" data-notes="Gemini 的答案通常分成兩塊：選單多一行（加在 onOpen 裡），和一段新的函式（貼在最下面）。不要整份覆蓋。存檔後回試算表 F5，選單多一個項目，按下去建立設定分頁。一覽表是部署過的網頁，程式改了要部署新版本；之後只改設定分頁的值，就不用再部署。">
+  <span class="tag adv">實作 4＋・步驟 2　貼上、建立設定分頁</span>
+  <h2>只加不刪：兩個地方</h2>
+  <div class="split">
+    <ol class="steps" style="margin-top:0">
+      <li><b>選單那一行</b> → 加進 <code>onOpen()</code> 的 <code>.addItem</code> 中間</li>
+      <li><b>新的函式</b> → 貼在 程式碼.gs <b>最下面</b>，<span class="menu">💾</span></li>
+      <li>回試算表 <span class="menu">F5</span> → 選單多一個項目 → 按下去</li>
+      <li>出現 <b>設定</b> 分頁，B 欄是目前的值</li>
+      <li>一覽表：<span class="menu">管理部署作業</span> → <span class="menu">新版本</span> → 部署</li>
+    </ol>
+    <div class="card" style="font-size:clamp(18px,2.1vw,26px);line-height:1.9"><b>看懂 AI 給的程式</b>
+      📑 有沒有一段<strong>讀「設定」分頁</strong>？<br>
+      🔁 是不是<strong>每次執行都先讀</strong>？<br>
+      🛟 分頁不見或留白，會<strong>用回 CFG</strong>嗎？<br>
+      🛡️ <code>domain_()</code>／學校信箱檢查<strong>還在</strong>嗎？</div>
+  </div>
+  <div class="callout warn">Gemini 叫你「整份覆蓋」？請它改成「只給新增片段和位置」。</div>
+</section>
+
+<!-- SET4 驗收 -->
+<section class="slide" data-notes="一次改一個值，改完一定改回來。學年度改 116：一覽表重新整理，標題變 116 學年度、列表是空的（116 還沒人填，這是對的）。網域改成 abc.edu.tw：用學校帳號填新增表單，執行項目出現紅字「須使用學校信箱」、總表沒新增。兩個都看到，代表程式真的讀了設定分頁。">
+  <span class="tag adv">實作 4＋・步驟 3　改值驗收</span>
+  <h2>改表格，系統跟著變</h2>
+  <table class="tbl" style="width:100%;border-collapse:collapse;font-size:clamp(15px,1.7vw,21px)">
+    <tr style="background:var(--mint)"><th style="padding:10px;text-align:left">在設定分頁改</th><th style="padding:10px;text-align:left">去哪裡看</th><th style="padding:10px;text-align:left">應該看到</th></tr>
+    <tr><td style="padding:10px;border-top:1px solid var(--line)">學年度 <b>116</b></td><td style="padding:10px;border-top:1px solid var(--line)">一覽表按重新整理</td><td style="padding:10px;border-top:1px solid var(--line)">標題「116學年度」，列表空的 ✅</td></tr>
+    <tr><td style="padding:10px;border-top:1px solid var(--line)">改回 <b>115</b></td><td style="padding:10px;border-top:1px solid var(--line)">一覽表按重新整理</td><td style="padding:10px;border-top:1px solid var(--line)">原本的課又回來 ✅</td></tr>
+    <tr><td style="padding:10px;border-top:1px solid var(--line)">學校網域 <b>abc.edu.tw</b></td><td style="padding:10px;border-top:1px solid var(--line)">用學校帳號填新增表單 → <span class="menu">執行項目</span></td><td style="padding:10px;border-top:1px solid var(--line)">紅字「須使用學校信箱」，總表沒新增 ✅</td></tr>
+    <tr><td style="padding:10px;border-top:1px solid var(--line)">網域<b>改回</b>（或留白）</td><td style="padding:10px;border-top:1px solid var(--line)">再填一次</td><td style="padding:10px;border-top:1px solid var(--line)">正常進總表 ✅</td></tr>
+  </table>
+  <div class="callout">改設定分頁的值<b>不用重新部署</b>；改了<b>程式</b>才要部署新版本。</div>
+</section>
+
+<!-- SET5 參考答案 -->
+<section class="slide" data-notes="給卡住的老師。Gemini 寫的版本跟參考答案長得不一樣沒關係，上一頁的驗收都通過就是對的。參考答案也是兩塊：選單一行、最下面一段。">
+  <span class="tag adv">實作 4＋　卡住了？參考答案</span>
+  <h2>和 Gemini 寫的不一樣也沒關係</h2>
+  <p class="big">上一頁的驗收<b>都通過</b>，就是對的。卡住的話，用這兩塊：</p>
+  <div class="row">
+    <div class="card"><div class="ico">①</div><b>選單一行</b>貼進 <code>onOpen()</code>，放在「查看兩份表單及網頁網址」那行<strong>上面</strong>
+      <div class="actions"><button class="btn copy" data-src="src-set-menu">📋 複製選單一行</button></div></div>
+    <div class="card"><div class="ico">②</div><b>設定分頁程式</b>貼在 程式碼.gs <strong>最下面</strong>，<span class="menu">💾</span> → F5 → 選單 <span class="menu">設定：建立設定分頁</span>
+      <div class="actions"><button class="btn copy" data-src="src-set-gs">📋 複製設定分頁程式</button></div></div>
+  </div>
+  <textarea class="src" id="src-set-menu" readonly>    .addItem('設定：建立設定分頁', 'setupSettings')
+</textarea>
+  <textarea class="src" id="src-set-gs" readonly>/* ═══ 加碼：學年度、學校網域改從「設定」分頁讀取 ═══ */
+const SETTING_SHEET = '設定';
+const SETTING_KEYS = {'學年度':'year', '學校網域':'domain', '日曆ID':'calendarId', '儀表板網址':'dashboardUrl'};
+
+/** 讀「設定」分頁：有填的值蓋過 CFG；分頁不存在或留白，就用程式裡原本的值 */
+function loadSettings_() {
+  try {
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTING_SHEET);
+    if (!sh || sh.getLastRow() &lt; 2) return;
+    sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(([k, v]) =&gt; {
+      const key = SETTING_KEYS[String(k).trim()];
+      if (!key || String(v).trim() === '') return;
+      CFG[key] = key === 'year' ? Number(v) : String(v).trim();
+    });
+  } catch (err) { /* 讀不到就用程式裡的預設值 */ }
+}
+loadSettings_(); // 每次執行（選單、表單觸發、網頁）都先讀一次
+
+/** 選單：建立「設定」分頁，先放入目前程式裡的值 */
+function setupSettings() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), ui = SpreadsheetApp.getUi();
+  if (ss.getSheetByName(SETTING_SHEET)) { ui.alert('已經有「設定」分頁了，直接改 B 欄就好。'); return; }
+  const sh = ss.insertSheet(SETTING_SHEET, 0);
+  const r = sh.getRange(1, 1, 5, 3);
+  r.setNumberFormat('@'); // 全部當文字存，網域、網址不會被自動轉換
+  r.setValues([
+    ['項目', '值', '說明'],
+    ['學年度', CFG.year, '例如 115；改成 116 就是新學年'],
+    ['學校網域', CFG.domain, '例如 ms.tyc.edu.tw；留白＝用執行者帳號的網域'],
+    ['日曆ID', CFG.calendarId, '留白＝自動建立「公開課練習日曆」'],
+    ['儀表板網址', CFG.dashboardUrl, '部署後貼上 /exec 網址']
+  ]);
+  sh.getRange('A1:C1').setFontWeight('bold');
+  sh.setColumnWidth(2, 320); sh.setColumnWidth(3, 380);
+  ui.alert('「設定」分頁建好了。之後換學年度、換學校，改 B 欄就好，不用改程式。');
+}
+</textarea>
+</section>
+
 <!-- Y4 換你來 -->
 <section class="slide" data-notes="用剛建好的公開課系統，請老師自己想一個小改善，用自己的話寫，接上這段話。重點是「只改一處」，改完照前面的方法驗收、部署新版本。">
   <span class="tag">換你來・實作</span>
@@ -2026,7 +2156,7 @@ function addMyRealTest() {
   fill[Q.observers] = '測試教師甲、測試教師乙';
   form.getItems().forEach(it =&gt; {
     const t = it.getTitle();
-    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T00:00:00+08:00')));
+    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T12:00:00+08:00')));
     else if (fill[t]) r.withItemResponse(it.asTextItem().createResponse(fill[t]));
   });
   const url = r.toPrefilledUrl();
@@ -8013,7 +8143,7 @@ function addMyRealTest() {
   fill[Q.observers] = '測試教師甲、測試教師乙';
   form.getItems().forEach(it =&gt; {
     const t = it.getTitle();
-    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T00:00:00+08:00')));
+    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T12:00:00+08:00')));
     else if (fill[t]) r.withItemResponse(it.asTextItem().createResponse(fill[t]));
   });
   const url = r.toPrefilledUrl();

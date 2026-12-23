@@ -258,7 +258,7 @@ function addMyRealTest() {
   fill[Q.observers] = '測試教師甲、測試教師乙';
   form.getItems().forEach(it => {
     const t = it.getTitle();
-    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T00:00:00+08:00')));
+    if (t === Q.date) r.withItemResponse(it.asDateItem().createResponse(new Date((CFG.year + 1912) + '-05-12T12:00:00+08:00')));
     else if (fill[t]) r.withItemResponse(it.asTextItem().createResponse(fill[t]));
   });
   const url = r.toPrefilledUrl();
