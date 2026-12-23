@@ -31,6 +31,7 @@ function onOpen() {
     .addItem('4. 建立三類通知佇列', 'buildNoticeQueue')
     .addItem('5. 勾選全部通知', 'selectAllNotices')
     .addItem('6. 寄送已勾選通知', 'sendSelectedNotices')
+    .addItem('測試：產生模擬資料', 'addTestData')
     .addItem('查看兩份表單及網頁網址', 'showDemoLinks')
     .addToUi();
 }
@@ -189,6 +190,44 @@ function syncAllLessons() {
     try{syncRow_(s,n);}catch(err){s.getRange(n,11).setValue('待確認：'+err.message);failures.push(n);}
   }
   SpreadsheetApp.getUi().alert('同步完成；待確認資料列：'+(failures.join('、')||'無'));
+}
+
+/** 測試用：一鍵產生模擬資料（虛構教師＋4 堂公開課），並同步到日曆。重複執行不會重複新增。 */
+function addTestData() {
+  const people = [
+    ['測試教師甲','demo-a@example.org','導師'],
+    ['測試教師乙','demo-b@example.org','導師'],
+    ['測試教師丙','demo-c@example.org','科任'],
+    ['測試教師丁','demo-d@example.org','導師'],
+    ['測試教師戊','demo-e@example.org','科任'],  // 戊、己 故意不排課 → 一覽表「尚未填寫」
+    ['測試教師己','demo-f@example.org','導師']
+  ];
+  const lessons = [ // 信箱, 日期, 開始, 結束, 班級, 地點, 觀課人員
+    ['demo-a@example.org','2027-03-03','08:50','09:30','601','601教室','測試教師乙、測試教師丙'],
+    ['demo-b@example.org','2027-03-10','10:00','10:40','502','自然教室','測試教師甲、測試教師丁'],
+    ['demo-c@example.org','2027-03-17','13:30','14:10','403','403教室','測試教師甲、測試教師乙'],
+    ['demo-d@example.org','2027-04-14','09:40','10:20','304','電腦教室','測試教師丙、測試教師戊']
+  ];
+  // 1. 教師名冊：沒有的才加
+  const roster = sheet_(CFG.roster, ['姓名','電子郵件','職稱']);
+  const have = roster.getLastRow() < 2 ? [] :
+    roster.getRange(2, 2, roster.getLastRow()-1, 1).getValues().map(r => String(r[0]).trim().toLowerCase());
+  const add = people.filter(p => !have.includes(p[1]));
+  if (add.length) roster.getRange(roster.getLastRow()+1, 1, add.length, 3).setValues(add);
+  // 2. 公開課總表：沒排過的才加，加完馬上同步到日曆
+  const s = sheet_(CFG.master, HEAD);
+  let n2 = 0;
+  lessons.forEach(l => {
+    if (findByEmail_(s, l[0])) return;
+    const p = people.find(x => x[1] === l[0]);
+    const n = s.getLastRow() + 1;
+    s.getRange(n, 6, 1, 2).setNumberFormat('@');
+    s.getRange(n, 1, 1, HEAD.length).setValues([[CFG.year, p[0], l[0], p[2], l[1], l[2], l[3], l[4], l[5], l[6], '待同步', '', new Date()]]);
+    syncRow_(s, n);
+    n2++;
+  });
+  SpreadsheetApp.getUi().alert('模擬資料完成：名冊新增 ' + add.length + ' 位、總表新增 ' + n2 + ' 堂（已同步到日曆）。\n' +
+    '想自己測表單：把你的姓名和學校信箱加進「教師名冊」，再用「新增表單」填一筆。');
 }
 
 function doGet() {
